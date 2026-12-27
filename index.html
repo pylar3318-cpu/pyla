@@ -1318,6 +1318,44 @@ body::before {
   .direction-block { padding: 28px 24px; }
   .hierarchy-three-col { grid-template-columns: 1fr !important; }
 }
+
+/* ── PYLA UPDATE · imágenes aprobadas (estímulos) ── */
+.pyla-img { display:block; width:100%; height:100%; object-fit:contain; user-select:none; -webkit-user-drag:none; }
+.pyla-spectrum-grid { grid-template-columns: repeat(2, 1fr); }
+.pyla-spectrum-grid { align-items:center; }
+.color-card.pyla-spectrum::after { display:none; }
+.stand-visual-card.pyla-p2 { aspect-ratio: 3/2; }
+.stand-visual-card.pyla-p2.pyla-p2-wide { background: linear-gradient(#061c30, #071b2e); }
+.pyla-grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:48px; }
+.pyla-card16 { position:relative; cursor:pointer; border-radius:6px; overflow:hidden; aspect-ratio:16/9; transition:all 0.4s ease; }
+.pyla-card16 .pyla-img { object-fit:cover; }
+.hierarchy-label .hl-q { text-transform:none; letter-spacing:normal; font-size:12px; }
+@media (max-width: 768px) {
+  .pyla-spectrum-grid { grid-template-columns: 1fr; }
+  .pyla-grid-3 { grid-template-columns: 1fr; }
+}
+
+/* ── PYLA UPDATE · nota de voz (transición bienvenida → Fase 1) ── */
+.voice-screen { justify-content:center; align-items:center; background:linear-gradient(150deg, var(--warm-white) 0%, var(--cream) 55%, #EDE4D8 100%); padding:72px 24px 48px; }
+.voice-card { width:100%; max-width:560px; text-align:center; }
+.voice-player { display:flex; align-items:center; gap:14px; margin:28px 0 8px; }
+.voice-btn { flex-shrink:0; padding:11px 22px; background:transparent; color:var(--charcoal); border:1px solid var(--sand-deep); border-radius:2px; cursor:pointer; font-family:'DM Sans',sans-serif; font-size:11px; font-weight:400; letter-spacing:0.18em; text-transform:uppercase; transition:var(--transition); }
+.voice-btn:hover, .voice-btn:focus-visible { border-color:var(--rose-gold); color:var(--rose-gold); outline:none; }
+.voice-bar { flex:1; height:2px; background:var(--sand); position:relative; border-radius:2px; }
+.voice-fill { position:absolute; left:0; top:0; bottom:0; width:0%; background:var(--rose-gold); border-radius:2px; }
+.voice-time { font-size:11px; color:var(--text-light); min-width:34px; text-align:right; font-variant-numeric:tabular-nums; }
+.voice-tlabel { font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:var(--text-light); margin:28px 0 10px; }
+.voice-transcript { font-family:'Cormorant Garamond',serif; font-size:19px; font-style:italic; line-height:1.6; color:var(--charcoal); margin-bottom:36px; }
+
+/* ── PYLA UPDATE · lectura complementaria de Competencias Básicas ── */
+.cb-reading { background: var(--warm-white); padding: 28px 32px; margin-bottom: 20px; border-radius: 4px; border-left: 2px solid var(--rose-gold); }
+.cb-reading .rb-label { margin-bottom: 12px; }
+.cb-text { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 300; color: var(--charcoal); line-height: 1.75; }
+.cb-reading p.cb-text + p.cb-text, .cb-reading .cb-list + p.cb-text, .cb-reading p.cb-text + .cb-list { margin-top: 14px; }
+.cb-list { list-style: none; padding: 0; margin: 10px 0 0; }
+.cb-list li.cb-text { position: relative; padding-left: 18px; margin-top: 8px; }
+.cb-list li.cb-text::before { content: ''; position: absolute; left: 2px; top: 0.78em; width: 5px; height: 5px; border-radius: 50%; background: var(--rose-gold); }
+.cb-list li.cb-text strong { font-weight: 500; }
 </style>
 </head>
 <body>
@@ -1406,6 +1444,24 @@ body::before {
 </div>
 
 <!-- ══════════════════════════════════════
+     VOICE NOTE — transición entre bienvenida y Fase 1 (opcional)
+═══════════════════════════════════════ -->
+<div class="screen voice-screen" id="screen-voice">
+  <div class="voice-card">
+    <p class="module-eyebrow" data-en="A message before you begin" data-es="Un mensaje antes de comenzar">A message before you begin</p>
+    <div class="voice-player" id="voicePlayer">
+      <button type="button" class="voice-btn" id="voiceBtn" onclick="toggleVoice()" aria-pressed="false" data-en="Listen" data-es="Escuchar">Listen</button>
+      <div class="voice-bar" aria-hidden="true"><div class="voice-fill" id="voiceFill"></div></div>
+      <span class="voice-time" id="voiceTime" aria-hidden="true">0:00</span>
+    </div>
+    <audio id="voiceAudio" preload="metadata"></audio>
+    <p class="voice-tlabel" data-en="Transcript" data-es="Transcripción">Transcript</p>
+    <blockquote class="voice-transcript" id="voiceTranscript" data-en="Hi! I'm Pilar, the creator of PYLA. This is a quick and easy experience where every question matters. That's why it's important to pay attention to the instructions at each stage, from beginning to end. Welcome to PYLA!" data-es="¡Hola! Soy Pilar, creadora de PYLA. Esta es una experiencia breve y fácil de realizar, en la que cada pregunta cuenta. Por eso, es importante prestar atención a las instrucciones de cada etapa, de principio a fin. ¡Bienvenidos a PYLA!">Hi! I'm Pilar, the creator of PYLA. This is a quick and easy experience where every question matters. That's why it's important to pay attention to the instructions at each stage, from beginning to end. Welcome to PYLA!</blockquote>
+    <button type="button" class="btn-next ready" onclick="continueFromVoice()" data-en="CONTINUE" data-es="CONTINUAR">CONTINUE</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
      SCREEN 2: MODULE 1 — COLOR SPECTRUM
 ═══════════════════════════════════════ -->
 <div class="screen module-screen" id="screen-m1">
@@ -1488,9 +1544,9 @@ body::before {
 
     <div class="module-main">
       <p class="module-eyebrow" data-en="Phase 03 · Visual Selection" data-es="Fase 03 · Selección Visual">Phase 03 · Visual Selection</p>
-      <h2 class="module-title"><em><span data-en="Which images" data-es="¿Qué imágenes">Which images</span></em> <span data-en="attract you most?" data-es="te atraen más?">attract you most?</span></h2>
-      <p class="module-instruction" data-en="Choose the option or options you like most." data-es="Elige la o las opciones que más te gusten.">
-        Choose the option or options you like most.
+      <h2 class="module-title"><em><span data-en="Which image or images" data-es="¿Con qué imagen o imágenes">Which image or images</span></em> <span data-en="do you feel a connection with?" data-es="sientes más afinidad?">do you feel a connection with?</span></h2>
+      <p class="module-instruction" data-en="Look at the five images and choose one or more based on your first impression. You don't need to analyze what they mean." data-es="Observa las cinco imágenes y elige una o varias según tu primera impresión. No necesitas analizar su significado.">
+        Look at the five images and choose one or more based on your first impression. You don't need to analyze what they mean.
       </p>
 
       <div class="generic-grid" id="genericGrid"></div>
@@ -1521,19 +1577,19 @@ body::before {
     <div class="module-main">
       <p class="module-eyebrow" data-en="Phase 04 · Situational Perception" data-es="Fase 04 · Percepción Situacional">Phase 04 · Situational Perception</p>
       <h2 class="module-title"><span data-en="Two final" data-es="Dos últimas">Two final</span> <em><span data-en="observations." data-es="observaciones.">observations.</span></em></h2>
-      <p class="module-instruction" data-en="For each group, choose the image that resonates with you most." data-es="Para cada grupo, elige la imagen que más resuene contigo.">
-        For each group, choose the image that resonates with you most.
+      <p class="module-instruction" data-en="Choose one image from each group based on its question." data-es="Elige una imagen de cada grupo según su pregunta.">
+        Choose one image from each group based on its question.
       </p>
 
       <!-- Aptitude -->
       <div class="hierarchy-section">
-        <p class="hierarchy-label" data-en="GROUP A — Which one inspires you?" data-es="GRUPO A — ¿Cuál te inspira?">GROUP A — Which one inspires you?</p>
+        <p class="hierarchy-label"><span data-en="Group A — Perceptual Aptitudes:" data-es="Grupo A — Aptitudes perceptivas:">Group A — Perceptual Aptitudes:</span> <span class="hl-q" data-en="Which of these images do you find easiest to understand?" data-es="¿Cuál de estas imágenes comprendes con mayor facilidad?">Which of these images do you find easiest to understand?</span></p>
         <div class="hierarchy-options" id="hierarchyAptGrid"></div>
       </div>
 
       <!-- Interest -->
       <div class="hierarchy-section" style="margin-top:32px;">
-        <p class="hierarchy-label" data-en="GROUP B — Which one attracts you most?" data-es="GRUPO B — ¿Cuál te atrae más?">GROUP B — Which one attracts you most?</p>
+        <p class="hierarchy-label"><span data-en="Group B — Interests:" data-es="Grupo B — Intereses:">Group B — Interests:</span> <span class="hl-q" data-en="Which of these images appeals to you most?" data-es="¿Cuál de estas imágenes te atrae más?">Which of these images appeals to you most?</span></p>
         <div class="hierarchy-options" id="hierarchyIntGrid"></div>
       </div>
 
@@ -1644,197 +1700,29 @@ const modules_data = {
   es: ["Espectro de Color", "Percepción Visual", "Autopercepción", "Percepción Situacional"]
 };
 
-// Hierarchy SVGs — evocative premium images, no text descriptions
-// Group A (Aptitude): EA=strategic blocks, TA=coordination dashboard, OA=precision boots
-// Group B (Interest): EI=leader figure, TI=idea lightbulb, OI=observing eye
-const hierarchySVGs = {
-  apt: [
-    // EA — Strategic: wooden blocks being arranged from above (authority/structure)
-    `<svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
-      <defs><linearGradient id="hA1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#1C2A3A"/><stop offset="100%" style="stop-color:#2C3E50"/></linearGradient></defs>
-      <rect width="280" height="200" fill="url(#hA1)"/>
-      <!-- Hand from above placing block -->
-      <rect x="118" y="10" width="44" height="14" rx="3" fill="#C9A99A" opacity="0.7"/>
-      <rect x="124" y="24" width="32" height="28" rx="2" fill="#C9A99A" opacity="0.6"/>
-      <!-- Top block being placed -->
-      <rect x="100" y="62" width="80" height="28" rx="3" fill="#D4A843" opacity="0.95"/>
-      <rect x="104" y="66" width="72" height="20" rx="2" fill="#D4A843" opacity="0.5"/>
-      <!-- Second level blocks -->
-      <rect x="60" y="98" width="70" height="26" rx="3" fill="#4A7FA5" opacity="0.9"/>
-      <rect x="150" y="98" width="70" height="26" rx="3" fill="#4A7FA5" opacity="0.9"/>
-      <!-- Third level blocks -->
-      <rect x="30" y="132" width="55" height="24" rx="3" fill="#7A8A9A" opacity="0.7"/>
-      <rect x="93" y="132" width="55" height="24" rx="3" fill="#7A8A9A" opacity="0.7"/>
-      <rect x="156" y="132" width="55" height="24" rx="3" fill="#7A8A9A" opacity="0.7"/>
-      <!-- Lines connecting -->
-      <line x1="140" y1="90" x2="95" y2="98" stroke="#D4A843" stroke-width="1" opacity="0.4"/>
-      <line x1="140" y1="90" x2="185" y2="98" stroke="#D4A843" stroke-width="1" opacity="0.4"/>
-      <!-- Glow -->
-      <circle cx="140" cy="76" r="50" fill="#D4A843" opacity="0.04"/>
-    </svg>`,
-    // TA — Tactical: coordination dashboard/screens
-    `<svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
-      <defs><linearGradient id="hA2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#0A1828"/><stop offset="100%" style="stop-color:#1A2A3A"/></linearGradient></defs>
-      <rect width="280" height="200" fill="url(#hA2)"/>
-      <!-- Main dashboard screen -->
-      <rect x="30" y="30" width="220" height="120" rx="4" fill="#0A1020" stroke="#2A4A6A" stroke-width="1.5" opacity="0.95"/>
-      <!-- Grid layout inside -->
-      <rect x="38" y="38" width="95" height="50" rx="2" fill="#0F1E30" stroke="#1A3A5A" stroke-width="1" opacity="0.8"/>
-      <rect x="141" y="38" width="101" height="50" rx="2" fill="#0F1E30" stroke="#1A3A5A" stroke-width="1" opacity="0.8"/>
-      <rect x="38" y="95" width="204" height="47" rx="2" fill="#0F1E30" stroke="#1A3A5A" stroke-width="1" opacity="0.8"/>
-      <!-- Chart bars top left -->
-      <rect x="46" y="68" width="8" height="14" rx="1" fill="#4A9ACA" opacity="0.9"/>
-      <rect x="58" y="58" width="8" height="24" rx="1" fill="#4A9ACA" opacity="0.9"/>
-      <rect x="70" y="63" width="8" height="19" rx="1" fill="#D4A843" opacity="0.9"/>
-      <rect x="82" y="54" width="8" height="28" rx="1" fill="#4A9ACA" opacity="0.7"/>
-      <rect x="94" y="60" width="8" height="22" rx="1" fill="#C9A99A" opacity="0.8"/>
-      <!-- Metrics top right -->
-      <rect x="149" y="46" width="40" height="6" rx="1" fill="#4ACA8A" opacity="0.6"/>
-      <rect x="149" y="57" width="60" height="4" rx="1" fill="#4A9ACA" opacity="0.4"/>
-      <rect x="149" y="66" width="50" height="4" rx="1" fill="#4A9ACA" opacity="0.3"/>
-      <rect x="149" y="75" width="35" height="4" rx="1" fill="#D4A843" opacity="0.5"/>
-      <!-- Timeline bottom -->
-      <line x1="46" y1="118" x2="234" y2="118" stroke="#2A4A6A" stroke-width="1" opacity="0.5"/>
-      <circle cx="80" cy="118" r="3" fill="#4A9ACA" opacity="0.8"/>
-      <circle cx="120" cy="118" r="3" fill="#D4A843" opacity="0.8"/>
-      <circle cx="160" cy="118" r="3" fill="#4ACA8A" opacity="0.8"/>
-      <circle cx="200" cy="118" r="3" fill="#4A9ACA" opacity="0.6"/>
-      <line x1="80" y1="115" x2="120" y2="115" stroke="#4A9ACA" stroke-width="1" opacity="0.4"/>
-      <line x1="120" y1="115" x2="160" y2="115" stroke="#D4A843" stroke-width="1" opacity="0.4"/>
-      <line x1="160" y1="115" x2="200" y2="115" stroke="#4ACA8A" stroke-width="1" opacity="0.4"/>
-      <!-- Status dots below screen -->
-      <circle cx="100" cy="162" r="4" fill="#4ACA8A" opacity="0.7"/>
-      <circle cx="116" cy="162" r="4" fill="#D4A843" opacity="0.5"/>
-      <circle cx="132" cy="162" r="4" fill="#4A9ACA" opacity="0.4"/>
-      <circle cx="148" cy="162" r="4" fill="#CA4A2A" opacity="0.4"/>
-      <circle cx="164" cy="162" r="4" fill="#4ACA8A" opacity="0.6"/>
-    </svg>`,
-    // OA — Operational: precision work boots on ground
-    `<svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
-      <defs><linearGradient id="hA3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#1A0E08"/><stop offset="100%" style="stop-color:#2A1A10"/></linearGradient></defs>
-      <rect width="280" height="200" fill="url(#hA3)"/>
-      <!-- Ground line -->
-      <line x1="0" y1="165" x2="280" y2="165" stroke="#6A4A2A" stroke-width="1.5" opacity="0.5"/>
-      <!-- Left boot -->
-      <path d="M55 80 L55 155 Q55 165 75 165 L125 165 Q140 165 140 155 L140 130 Q145 115 155 110 L155 80 Z" fill="#C4724A" opacity="0.95"/>
-      <path d="M60 80 L60 152 Q60 162 78 162 L125 162 Q136 162 137 153 L137 130 Q142 116 152 111 L152 83 Z" fill="#A85A3A" opacity="0.6"/>
-      <!-- Boot laces -->
-      <line x1="75" y1="95" x2="138" y2="95" stroke="#F0EDE8" stroke-width="2" opacity="0.7"/>
-      <line x1="75" y1="108" x2="138" y2="108" stroke="#F0EDE8" stroke-width="2" opacity="0.6"/>
-      <line x1="75" y1="121" x2="138" y2="121" stroke="#F0EDE8" stroke-width="2" opacity="0.5"/>
-      <!-- Right boot (partially behind) -->
-      <path d="M145 88 L145 155 Q145 165 165 165 L210 165 Q225 165 225 155 L225 130 Q230 115 240 110 L240 88 Z" fill="#C4724A" opacity="0.8"/>
-      <path d="M150 88 L150 152 Q150 162 168 162 L208 162 Q220 162 221 153 L221 130 Q226 116 236 111 L236 91 Z" fill="#A85A3A" opacity="0.5"/>
-      <line x1="162" y1="103" x2="222" y2="103" stroke="#F0EDE8" stroke-width="1.5" opacity="0.5"/>
-      <line x1="162" y1="116" x2="222" y2="116" stroke="#F0EDE8" stroke-width="1.5" opacity="0.4"/>
-      <!-- Ground shadow -->
-      <ellipse cx="100" cy="168" rx="55" ry="6" fill="#000" opacity="0.3"/>
-      <ellipse cx="190" cy="168" rx="45" ry="5" fill="#000" opacity="0.2"/>
-      <!-- Subtle spotlight -->
-      <circle cx="140" cy="120" r="80" fill="#C4724A" opacity="0.04"/>
-    </svg>`
-  ],
-  int: [
-    // EI — Strategic interest: leader figure standing on elevated platform
-    `<svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
-      <defs><linearGradient id="hB1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#0A0F1A"/><stop offset="100%" style="stop-color:#1A2030"/></linearGradient></defs>
-      <rect width="280" height="200" fill="url(#hB1)"/>
-      <!-- Elevated platform -->
-      <rect x="80" y="145" width="120" height="20" rx="3" fill="#D4A843" opacity="0.8"/>
-      <rect x="90" y="165" width="100" height="12" rx="2" fill="#C49030" opacity="0.6"/>
-      <rect x="100" y="177" width="80" height="10" rx="2" fill="#B47820" opacity="0.4"/>
-      <!-- Main figure standing tall -->
-      <circle cx="140" cy="68" r="20" fill="#C9A99A" opacity="0.9"/>
-      <!-- Body -->
-      <rect x="122" y="88" width="36" height="55" rx="8" fill="#C9A99A" opacity="0.85"/>
-      <!-- Arms extended (confident pose) -->
-      <rect x="90" y="92" width="34" height="10" rx="5" fill="#C9A99A" opacity="0.7" transform="rotate(-15 107 97)"/>
-      <rect x="156" y="92" width="34" height="10" rx="5" fill="#C9A99A" opacity="0.7" transform="rotate(15 173 97)"/>
-      <!-- Legs -->
-      <rect x="126" y="140" width="14" height="8" rx="3" fill="#C9A99A" opacity="0.8"/>
-      <rect x="140" y="140" width="14" height="8" rx="3" fill="#C9A99A" opacity="0.8"/>
-      <!-- Spotlight from above -->
-      <polygon points="140,0 80,145 200,145" fill="#D4A843" opacity="0.04"/>
-      <polygon points="140,0 100,145 180,145" fill="#D4A843" opacity="0.05"/>
-      <!-- Small figures below looking up -->
-      <circle cx="50" cy="178" r="8" fill="#4A5A6A" opacity="0.5"/>
-      <rect x="44" y="186" width="12" height="14" rx="4" fill="#4A5A6A" opacity="0.4"/>
-      <circle cx="230" cy="178" r="8" fill="#4A5A6A" opacity="0.5"/>
-      <rect x="224" y="186" width="12" height="14" rx="4" fill="#4A5A6A" opacity="0.4"/>
-      <!-- Radiating lines from figure -->
-      <line x1="140" y1="68" x2="40" y2="30" stroke="#D4A843" stroke-width="0.8" opacity="0.2"/>
-      <line x1="140" y1="68" x2="240" y2="30" stroke="#D4A843" stroke-width="0.8" opacity="0.2"/>
-      <line x1="140" y1="68" x2="140" y2="10" stroke="#D4A843" stroke-width="0.8" opacity="0.25"/>
-    </svg>`,
-    // TI — Tactical interest: lightbulb idea/planning
-    `<svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
-      <defs><linearGradient id="hB2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#0A100A"/><stop offset="100%" style="stop-color:#1A2018"/></linearGradient></defs>
-      <rect width="280" height="200" fill="url(#hB2)"/>
-      <!-- Outer glow -->
-      <circle cx="140" cy="90" r="75" fill="#D4A843" opacity="0.05"/>
-      <circle cx="140" cy="90" r="50" fill="#D4A843" opacity="0.06"/>
-      <circle cx="140" cy="90" r="28" fill="#D4A843" opacity="0.08"/>
-      <!-- Lightbulb shape -->
-      <circle cx="140" cy="75" r="38" fill="#1A1A08" stroke="#D4A843" stroke-width="2" opacity="0.95"/>
-      <circle cx="140" cy="75" r="32" fill="#2A2808" opacity="0.8"/>
-      <!-- Inner light filament -->
-      <path d="M130 65 Q140 80 150 65" stroke="#F0D060" stroke-width="2.5" fill="none" opacity="0.9"/>
-      <path d="M125 72 Q140 90 155 72" stroke="#F0D060" stroke-width="2" fill="none" opacity="0.7"/>
-      <circle cx="140" cy="75" r="8" fill="#F0D060" opacity="0.4"/>
-      <!-- Bulb base -->
-      <rect x="128" y="110" width="24" height="8" rx="2" fill="#D4A843" opacity="0.8"/>
-      <rect x="130" y="118" width="20" height="6" rx="2" fill="#C49030" opacity="0.7"/>
-      <rect x="132" y="124" width="16" height="5" rx="2" fill="#B47820" opacity="0.6"/>
-      <!-- Connection lines radiating — ideas -->
-      <line x1="140" y1="37" x2="140" y2="20" stroke="#D4A843" stroke-width="1.5" opacity="0.5"/>
-      <line x1="178" y1="50" x2="195" y2="38" stroke="#D4A843" stroke-width="1.5" opacity="0.4"/>
-      <line x1="178" y1="100" x2="198" y2="112" stroke="#D4A843" stroke-width="1.5" opacity="0.3"/>
-      <line x1="102" y1="50" x2="85" y2="38" stroke="#D4A843" stroke-width="1.5" opacity="0.4"/>
-      <line x1="102" y1="100" x2="82" y2="112" stroke="#D4A843" stroke-width="1.5" opacity="0.3"/>
-      <!-- Small planning nodes -->
-      <circle cx="140" cy="16" r="5" fill="#D4A843" opacity="0.6"/>
-      <circle cx="200" cy="33" r="4" fill="#D4A843" opacity="0.5"/>
-      <circle cx="200" cy="116" r="4" fill="#D4A843" opacity="0.4"/>
-      <circle cx="80" cy="33" r="4" fill="#D4A843" opacity="0.5"/>
-      <circle cx="78" cy="116" r="4" fill="#D4A843" opacity="0.4"/>
-      <!-- Frame/border subtle -->
-      <rect x="20" y="148" width="240" height="2" rx="1" fill="#D4A843" opacity="0.08"/>
-    </svg>`,
-    // OI — Operational interest: close-up observing eye (precision/detail)
-    `<svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
-      <defs>
-        <linearGradient id="hB3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#08080A"/><stop offset="100%" style="stop-color:#12100A"/></linearGradient>
-        <radialGradient id="irisGrad" cx="50%" cy="50%" r="50%"><stop offset="0%" style="stop-color:#8B4A00"/><stop offset="40%" style="stop-color:#C47A20"/><stop offset="70%" style="stop-color:#A06010"/><stop offset="100%" style="stop-color:#6A3A00"/></radialGradient>
-      </defs>
-      <rect width="280" height="200" fill="url(#hB3)"/>
-      <!-- Eye outline / whites -->
-      <ellipse cx="140" cy="100" rx="100" ry="55" fill="#F0EDE8" opacity="0.06"/>
-      <path d="M40 100 Q140 20 240 100 Q140 180 40 100 Z" fill="#1A1208" opacity="0.9"/>
-      <path d="M50 100 Q140 30 230 100 Q140 170 50 100 Z" fill="#100E06" opacity="0.8"/>
-      <!-- Iris -->
-      <circle cx="140" cy="100" r="42" fill="url(#irisGrad)" opacity="0.95"/>
-      <!-- Iris detail lines -->
-      <line x1="140" y1="58" x2="140" y2="142" stroke="#8B4A00" stroke-width="0.8" opacity="0.3"/>
-      <line x1="98" y1="100" x2="182" y2="100" stroke="#8B4A00" stroke-width="0.8" opacity="0.3"/>
-      <line x1="110" y1="70" x2="170" y2="130" stroke="#8B4A00" stroke-width="0.8" opacity="0.2"/>
-      <line x1="170" y1="70" x2="110" y2="130" stroke="#8B4A00" stroke-width="0.8" opacity="0.2"/>
-      <circle cx="140" cy="100" r="42" fill="none" stroke="#C47A20" stroke-width="1" opacity="0.4"/>
-      <circle cx="140" cy="100" r="35" fill="none" stroke="#A06010" stroke-width="0.5" opacity="0.3"/>
-      <!-- Pupil -->
-      <circle cx="140" cy="100" r="18" fill="#050403" opacity="0.98"/>
-      <!-- Pupil highlight -->
-      <circle cx="148" cy="92" r="5" fill="#FDFAF7" opacity="0.18"/>
-      <circle cx="150" cy="90" r="2" fill="#FDFAF7" opacity="0.4"/>
-      <!-- Eyelid detail top -->
-      <path d="M40 100 Q140 25 240 100" fill="none" stroke="#6A5A4A" stroke-width="2" opacity="0.4"/>
-      <!-- Eyelashes subtle -->
-      <line x1="65" y1="78" x2="60" y2="68" stroke="#4A3A2A" stroke-width="1.5" opacity="0.4"/>
-      <line x1="90" y1="62" x2="88" y2="50" stroke="#4A3A2A" stroke-width="1.5" opacity="0.4"/>
-      <line x1="140" y1="55" x2="140" y2="43" stroke="#4A3A2A" stroke-width="1.5" opacity="0.4"/>
-      <line x1="190" y1="62" x2="192" y2="50" stroke="#4A3A2A" stroke-width="1.5" opacity="0.4"/>
-      <line x1="215" y1="78" x2="220" y2="68" stroke="#4A3A2A" stroke-width="1.5" opacity="0.4"/>
-    </svg>`
-  ]
+// ══════════════════════════════════════
+// PYLA UPDATE — imágenes aprobadas (estímulos). Ids y orden idénticos a la versión anterior.
+// ══════════════════════════════════════
+const IMG_BASE = '/pyla-test/assets/img/';
+// Modo de prueba aislada: con ?pyla_test=1 NO se envía nada al Apps Script (ni test ni feedback), por lo que no se
+// crean filas en la hoja ni se activa Systeme.io. Sin el parámetro, el comportamiento es el habitual.
+const PYLA_TEST_MODE = new URLSearchParams(window.location.search).get('pyla_test') === '1';
+const stimulusAlt = {
+  en: { spectrum: n => `Color spectrum ${n} of 6`, image: (n, t) => `Image ${n} of ${t}` },
+  es: { spectrum: n => `Espectro de color ${n} de 6`, image: (n, t) => `Imagen ${n} de ${t}` }
+};
+function preloadImgs(files) { files.forEach(f => { const i = new Image(); i.src = IMG_BASE + f; }); }
+const phaseFiles = {
+  1: ['p1-g1.png','p1-g2.png','p1-g3.png','p1-g4.png','p1-g5.png','p1-g6.png'],
+  2: ['p2-exactas.jpg','p2-sociales.jpg','p2-artes.jpg','p2-salud.jpg','p2-ingenieria.jpg','p2-seguridad.jpg'],
+  3: ['p3-reading.jpg','p3-math.jpg','p3-civic.jpg','p3-adapt.jpg','p3-respect.jpg'],
+  4: ['p4a-strategic.jpg','p4a-tactical.jpg','p4a-operational.jpg','p4b-strategic.jpg','p4b-tactical.jpg','p4b-operational.png']
+};
+
+// Fase 4 — Grupo A (aptitudes perceptivas) y Grupo B (intereses): estratégico / táctico / operativo
+const hierarchyImgs = {
+  apt: ['p4a-strategic.jpg','p4a-tactical.jpg','p4a-operational.jpg'],
+  int: ['p4b-strategic.jpg','p4b-tactical.jpg','p4b-operational.png']
 };
 
 function buildHierarchyGrids() {
@@ -1843,38 +1731,19 @@ function buildHierarchyGrids() {
   if (!aptGrid || !intGrid) return;
 
   const ids = ['strategic','tactical','operational'];
-
-  aptGrid.style.cssText = 'display:grid;grid-template-columns:repeat(3,1fr);gap:12px;';
-  aptGrid.innerHTML = ids.map((id, i) => `
-    <div style="position:relative;cursor:pointer;border-radius:6px;overflow:hidden;
-         border:2px solid ${state.hierarchyApt === id ? 'var(--charcoal)' : 'transparent'};
-         aspect-ratio:1.4/1;transition:all 0.4s ease;"
-         onclick="selectHierarchyApt('${id}')"
+  const card = (group, i, id, sel, handler) => `
+    <div class="pyla-card16"
+         style="border:2px solid ${sel === id ? 'var(--charcoal)' : 'transparent'};"
+         onclick="${handler}('${id}')"
          onmouseenter="this.style.transform='translateY(-3px)';this.style.boxShadow='0 12px 32px rgba(0,0,0,0.18)'"
          onmouseleave="this.style.transform='';this.style.boxShadow=''">
-      ${hierarchySVGs.apt[i]}
-      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(28,28,28,0.3) 0%,transparent 60%);pointer-events:none;"></div>
+      <img class="pyla-img" src="${IMG_BASE}${hierarchyImgs[group][i]}" alt="${stimulusAlt[lang.current].image(i + 1, 3)}" draggable="false" decoding="async">
       <div style="position:absolute;top:8px;right:8px;width:20px;height:20px;background:var(--charcoal);border-radius:50%;
            display:flex;align-items:center;justify-content:center;font-size:9px;color:white;
-           opacity:${state.hierarchyApt === id ? '1' : '0'};transition:all 0.4s ease;">✓</div>
-    </div>
-  `).join('');
-
-  intGrid.style.cssText = 'display:grid;grid-template-columns:repeat(3,1fr);gap:12px;';
-  intGrid.innerHTML = ids.map((id, i) => `
-    <div style="position:relative;cursor:pointer;border-radius:6px;overflow:hidden;
-         border:2px solid ${state.hierarchyInt === id ? 'var(--charcoal)' : 'transparent'};
-         aspect-ratio:1.4/1;transition:all 0.4s ease;"
-         onclick="selectHierarchyInt('${id}')"
-         onmouseenter="this.style.transform='translateY(-3px)';this.style.boxShadow='0 12px 32px rgba(0,0,0,0.18)'"
-         onmouseleave="this.style.transform='';this.style.boxShadow=''">
-      ${hierarchySVGs.int[i]}
-      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(28,28,28,0.3) 0%,transparent 60%);pointer-events:none;"></div>
-      <div style="position:absolute;top:8px;right:8px;width:20px;height:20px;background:var(--charcoal);border-radius:50%;
-           display:flex;align-items:center;justify-content:center;font-size:9px;color:white;
-           opacity:${state.hierarchyInt === id ? '1' : '0'};transition:all 0.4s ease;">✓</div>
-    </div>
-  `).join('');
+           opacity:${sel === id ? '1' : '0'};transition:all 0.4s ease;">✓</div>
+    </div>`;
+  aptGrid.innerHTML = ids.map((id, i) => card('apt', i, id, state.hierarchyApt, 'selectHierarchyApt')).join('');
+  intGrid.innerHTML = ids.map((id, i) => card('int', i, id, state.hierarchyInt, 'selectHierarchyInt')).join('');
 }
 
 // ══════════════════════════════════════
@@ -1917,6 +1786,7 @@ function setLang(l) {
   if (state.currentModule >= 3) buildGenericGrid();
   if (state.currentModule >= 4) buildHierarchyGrids();
   buildDeptDropdown();
+  onLangChangeVoice();
   // Regenerate results if already on results screen
   if (state.currentModule >= 5) generateResults();
   buildSidebars();
@@ -1944,24 +1814,18 @@ function buildSidebars() {
 // ══════════════════════════════════════
 // GRIDS
 // ══════════════════════════════════════
+const spectrumImgs = phaseFiles[1];
+// Proporción natural de cada archivo aprobado (ancho/alto) — se muestran completos, sin recortar
+const spectrumRatios = [2172/724, 2172/724, 1536/655, 2172/724, 2172/724, 2172/724];
 function buildColorGrid() {
   const grid = document.getElementById('colorGrid');
   if (!grid) return;
-  // Color palettes — premium tones, no labels
-  const palettes = [
-    ['#D4A843','#4A7FA5','#C4724A','#A83C3C'],   // 1: warm energy
-    ['#C4724A','#D4A090','#7A5A8A','#A83C3C'],   // 2: warm expressive
-    ['#6A4A7A','#C47A40','#8A8A8A','#A83C3C'],   // 3: contrast creative
-    ['#2C4A2E','#F0EDE8','#4A7FA5','#6B4A2A'],   // 4: nature grounded
-    ['#7A7A7A','#3A6A9A','#1C1C1C','#C4A832'],   // 5: technical precise
-    ['#1C1C1C','#3A5A3A','#2A4A6A','#6A6A6A'],   // 6: sober disciplined
-  ];
-  grid.innerHTML = palettes.map((stripes, i) => `
-    <div class="color-card ${state.colorApt === i+1 ? 'selected' : ''}"
+  grid.classList.add('pyla-spectrum-grid');
+  grid.innerHTML = spectrumImgs.map((f, i) => `
+    <div class="color-card pyla-spectrum ${state.colorApt === i+1 ? 'selected' : ''}"
+         style="aspect-ratio:${spectrumRatios[i]};"
          onclick="selectColor(${i+1})">
-      <div style="display:flex;width:100%;height:100%;border-radius:4px;overflow:hidden;">
-        ${stripes.map(c => `<div style="flex:1;background:${c};"></div>`).join('')}
-      </div>
+      <img class="pyla-img" src="${IMG_BASE}${f}" alt="${stimulusAlt[lang.current].spectrum(i + 1)}" draggable="false" decoding="async">
       <div class="color-card-check">✓</div>
     </div>
   `).join('');
@@ -1973,155 +1837,19 @@ function selectColor(id) {
   document.getElementById('btn-m1').classList.add('ready');
 }
 
-const standSVGs = [
-  // Stand 1: Administrativo — espacio corporativo
-  `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
-    <defs><linearGradient id="s1g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#1a2638"/><stop offset="100%" style="stop-color:#2C4A6E"/></linearGradient></defs>
-    <rect width="400" height="300" fill="url(#s1g)"/>
-    <rect x="60" y="180" width="280" height="12" rx="2" fill="#D4A843" opacity="0.9"/>
-    <rect x="70" y="192" width="8" height="80" fill="#C49030" opacity="0.7"/>
-    <rect x="322" y="192" width="8" height="80" fill="#C49030" opacity="0.7"/>
-    <rect x="140" y="100" width="120" height="78" rx="4" fill="#0A0F1A" opacity="0.95"/>
-    <rect x="144" y="104" width="112" height="66" rx="2" fill="#1A3A6A"/>
-    <line x1="150" y1="118" x2="248" y2="118" stroke="#4A9ACA" stroke-width="1.5" opacity="0.8"/>
-    <line x1="150" y1="128" x2="220" y2="128" stroke="#4A9ACA" stroke-width="1" opacity="0.5"/>
-    <line x1="150" y1="136" x2="235" y2="136" stroke="#4A9ACA" stroke-width="1" opacity="0.5"/>
-    <line x1="150" y1="144" x2="200" y2="144" stroke="#D4A843" stroke-width="1.5" opacity="0.7"/>
-    <rect x="190" y="178" width="20" height="4" rx="1" fill="#888" opacity="0.6"/>
-    <rect x="30" y="30" width="90" height="120" rx="3" fill="#FDFAF7" opacity="0.05"/>
-    <rect x="35" y="100" width="10" height="40" rx="1" fill="#D4A843" opacity="0.8"/>
-    <rect x="50" y="85" width="10" height="55" rx="1" fill="#4A9ACA" opacity="0.8"/>
-    <rect x="65" y="110" width="10" height="30" rx="1" fill="#C9A99A" opacity="0.8"/>
-    <rect x="80" y="90" width="10" height="50" rx="1" fill="#D4A843" opacity="0.6"/>
-    <rect x="270" y="20" width="110" height="140" rx="3" fill="#FDFAF7" opacity="0.03"/>
-    <circle cx="50" cy="250" r="3" fill="#D4A843" opacity="0.4"/>
-    <circle cx="340" cy="255" r="3" fill="#C9A99A" opacity="0.4"/>
-  </svg>`,
-  // Stand 2: Ciencias Sociales — biblioteca/conexión
-  `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
-    <defs><linearGradient id="s2g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#2A1A3A"/><stop offset="100%" style="stop-color:#5A3A6A"/></linearGradient></defs>
-    <rect width="400" height="300" fill="url(#s2g)"/>
-    <rect x="20" y="40" width="18" height="220" rx="2" fill="#6A4A2A" opacity="0.7"/>
-    <rect x="362" y="40" width="18" height="220" rx="2" fill="#6A4A2A" opacity="0.7"/>
-    <rect x="20" y="38" width="360" height="6" rx="1" fill="#8A6A4A" opacity="0.5"/>
-    <rect x="38" y="50" width="14" height="60" rx="1" fill="#C4724A" opacity="0.85"/>
-    <rect x="54" y="55" width="10" height="55" rx="1" fill="#7A5A8A" opacity="0.85"/>
-    <rect x="66" y="52" width="16" height="58" rx="1" fill="#4A7FA5" opacity="0.85"/>
-    <rect x="84" y="56" width="11" height="54" rx="1" fill="#D4A843" opacity="0.85"/>
-    <rect x="97" y="50" width="13" height="60" rx="1" fill="#A83C3C" opacity="0.7"/>
-    <rect x="112" y="54" width="12" height="56" rx="1" fill="#2C4A2E" opacity="0.85"/>
-    <rect x="38" y="116" width="360" height="5" rx="1" fill="#8A6A4A" opacity="0.4"/>
-    <rect x="40" y="123" width="12" height="52" rx="1" fill="#4A7FA5" opacity="0.8"/>
-    <rect x="54" y="126" width="15" height="49" rx="1" fill="#C4724A" opacity="0.8"/>
-    <circle cx="200" cy="140" r="90" fill="#C4724A" opacity="0.06"/>
-    <line x1="200" y1="0" x2="200" y2="80" stroke="#8A8A7A" stroke-width="2" opacity="0.5"/>
-    <circle cx="200" cy="82" r="6" fill="#F0D060" opacity="0.9"/>
-    <ellipse cx="155" cy="188" rx="18" ry="18" fill="#2A1A3A" opacity="0.8"/>
-    <rect x="137" y="204" width="36" height="55" rx="10" fill="#2A1A3A" opacity="0.7"/>
-    <ellipse cx="245" cy="188" rx="18" ry="18" fill="#2A1A3A" opacity="0.8"/>
-    <rect x="227" y="204" width="36" height="55" rx="10" fill="#2A1A3A" opacity="0.7"/>
-    <circle cx="195" cy="194" r="1.5" fill="#C9A99A" opacity="0.5"/>
-    <circle cx="205" cy="194" r="1.5" fill="#C9A99A" opacity="0.5"/>
-  </svg>`,
-  // Stand 3: Artes — estudio de arte
-  `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
-    <defs><linearGradient id="s3g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#2A1A0A"/><stop offset="100%" style="stop-color:#4A2A1A"/></linearGradient></defs>
-    <rect width="400" height="300" fill="url(#s3g)"/>
-    <line x1="180" y1="50" x2="150" y2="240" stroke="#8A6A4A" stroke-width="3" opacity="0.7"/>
-    <line x1="220" y1="50" x2="250" y2="240" stroke="#8A6A4A" stroke-width="3" opacity="0.7"/>
-    <line x1="165" y1="145" x2="235" y2="145" stroke="#8A6A4A" stroke-width="2" opacity="0.5"/>
-    <rect x="155" y="55" width="90" height="120" rx="3" fill="#F7F3EE" opacity="0.92"/>
-    <circle cx="185" cy="95" r="22" fill="#C4724A" opacity="0.7"/>
-    <circle cx="215" cy="105" r="18" fill="#7A5A8A" opacity="0.6"/>
-    <circle cx="200" cy="130" r="15" fill="#4A7FA5" opacity="0.5"/>
-    <rect x="162" y="78" width="30" height="4" rx="2" fill="#D4A843" opacity="0.6" transform="rotate(-15 162 78)"/>
-    <ellipse cx="320" cy="180" rx="45" ry="35" fill="#6A4A2A" opacity="0.8"/>
-    <circle cx="295" cy="168" r="8" fill="#C4724A" opacity="0.9"/>
-    <circle cx="315" cy="162" r="7" fill="#D4A843" opacity="0.9"/>
-    <circle cx="335" cy="165" r="8" fill="#7A5A8A" opacity="0.9"/>
-    <circle cx="350" cy="178" r="7" fill="#4A7FA5" opacity="0.9"/>
-    <line x1="285" y1="140" x2="295" y2="168" stroke="#8A6A4A" stroke-width="3" opacity="0.7"/>
-    <circle cx="60" cy="80" r="4" fill="#C4724A" opacity="0.5"/>
-    <circle cx="80" cy="100" r="5" fill="#7A5A8A" opacity="0.4"/>
-    <polygon points="160,0 240,0 260,55 140,55" fill="#F0D060" opacity="0.04"/>
-  </svg>`,
-  // Stand 4: Salud/Agrarias — laboratorio/naturaleza
-  `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
-    <defs><linearGradient id="s4g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#0A1A0E"/><stop offset="100%" style="stop-color:#1A3A22"/></linearGradient></defs>
-    <rect width="400" height="300" fill="url(#s4g)"/>
-    <rect x="20" y="200" width="360" height="14" rx="2" fill="#C0D4B8" opacity="0.3"/>
-    <path d="M170 100 L155 195 Q155 205 165 205 L235 205 Q245 205 245 195 L230 100 Z" fill="#1A3A22" stroke="#4A9A5A" stroke-width="1.5" opacity="0.9"/>
-    <path d="M175 100 L162 190 Q162 198 170 198 L230 198 Q238 198 238 190 L225 100 Z" fill="#0A4A1A" opacity="0.5"/>
-    <ellipse cx="200" cy="185" rx="35" ry="12" fill="#2A9A4A" opacity="0.7"/>
-    <rect x="165" y="173" width="70" height="14" fill="#2A9A4A" opacity="0.5"/>
-    <circle cx="185" cy="165" r="3" fill="#4ACA6A" opacity="0.6"/>
-    <circle cx="200" cy="155" r="2" fill="#4ACA6A" opacity="0.5"/>
-    <rect x="188" y="75" width="24" height="28" rx="4" fill="#1A3A22" stroke="#4A9A5A" stroke-width="1.5" opacity="0.9"/>
-    <ellipse cx="60" cy="160" rx="35" ry="50" fill="#1A4A1A" opacity="0.8" transform="rotate(-20 60 160)"/>
-    <ellipse cx="80" cy="145" rx="28" ry="42" fill="#2A6A2A" opacity="0.7" transform="rotate(10 80 145)"/>
-    <line x1="70" y1="200" x2="75" y2="260" stroke="#2A4A1A" stroke-width="3" opacity="0.8"/>
-    <path d="M320 60 Q340 80 320 100 Q300 120 320 140 Q340 160 320 180" stroke="#4ACA8A" stroke-width="2" fill="none" opacity="0.7"/>
-    <path d="M360 60 Q340 80 360 100 Q380 120 360 140 Q340 160 360 180" stroke="#4ACA8A" stroke-width="2" fill="none" opacity="0.7"/>
-    <line x1="320" y1="90" x2="360" y2="90" stroke="#2A9A5A" stroke-width="1.5" opacity="0.5"/>
-    <line x1="320" y1="130" x2="360" y2="130" stroke="#2A9A5A" stroke-width="1.5" opacity="0.5"/>
-  </svg>`,
-  // Stand 5: Ingeniería/Tecnología
-  `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
-    <defs><linearGradient id="s5g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#050A14"/><stop offset="100%" style="stop-color:#0A1A2E"/></linearGradient></defs>
-    <rect width="400" height="300" fill="url(#s5g)"/>
-    <rect x="20" y="30" width="60" height="240" rx="3" fill="#0A1828" stroke="#1A3A5A" stroke-width="1" opacity="0.9"/>
-    <rect x="25" y="40" width="50" height="6" rx="1" fill="#1A4A7A" opacity="0.8"/>
-    <rect x="25" y="52" width="50" height="6" rx="1" fill="#1A4A7A" opacity="0.7"/>
-    <circle cx="68" cy="43" r="3" fill="#2ACA4A" opacity="0.9"/>
-    <circle cx="68" cy="55" r="3" fill="#2ACA4A" opacity="0.8"/>
-    <circle cx="68" cy="67" r="3" fill="#CA4A2A" opacity="0.7"/>
-    <rect x="110" y="50" width="200" height="140" rx="4" fill="#080E1A" stroke="#1A4A7A" stroke-width="1.5" opacity="0.95"/>
-    <text x="120" y="75" font-family="monospace" font-size="9" fill="#4ACA8A" opacity="0.9">const system = new PYLA();</text>
-    <text x="120" y="90" font-family="monospace" font-size="9" fill="#4A9ACA" opacity="0.8">  .analyze(perception)</text>
-    <text x="120" y="105" font-family="monospace" font-size="9" fill="#CA9A4A" opacity="0.8">  .process(cognition)</text>
-    <text x="120" y="120" font-family="monospace" font-size="9" fill="#4ACA8A" opacity="0.9">  .output(direction);</text>
-    <text x="120" y="160" font-family="monospace" font-size="9" fill="#CA4A6A" opacity="0.7">▶ 86% accuracy</text>
-    <line x1="320" y1="50" x2="380" y2="50" stroke="#1A4A7A" stroke-width="1" opacity="0.5"/>
-    <line x1="380" y1="50" x2="380" y2="100" stroke="#1A4A7A" stroke-width="1" opacity="0.5"/>
-    <circle cx="320" cy="50" r="3" fill="#4ACA8A" opacity="0.7"/>
-    <circle cx="380" cy="100" r="3" fill="#4A9ACA" opacity="0.7"/>
-    <line x1="0" y1="220" x2="400" y2="220" stroke="#1A4A7A" stroke-width="0.5" opacity="0.2"/>
-    <line x1="0" y1="240" x2="400" y2="240" stroke="#1A4A7A" stroke-width="0.5" opacity="0.15"/>
-  </svg>`,
-  // Stand 6: Defensa/Seguridad
-  `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
-    <defs><linearGradient id="s6g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#050808"/><stop offset="100%" style="stop-color:#0A1A10"/></linearGradient></defs>
-    <rect width="400" height="300" fill="url(#s6g)"/>
-    <path d="M200 30 L270 60 L270 140 Q270 190 200 220 Q130 190 130 140 L130 60 Z" fill="#0A1A0E" stroke="#3A6A3A" stroke-width="2" opacity="0.9"/>
-    <path d="M200 45 L255 70 L255 138 Q255 178 200 204 Q145 178 145 138 L145 70 Z" fill="#0A2A10" opacity="0.7"/>
-    <line x1="200" y1="60" x2="200" y2="200" stroke="#3A6A3A" stroke-width="1" opacity="0.4"/>
-    <line x1="148" y1="100" x2="252" y2="100" stroke="#3A6A3A" stroke-width="1" opacity="0.4"/>
-    <circle cx="200" cy="130" r="20" fill="none" stroke="#4A8A4A" stroke-width="1.5" opacity="0.6"/>
-    <circle cx="200" cy="130" r="5" fill="#4A8A4A" opacity="0.8"/>
-    <circle cx="200" cy="78" r="4" fill="#D4A843" opacity="0.8"/>
-    <circle cx="320" cy="100" r="60" fill="none" stroke="#2A6A2A" stroke-width="1" opacity="0.3"/>
-    <circle cx="320" cy="100" r="40" fill="none" stroke="#2A6A2A" stroke-width="1" opacity="0.2"/>
-    <line x1="320" y1="100" x2="360" y2="55" stroke="#4ACA4A" stroke-width="1.5" opacity="0.6"/>
-    <circle cx="360" cy="55" r="3" fill="#4ACA4A" opacity="0.9"/>
-    <line x1="0" y1="230" x2="400" y2="230" stroke="#2A4A2A" stroke-width="1" opacity="0.3"/>
-    <rect x="50" y="200" width="8" height="30" rx="3" fill="#1A3A1A" opacity="0.7"/>
-    <circle cx="54" cy="194" r="7" fill="#1A3A1A" opacity="0.7"/>
-    <rect x="75" y="205" width="8" height="25" rx="3" fill="#1A3A1A" opacity="0.6"/>
-    <circle cx="79" cy="199" r="7" fill="#1A3A1A" opacity="0.6"/>
-  </svg>`
-];
+// Fase 2 — orden = ids 1..6 (Exactas y Administrativas, Sociales y Humanas, Artes y Diseño, Salud y Agrarias, Ingeniería y Computación, Seguridad y Defensa)
+const standImgs = phaseFiles[2];
 
 function buildStandGrid() {
   const grid = document.getElementById('standGrid');
   if (!grid) return;
   grid.className = 'stand-visual-grid';
-  grid.innerHTML = standSVGs.map((svg, i) => `
-    <div class="stand-visual-card" style="border:2px solid ${state.standInt === i+1 ? 'var(--charcoal)' : 'transparent'};"
+  grid.innerHTML = standImgs.map((f, i) => `
+    <div class="stand-visual-card pyla-p2 ${i === 0 ? 'pyla-p2-wide' : ''}" style="border:2px solid ${state.standInt === i+1 ? 'var(--charcoal)' : 'transparent'};"
          onclick="selectStand(${i+1})"
          onmouseenter="this.style.transform='translateY(-4px)';this.style.boxShadow='0 20px 48px rgba(0,0,0,0.14)'"
          onmouseleave="this.style.transform='';this.style.boxShadow=''">
-      ${svg}
-      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(28,28,28,0.4) 0%,transparent 60%);pointer-events:none;"></div>
+      <img class="pyla-img" src="${IMG_BASE}${f}" alt="${stimulusAlt[lang.current].image(i + 1, 6)}" draggable="false" decoding="async">
       <div style="position:absolute;top:12px;right:12px;width:24px;height:24px;background:var(--charcoal);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:white;opacity:${state.standInt === i+1 ? '1' : '0'};transition:all 0.4s ease;">✓</div>
     </div>
   `).join('');
@@ -2133,203 +1861,26 @@ function selectStand(id) {
   document.getElementById('btn-m2').classList.add('ready');
 }
 
-const genericSVGs = {
-  en: [
-    // Reading & Writing — open book with warm light, recognizable and premium
-    { id: "reading", svg: `<svg viewBox="0 0 260 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
-      <defs>
-        <linearGradient id="g1bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#1A1408"/><stop offset="100%" style="stop-color:#2E2010"/></linearGradient>
-        <radialGradient id="g1glow" cx="50%" cy="60%" r="50%"><stop offset="0%" style="stop-color:#D4A843;stop-opacity:0.15"/><stop offset="100%" style="stop-color:#D4A843;stop-opacity:0"/></radialGradient>
-      </defs>
-      <rect width="260" height="180" fill="url(#g1bg)"/>
-      <rect width="260" height="180" fill="url(#g1glow)"/>
-      <!-- Open book pages -->
-      <path d="M30 55 Q130 45 130 130 Q130 45 230 55 L230 145 Q130 135 130 145 Q130 135 30 145 Z" fill="#F7F3EE" opacity="0.92"/>
-      <!-- Book spine -->
-      <line x1="130" y1="48" x2="130" y2="145" stroke="#C9A99A" stroke-width="1.5" opacity="0.6"/>
-      <!-- Page curl bottom -->
-      <path d="M30 145 Q80 150 130 145" fill="none" stroke="#D4C4B0" stroke-width="1" opacity="0.5"/>
-      <path d="M130 145 Q180 150 230 145" fill="none" stroke="#D4C4B0" stroke-width="1" opacity="0.5"/>
-      <!-- Text lines left page -->
-      <line x1="48" y1="72" x2="118" y2="70" stroke="#8A7A6A" stroke-width="1.5" opacity="0.5"/>
-      <line x1="48" y1="82" x2="115" y2="80" stroke="#8A7A6A" stroke-width="1" opacity="0.4"/>
-      <line x1="48" y1="92" x2="118" y2="90" stroke="#8A7A6A" stroke-width="1" opacity="0.4"/>
-      <line x1="48" y1="102" x2="108" y2="100" stroke="#8A7A6A" stroke-width="1" opacity="0.35"/>
-      <line x1="48" y1="112" x2="116" y2="110" stroke="#8A7A6A" stroke-width="1" opacity="0.35"/>
-      <line x1="48" y1="122" x2="110" y2="120" stroke="#D4A843" stroke-width="1.5" opacity="0.5"/>
-      <!-- Text lines right page -->
-      <line x1="142" y1="72" x2="212" y2="70" stroke="#8A7A6A" stroke-width="1.5" opacity="0.5"/>
-      <line x1="142" y1="82" x2="208" y2="80" stroke="#8A7A6A" stroke-width="1" opacity="0.4"/>
-      <line x1="142" y1="92" x2="212" y2="90" stroke="#8A7A6A" stroke-width="1" opacity="0.4"/>
-      <line x1="142" y1="102" x2="205" y2="100" stroke="#8A7A6A" stroke-width="1" opacity="0.35"/>
-      <line x1="142" y1="112" x2="210" y2="110" stroke="#8A7A6A" stroke-width="1" opacity="0.35"/>
-      <!-- Pen/quill resting on book -->
-      <line x1="155" y1="125" x2="215" y2="128" stroke="#C9A99A" stroke-width="2" opacity="0.7"/>
-      <polygon points="215,128 224,124 218,132" fill="#C9A99A" opacity="0.6"/>
-      <!-- Warm glow under book -->
-      <ellipse cx="130" cy="148" rx="80" ry="8" fill="#D4A843" opacity="0.08"/>
-    </svg>` },
-
-    // Mathematics — clean blackboard with elegant formula, chalk aesthetic
-    { id: "math", svg: `<svg viewBox="0 0 260 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
-      <defs>
-        <linearGradient id="g2bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#0A1210"/><stop offset="100%" style="stop-color:#142018"/></linearGradient>
-      </defs>
-      <rect width="260" height="180" fill="url(#g2bg)"/>
-      <!-- Blackboard frame -->
-      <rect x="20" y="20" width="220" height="140" rx="4" fill="#0E1A14" stroke="#2A4A30" stroke-width="2" opacity="0.9"/>
-      <!-- Chalk dust subtle -->
-      <rect x="20" y="150" width="220" height="10" rx="2" fill="#2A4A30" opacity="0.4"/>
-      <!-- Main equation - elegant and readable -->
-      <text x="50" y="72" font-family="Georgia, serif" font-size="18" fill="#F7F3EE" opacity="0.85" font-style="italic">f(x) = ax² + bx + c</text>
-      <!-- Dividing line -->
-      <line x1="40" y1="88" x2="220" y2="88" stroke="#4A7A5A" stroke-width="0.8" opacity="0.4"/>
-      <!-- Second formula -->
-      <text x="65" y="112" font-family="Georgia, serif" font-size="14" fill="#D4A843" opacity="0.8" font-style="italic">∑ = √(a² + b²)</text>
-      <!-- Small geometric diagram bottom right -->
-      <polygon points="185,125 210,125 197,108" fill="none" stroke="#4ACA8A" stroke-width="1.2" opacity="0.6"/>
-      <line x1="197" y1="108" x2="197" y2="125" stroke="#4ACA8A" stroke-width="0.8" opacity="0.4"/>
-      <!-- Small square symbol -->
-      <rect x="197" y="122" width="4" height="4" fill="none" stroke="#4ACA8A" stroke-width="0.8" opacity="0.5"/>
-      <!-- Chalk piece at bottom -->
-      <rect x="35" y="155" width="18" height="7" rx="2" fill="#F7F3EE" opacity="0.4"/>
-    </svg>` },
-
-    // Civic competencies — people gathered around a table, top-down view
-    { id: "civic", svg: `<svg viewBox="0 0 260 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
-      <defs>
-        <linearGradient id="g3bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#0A0E1A"/><stop offset="100%" style="stop-color:#141828"/></linearGradient>
-        <radialGradient id="g3glow" cx="50%" cy="50%" r="40%"><stop offset="0%" style="stop-color:#4A9ACA;stop-opacity:0.1"/><stop offset="100%" style="stop-color:#4A9ACA;stop-opacity:0"/></radialGradient>
-      </defs>
-      <rect width="260" height="180" fill="url(#g3bg)"/>
-      <rect width="260" height="180" fill="url(#g3glow)"/>
-      <!-- Round table -->
-      <ellipse cx="130" cy="95" rx="58" ry="45" fill="#1A2A3A" stroke="#2A4A6A" stroke-width="1.5" opacity="0.9"/>
-      <ellipse cx="130" cy="95" rx="48" ry="36" fill="#142030" stroke="#1A3A5A" stroke-width="1" opacity="0.7"/>
-      <!-- 6 people around table -->
-      <!-- Top -->
-      <circle cx="130" cy="42" r="11" fill="#2A3A4A" stroke="#4A9ACA" stroke-width="1.5" opacity="0.9"/>
-      <rect x="119" y="53" width="22" height="16" rx="8" fill="#2A3A4A" opacity="0.8"/>
-      <!-- Top right -->
-      <circle cx="184" cy="58" r="10" fill="#2A3A4A" stroke="#C9A99A" stroke-width="1.5" opacity="0.9"/>
-      <rect x="174" y="68" width="20" height="14" rx="7" fill="#2A3A4A" opacity="0.8"/>
-      <!-- Bottom right -->
-      <circle cx="184" cy="132" r="10" fill="#2A3A4A" stroke="#C9A99A" stroke-width="1.5" opacity="0.9"/>
-      <rect x="174" y="118" width="20" height="14" rx="7" fill="#2A3A4A" opacity="0.8"/>
-      <!-- Bottom -->
-      <circle cx="130" cy="148" r="11" fill="#2A3A4A" stroke="#4A9ACA" stroke-width="1.5" opacity="0.9"/>
-      <rect x="119" y="131" width="22" height="16" rx="8" fill="#2A3A4A" opacity="0.8"/>
-      <!-- Bottom left -->
-      <circle cx="76" cy="132" r="10" fill="#2A3A4A" stroke="#C9A99A" stroke-width="1.5" opacity="0.9"/>
-      <rect x="66" y="118" width="20" height="14" rx="7" fill="#2A3A4A" opacity="0.8"/>
-      <!-- Top left -->
-      <circle cx="76" cy="58" r="10" fill="#2A3A4A" stroke="#C9A99A" stroke-width="1.5" opacity="0.9"/>
-      <rect x="66" y="68" width="20" height="14" rx="7" fill="#2A3A4A" opacity="0.8"/>
-      <!-- Connection lines on table -->
-      <line x1="130" y1="95" x2="130" y2="95" stroke="#4A9ACA" stroke-width="0" opacity="0"/>
-      <circle cx="130" cy="95" r="4" fill="#4A9ACA" opacity="0.6"/>
-      <line x1="130" y1="91" x2="130" y2="63" stroke="#4A9ACA" stroke-width="0.8" opacity="0.3"/>
-      <line x1="130" y1="99" x2="130" y2="127" stroke="#4A9ACA" stroke-width="0.8" opacity="0.3"/>
-      <line x1="126" y1="95" x2="102" y2="80" stroke="#C9A99A" stroke-width="0.8" opacity="0.3"/>
-      <line x1="134" y1="95" x2="158" y2="80" stroke="#C9A99A" stroke-width="0.8" opacity="0.3"/>
-    </svg>` },
-
-    // Adaptability — person standing at crossroads/fork, silhouette
-    { id: "adapt", svg: `<svg viewBox="0 0 260 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
-      <defs>
-        <linearGradient id="g4bg" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#080E14"/><stop offset="100%" style="stop-color:#1A2A3A"/></linearGradient>
-        <linearGradient id="g4horizon" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#0A1828;stop-opacity:0"/><stop offset="50%" style="stop-color:#4A9ACA;stop-opacity:0.15"/><stop offset="100%" style="stop-color:#0A1828;stop-opacity:0"/></linearGradient>
-      </defs>
-      <rect width="260" height="180" fill="url(#g4bg)"/>
-      <!-- Horizon glow -->
-      <rect x="0" y="105" width="260" height="20" fill="url(#g4horizon)"/>
-      <!-- Road going straight -->
-      <path d="M130 180 L118 115 L142 115 Z" fill="#1A2A3A" opacity="0.8"/>
-      <!-- Road fork left -->
-      <path d="M118 115 L40 85 L50 75 L122 108 Z" fill="#1A2A3A" opacity="0.7"/>
-      <!-- Road fork right -->
-      <path d="M142 115 L220 85 L210 75 L138 108 Z" fill="#1A2A3A" opacity="0.7"/>
-      <!-- Road markings center -->
-      <line x1="130" y1="140" x2="130" y2="120" stroke="#D4A843" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.5"/>
-      <!-- Horizon line -->
-      <line x1="0" y1="112" x2="260" y2="112" stroke="#4A9ACA" stroke-width="0.5" opacity="0.3"/>
-      <!-- Standing figure at fork -->
-      <circle cx="130" cy="98" r="9" fill="#C9A99A" opacity="0.9"/>
-      <rect x="124" y="107" width="12" height="20" rx="5" fill="#C9A99A" opacity="0.85"/>
-      <!-- Arrows pointing both ways -->
-      <path d="M95 88 L78 82 L88 76" fill="none" stroke="#4A9ACA" stroke-width="1.5" opacity="0.6"/>
-      <path d="M165 88 L182 82 L172 76" fill="none" stroke="#4A9ACA" stroke-width="1.5" opacity="0.6"/>
-      <!-- Stars/sky subtle -->
-      <circle cx="40" cy="30" r="1.5" fill="#F7F3EE" opacity="0.3"/>
-      <circle cx="80" cy="20" r="1" fill="#F7F3EE" opacity="0.2"/>
-      <circle cx="180" cy="25" r="1.5" fill="#F7F3EE" opacity="0.3"/>
-      <circle cx="220" cy="35" r="1" fill="#F7F3EE" opacity="0.2"/>
-      <circle cx="155" cy="15" r="1" fill="#F7F3EE" opacity="0.25"/>
-    </svg>` },
-
-    // Empathy/teamwork — two figures in conversation with dialogue bubbles
-    { id: "respect", svg: `<svg viewBox="0 0 260 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
-      <defs>
-        <linearGradient id="g5bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#0E0A14"/><stop offset="100%" style="stop-color:#1A1420"/></linearGradient>
-        <radialGradient id="g5gl" cx="50%" cy="45%" r="40%"><stop offset="0%" style="stop-color:#C9A99A;stop-opacity:0.1"/><stop offset="100%" style="stop-color:#C9A99A;stop-opacity:0"/></radialGradient>
-      </defs>
-      <rect width="260" height="180" fill="url(#g5bg)"/>
-      <rect width="260" height="180" fill="url(#g5gl)"/>
-
-      <!-- Figure LEFT — leaning slightly right -->
-      <circle cx="72" cy="52" r="14" fill="#2A1A3A" stroke="#C9A99A" stroke-width="1.5" opacity="0.9"/>
-      <path d="M58 76 Q60 66 72 66 Q84 66 86 76 L90 130 Q84 134 72 134 Q60 134 54 130 Z" fill="#2A1A3A" stroke="#C9A99A" stroke-width="1" opacity="0.8"/>
-      <!-- Left arm reaching slightly toward center -->
-      <path d="M86 85 Q105 90 108 98" stroke="#C9A99A" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.7"/>
-      <!-- Left legs -->
-      <line x1="66" y1="134" x2="62" y2="160" stroke="#C9A99A" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
-      <line x1="78" y1="134" x2="82" y2="160" stroke="#C9A99A" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
-
-      <!-- Figure RIGHT — leaning slightly left -->
-      <circle cx="188" cy="52" r="14" fill="#2A1A3A" stroke="#C9A99A" stroke-width="1.5" opacity="0.85"/>
-      <path d="M174 76 Q176 66 188 66 Q200 66 202 76 L206 130 Q200 134 188 134 Q176 134 170 130 Z" fill="#2A1A3A" stroke="#C9A99A" stroke-width="1" opacity="0.75"/>
-      <!-- Right arm reaching slightly toward center -->
-      <path d="M174 85 Q155 90 152 98" stroke="#C9A99A" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.65"/>
-      <!-- Right legs -->
-      <line x1="182" y1="134" x2="178" y2="160" stroke="#C9A99A" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
-      <line x1="194" y1="134" x2="198" y2="160" stroke="#C9A99A" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
-
-      <!-- Dialogue bubble LEFT — coming from left figure -->
-      <rect x="90" y="28" width="34" height="22" rx="8" fill="#C9A99A" opacity="0.18" stroke="#C9A99A" stroke-width="1" opacity="0.5"/>
-      <path d="M96 50 L90 58 L102 50" fill="#C9A99A" opacity="0.18"/>
-      <!-- Lines inside left bubble -->
-      <line x1="97" y1="35" x2="116" y2="35" stroke="#C9A99A" stroke-width="1.5" opacity="0.6"/>
-      <line x1="97" y1="42" x2="112" y2="42" stroke="#C9A99A" stroke-width="1.5" opacity="0.4"/>
-
-      <!-- Dialogue bubble RIGHT — coming from right figure -->
-      <rect x="136" y="28" width="34" height="22" rx="8" fill="#D4A843" opacity="0.14" stroke="#D4A843" stroke-width="1" opacity="0.45"/>
-      <path d="M164 50 L170 58 L158 50" fill="#D4A843" opacity="0.14"/>
-      <!-- Lines inside right bubble — similar pattern -->
-      <line x1="143" y1="35" x2="162" y2="35" stroke="#D4A843" stroke-width="1.5" opacity="0.55"/>
-      <line x1="143" y1="42" x2="157" y2="42" stroke="#D4A843" stroke-width="1.5" opacity="0.4"/>
-
-      <!-- Connection between bubbles — shared understanding -->
-      <line x1="124" y1="39" x2="136" y2="39" stroke="#F7F3EE" stroke-width="0.8" stroke-dasharray="2,2" opacity="0.35"/>
-      <circle cx="130" cy="39" r="2" fill="#F7F3EE" opacity="0.4"/>
-    </svg>` }
-  ]
-};
-genericSVGs.es = genericSVGs.en;
+// Fase 3 — ids y orden idénticos a la versión anterior (contrato de datos: reading, math, civic, adapt, respect)
+const genericImgs = [
+  { id: "reading", file: "p3-reading.jpg" },
+  { id: "math",    file: "p3-math.jpg" },
+  { id: "civic",   file: "p3-civic.jpg" },
+  { id: "adapt",   file: "p3-adapt.jpg" },
+  { id: "respect", file: "p3-respect.jpg" }
+];
 
 function buildGenericGrid() {
   const grid = document.getElementById('genericGrid');
   if (!grid) return;
-  const items = genericSVGs[lang.current];
-  grid.style.cssText = 'display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:48px;';
-  grid.innerHTML = items.map((g, i) => `
-    <div style="position:relative;cursor:pointer;border-radius:6px;overflow:hidden;
-         border:2px solid ${state.generics.includes(g.id) ? 'var(--charcoal)' : 'transparent'};
-         aspect-ratio:1.4/1;transition:all 0.4s ease;"
+  grid.className = 'pyla-grid-3';
+  grid.innerHTML = genericImgs.map((g, i) => `
+    <div class="pyla-card16"
+         style="border:2px solid ${state.generics.includes(g.id) ? 'var(--charcoal)' : 'transparent'};"
          onclick="toggleGeneric('${g.id}')"
          onmouseenter="this.style.transform='translateY(-3px)';this.style.boxShadow='0 12px 32px rgba(0,0,0,0.14)'"
          onmouseleave="this.style.transform='';this.style.boxShadow=''">
-      ${g.svg}
-      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(28,28,28,0.35) 0%,transparent 60%);pointer-events:none;"></div>
+      <img class="pyla-img" src="${IMG_BASE}${g.file}" alt="${stimulusAlt[lang.current].image(i + 1, 5)}" draggable="false" decoding="async">
       <div style="position:absolute;top:8px;right:8px;width:20px;height:20px;background:var(--charcoal);border-radius:50%;
            display:flex;align-items:center;justify-content:center;font-size:9px;color:white;
            opacity:${state.generics.includes(g.id) ? '1' : '0'};transition:all 0.4s ease;">✓</div>
@@ -2413,11 +1964,87 @@ function startTest() {
   state.currentModule = 1;
   buildColorGrid();
   buildSidebars();
+  preloadImgs(phaseFiles[1]);
+  initVoice();
+  showScreen('screen-voice');
+}
+
+// ══════════════════════════════════════
+// NOTA DE VOZ (opcional) — transición bienvenida → Fase 1
+// ══════════════════════════════════════
+function fmtVoice(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
+
+function initVoice() {
+  const a = document.getElementById('voiceAudio');
+  if (!a) return;
+  a.pause();
+  const base = '/pyla-test/assets/audio/pyla-voz-' + lang.current;
+  a.innerHTML = '<source src="' + base + '.m4a" type="audio/mp4"><source src="' + base + '.mp3" type="audio/mpeg">';
+  a.load();
+  resetVoiceUI();
+  if (!a._pylaBound) {
+    a._pylaBound = true;
+    a.addEventListener('timeupdate', () => {
+      const f = document.getElementById('voiceFill');
+      if (f && a.duration) f.style.width = Math.min(100, (a.currentTime / a.duration) * 100) + '%';
+      const t = document.getElementById('voiceTime'); if (t) t.textContent = fmtVoice(a.currentTime);
+    });
+    a.addEventListener('loadedmetadata', () => { const t = document.getElementById('voiceTime'); if (t && !a.currentTime) t.textContent = fmtVoice(a.duration); });
+    a.addEventListener('ended', resetVoiceUI);
+    a.addEventListener('pause', () => setVoiceBtn(false));
+    a.addEventListener('play', () => setVoiceBtn(true));
+    // Si el audio no se puede cargar, se oculta el reproductor: la transcripción y CONTINUAR siguen disponibles.
+    a.addEventListener('error', (ev) => {
+      // Solo se oculta si falla el último formato (mp3) o el propio audio; si falla m4a y mp3 carga, el reproductor se mantiene.
+      const tg = ev.target, srcs = a.querySelectorAll('source');
+      if (tg !== a && tg !== srcs[srcs.length - 1]) return;
+      const p = document.getElementById('voicePlayer'); if (p) p.style.display = 'none';
+    }, true);
+  }
+  const p = document.getElementById('voicePlayer'); if (p) p.style.display = '';
+}
+
+function setVoiceBtn(playing) {
+  const b = document.getElementById('voiceBtn'); if (!b) return;
+  b.setAttribute('aria-pressed', playing ? 'true' : 'false');
+  b.setAttribute('data-en', playing ? 'Pause' : 'Listen');
+  b.setAttribute('data-es', playing ? 'Pausar' : 'Escuchar');
+  b.textContent = b.getAttribute('data-' + lang.current);
+}
+
+function resetVoiceUI() {
+  setVoiceBtn(false);
+  const f = document.getElementById('voiceFill'); if (f) f.style.width = '0%';
+  const a = document.getElementById('voiceAudio');
+  const t = document.getElementById('voiceTime'); if (t) t.textContent = fmtVoice(a && a.duration ? a.duration : 0);
+}
+
+function toggleVoice() {
+  const a = document.getElementById('voiceAudio'); if (!a) return;
+  if (a.paused) { const pr = a.play(); if (pr && pr.catch) pr.catch(() => {}); } else { a.pause(); }
+}
+
+function stopVoice() {
+  const a = document.getElementById('voiceAudio');
+  if (a) { a.pause(); try { a.currentTime = 0; } catch (e) {} }
+  resetVoiceUI();
+}
+
+function continueFromVoice() {
+  stopVoice();
+  preloadImgs(phaseFiles[2]);
   showScreen('screen-m1');
+}
+
+// Cambio de idioma estando en la nota de voz: se detiene y se recarga el audio del idioma elegido.
+function onLangChangeVoice() {
+  const s = document.getElementById('screen-voice');
+  if (s && s.classList.contains('active')) initVoice();
 }
 
 function goToModule(n) {
   state.currentModule = n;
+  if (phaseFiles[n + 1]) preloadImgs(phaseFiles[n + 1]);
   if (n === 2) buildStandGrid();
   if (n === 3) buildGenericGrid();
   if (n === 4) buildHierarchyGrids();
@@ -2515,6 +2142,7 @@ function submitFeedback() {
     fb_comments:  state.feedback.q7
   };
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbygrwKH8GJc4wGO687d3emVn0AacAKKCxjgAJQyw0MhYfS0cne4Rq55bqHr5ZdFjoKOGA/exec';
+  if (PYLA_TEST_MODE) { console.info('[PYLA TEST MODE] feedback NO enviado', payload); return; }
   fetch(SCRIPT_URL, {
     method: 'POST',
     mode: 'no-cors',
@@ -2626,6 +2254,249 @@ function classifyRoleLevel(roleText) {
 
 const levelRank = { operational: 1, tactical: 2, strategic: 3 };
 
+// ══════════════════════════════════════
+// PYLA · Lectura de Competencias Básicas (v4, lenguaje cotidiano)
+// Funciones puras: sin puntuaciones, porcentajes, pesos ni niveles de dominio.
+// Fuente única: se incrusta idéntica en index (L0), L1 y B2B.
+// Salida: lista de bloques [{t:'p', s}, {t:'ul', items:[{b, c, s}]}] → pylaCbToHtml / pylaCbToText.
+// ══════════════════════════════════════
+const PYLA_CB_ORDER = ['reading', 'math', 'civic', 'adapt', 'respect'];
+const PYLA_CB_DISPLAY = ['reading', 'math', 'civic', 'respect', 'adapt'];
+// Matriz aprobada. P = misma línea · C = complementa · cualquier otra área = N (sin relación definida).
+// Áreas: 1 Exactas y Administrativas · 2 Sociales y Humanas · 3 Artes · 4 Salud y Agrarias · 5 Ingeniería · 6 Seguridad y Defensa
+const PYLA_CB_MATRIX = {
+  reading: { P: [2, 3],    C: [1, 6] },
+  math:    { P: [5, 1],    C: [4, 3] },
+  civic:   { P: [2, 6],    C: [4, 1] },
+  respect: { P: [2, 4, 6], C: [1] }
+};
+// Puentes conceptuales aprobados (única referencia jerárquica permitida, solo L1)
+const PYLA_CB_BRIDGE = { math: 'tactical', respect: 'strategic' };
+
+function pylaCbRel(comp, area) {
+  const m = PYLA_CB_MATRIX[comp];
+  if (!m) return null;
+  const a = Number(area);
+  return m.P.indexOf(a) !== -1 ? 'P' : (m.C.indexOf(a) !== -1 ? 'C' : 'N');
+}
+
+const PYLA_CB_TXT = {
+  es: {
+    label: 'Lectura complementaria · Competencias Básicas',
+    def: 'Las competencias básicas son las habilidades que hacen posible aprender cualquier cosa nueva. Están detrás de todo aprendizaje y se fortalecen con la práctica, partiendo de un nivel inicial.',
+    join: (a) => a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1],
+    nums: { 2: 'dos', 3: 'tres', 4: 'cuatro', 5: 'cinco' },
+    taskGer: { reading: 'comunicando ideas', math: 'resolviendo problemas paso a paso', civic: 'siguiendo reglas y participando responsablemente con otros',
+               respect: 'conviviendo con las diferencias', adapt: 'ajustándote a cambios y situaciones nuevas' },
+    taskNoun: { reading: 'Comunicar ideas', math: 'Resolver problemas paso a paso', civic: 'Seguir reglas y participar responsablemente con otros',
+                respect: 'Convivir con las diferencias', adapt: 'Ajustarte a cambios y situaciones nuevas' },
+    leadOne: (c, t) => `Elegiste imágenes que conectan con ${c}, lo que sugiere que probablemente te sientes a gusto ${t}.`,
+    leadAdapt: 'Elegiste una imagen que conecta con Adaptabilidad, lo que sugiere que probablemente te sientes a gusto ajustándote a cambios y situaciones nuevas.',
+    leadMany: (n) => `Elegiste imágenes que conectan con ${n} competencias, lo que sugiere que probablemente te sientes a gusto en tareas como:`,
+    adaptTrans0: 'Es una competencia transversal: aporta a todas las demás. Por sí sola no indica un cambio de rumbo.',
+    adaptTrans1: 'Es una competencia transversal: aporta a todas las demás, sin asociarse a una orientación jerárquica en particular. Por sí sola no indica un cambio de rumbo.',
+    adaptBullet: 'es transversal, aporta a todas las demás.',
+    // L0
+    rel0: {
+      both: (a, i, same) => same ? `se relaciona con tu aptitud e interés en ${a}` : `se relaciona con tu aptitud en ${a} y con tu interés por ${i}`,
+      apt: (a) => `se relaciona con tu aptitud en ${a}`,
+      int: (i) => `se relaciona con tu interés por ${i}`,
+      none: 'no tiene una relación definida con tu aptitud ni con tu interés, lo que abre posibilidades más para explorar',
+      noneBullet: 'abre posibilidades más para explorar'
+    },
+    notChosen0: (list) => `Entre las que no elegiste, quizá convenga revisar cómo te sientes con ${list}.`,
+    // L1
+    link1: 'Esta lectura se suma a tu perfil integrado sin cambiarlo.',
+    rel1: {
+      PP: (a, i, same) => same ? `va en la misma línea de tu aptitud e interés en ${a}` : `va en la misma línea de tu aptitud en ${a} y de tu interés por ${i}`,
+      PC: (a, i) => `va en la misma línea de tu aptitud en ${a} y también complementa tu interés por ${i}`,
+      CP: (a, i) => `complementa tu aptitud en ${a} y va en la misma línea de tu interés por ${i}`,
+      CC: (a, i, same) => same ? `complementa tu aptitud e interés en ${a}` : `complementa tu aptitud en ${a} y tu interés por ${i}`,
+      PN: (a, i, solo) => `va en la misma línea de tu aptitud en ${a}` + (solo ? `; con tu interés por ${i} no hay una relación definida, y eso abre una posibilidad más para explorar` : ''),
+      CN: (a, i, solo) => `complementa tu aptitud en ${a}` + (solo ? `; con tu interés por ${i} no hay una relación definida, y eso abre una posibilidad más para explorar` : ''),
+      NP: (a, i, solo) => `va en la misma línea de tu interés por ${i}` + (solo ? `; con tu aptitud en ${a} no hay una relación definida, y eso abre una posibilidad más para explorar` : ''),
+      NC: (a, i, solo) => `complementa tu interés por ${i}` + (solo ? `; con tu aptitud en ${a} no hay una relación definida, y eso abre una posibilidad más para explorar` : ''),
+      NN: () => 'no tiene una relación definida con tu aptitud ni con tu interés, lo que abre posibilidades más para explorar'
+    },
+    orient: { tactical: 'Táctica', strategic: 'Estratégica' },
+    orientWho: (which, o) => which === 'both' ? `tu orientación ${o}` : which === 'apt' ? `tu orientación natural ${o}` : `tu orientación de interés ${o}`,
+    bridgeAct: { tactical: 'organizar cómo se conectan las partes de un sistema', strategic: 'integrar perspectivas distintas' },
+    bridgeOne: (w, act) => `Con ${w}, esto podría expresarse en ${act}; es una asociación para explorar, no define un rol.`,
+    bridgeBullet: (w, act) => `Con ${w}, podría expresarse en ${act}.`,
+    bridgeNote: ['La asociación con tu orientación es para explorar; no define un rol.', 'Las asociaciones con tu orientación son para explorar; ninguna define un rol.'],
+    segs: { reading: 'expresando ideas por escrito y entendiendo lo que lees', math: 'resolviendo problemas con números y razonando paso a paso',
+            civic: 'cumpliendo reglas y participando con responsabilidad en grupo', respect: 'escuchando ideas distintas a las tuyas',
+            adapt: 'ajustándote a los cambios, que aporta a todas las demás' },
+    notChosen1: (segs) => 'Entre las que no elegiste, quizá convenga revisar qué tan cómodo te sientes ' +
+      (segs.length === 1 ? segs[0] : segs.length === 2 ? segs[0] + ', y ' + segs[1] : segs.slice(0, -1).join('; ') + '; y ' + segs[segs.length - 1]) + '.',
+    // B2B
+    org: {
+      intro: 'Entre lo que eligieron los participantes aparecen estos patrones con sus aptitudes e intereses:',
+      rein: 'Van en la misma línea:', comp: 'Se complementan:', none: 'Sin relación definida, lo que abre posibilidades más para explorar:',
+      adapt: 'Adaptabilidad, cuando aparece, es transversal: aporta a todas las demás y no se asigna a un departamento ni a un nivel.',
+      adaptOnly: 'Entre lo que eligieron los participantes aparece Adaptabilidad, una competencia transversal: aporta a todas las demás y no se asigna a un departamento ni a un nivel.',
+      patterns: 'Son patrones que aparecen entre participantes, a veces desde una o pocas selecciones; no describen a la organización en general.',
+      partial: 'Incluye solo a quienes completaron la Fase 3.'
+    }
+  },
+  en: {
+    label: 'Complementary Reading · Basic Competencies',
+    def: 'Basic competencies are the skills that make it possible to learn anything new. They are behind all learning and grow stronger with practice, starting from an initial level.',
+    join: (a) => a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1],
+    nums: { 2: 'two', 3: 'three', 4: 'four', 5: 'five' },
+    taskGer: { reading: 'communicating ideas', math: 'solving problems step by step', civic: 'following rules and participating responsibly with others',
+               respect: 'getting along with differences', adapt: 'adjusting to change and new situations' },
+    taskNoun: { reading: 'Communicating ideas', math: 'Solving problems step by step', civic: 'Following rules and participating responsibly with others',
+                respect: 'Getting along with differences', adapt: 'Adjusting to change and new situations' },
+    leadOne: (c, t) => `You chose images that connect with ${c}, which suggests you probably feel at ease ${t}.`,
+    leadAdapt: 'You chose an image that connects with Adaptability, which suggests you probably feel at ease adjusting to change and new situations.',
+    leadMany: (n) => `You chose images that connect with ${n} competencies, which suggests you probably feel at ease with tasks like:`,
+    adaptTrans0: 'It is a cross-cutting competency: it contributes to all the others. On its own, it does not indicate a change of direction.',
+    adaptTrans1: 'It is a cross-cutting competency: it contributes to all the others, without being tied to any particular hierarchical orientation. On its own, it does not indicate a change of direction.',
+    adaptBullet: 'it is cross-cutting and contributes to all the others.',
+    rel0: {
+      both: (a, i, same) => same ? `relates to your aptitude and interest in ${a}` : `relates to your aptitude in ${a} and to your interest in ${i}`,
+      apt: (a) => `relates to your aptitude in ${a}`,
+      int: (i) => `relates to your interest in ${i}`,
+      none: 'has no defined relationship with your aptitude or your interest, which opens more possibilities to explore',
+      noneBullet: 'opens more possibilities to explore'
+    },
+    notChosen0: (list) => `Among those you did not choose, it may be worth checking how you feel about ${list}.`,
+    link1: 'This reading adds to your integrated profile without changing it.',
+    rel1: {
+      PP: (a, i, same) => same ? `lines up with your aptitude and interest in ${a}` : `lines up with your aptitude in ${a} and your interest in ${i}`,
+      PC: (a, i) => `lines up with your aptitude in ${a} and also complements your interest in ${i}`,
+      CP: (a, i) => `complements your aptitude in ${a} and lines up with your interest in ${i}`,
+      CC: (a, i, same) => same ? `complements your aptitude and interest in ${a}` : `complements your aptitude in ${a} and your interest in ${i}`,
+      PN: (a, i, solo) => `lines up with your aptitude in ${a}` + (solo ? `; no relationship is defined with your interest in ${i}, which opens one more possibility to explore` : ''),
+      CN: (a, i, solo) => `complements your aptitude in ${a}` + (solo ? `; no relationship is defined with your interest in ${i}, which opens one more possibility to explore` : ''),
+      NP: (a, i, solo) => `lines up with your interest in ${i}` + (solo ? `; no relationship is defined with your aptitude in ${a}, which opens one more possibility to explore` : ''),
+      NC: (a, i, solo) => `complements your interest in ${i}` + (solo ? `; no relationship is defined with your aptitude in ${a}, which opens one more possibility to explore` : ''),
+      NN: () => 'has no defined relationship with your aptitude or your interest, which opens more possibilities to explore'
+    },
+    orient: { tactical: 'Tactical', strategic: 'Strategic' },
+    orientWho: (which, o) => which === 'both' ? `your ${o} orientation` : which === 'apt' ? `your natural ${o} orientation` : `your ${o} interest orientation`,
+    bridgeAct: { tactical: 'organizing how the parts of a system connect', strategic: 'integrating different perspectives' },
+    bridgeOne: (w, act) => `With ${w}, this could show up in ${act}; it is an association to explore and does not define a role.`,
+    bridgeBullet: (w, act) => `With ${w}, it could show up in ${act}.`,
+    bridgeNote: ['The association with your orientation is for exploring; it does not define a role.', 'The associations with your orientation are for exploring; none defines a role.'],
+    segs: { reading: 'expressing ideas in writing and understanding what you read', math: 'solving problems with numbers and reasoning step by step',
+            civic: 'following rules and participating responsibly in a group', respect: 'listening to ideas different from yours',
+            adapt: 'adjusting to change, which contributes to all the others' },
+    notChosen1: (segs) => 'Among those you did not choose, it may be worth checking how comfortable you feel ' +
+      (segs.length === 1 ? segs[0] : segs.length === 2 ? segs[0] + ', and ' + segs[1] : segs.slice(0, -1).join('; ') + '; and ' + segs[segs.length - 1]) + '.',
+    org: {
+      intro: 'Among what participants chose, these patterns appear with their aptitudes and interests:',
+      rein: 'Line up:', comp: 'Complement:', none: 'No defined relationship, which opens more possibilities to explore:',
+      adapt: 'Adaptability, when it appears, is cross-cutting: it contributes to all the others and is not assigned to a department or a level.',
+      adaptOnly: 'Adaptability appears among what participants chose; it is a cross-cutting competency: it contributes to all the others and is not assigned to a department or a level.',
+      patterns: 'These are patterns that appear among participants, sometimes from one or a few selections; they do not describe the organization as a whole.',
+      partial: 'This includes only participants who completed Phase 3.'
+    }
+  }
+};
+
+const pylaCbCap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+// ── L0 / L1 ──
+// o: { level:'L0'|'L1', lang, sel:[ids], apt:1..6, int:1..6, hApt, hInt, names:{id:nombre}, areaNames:{1..6:nombre corto} }
+function pylaCbReading(o) {
+  const lang = o.lang === 'en' ? 'en' : 'es';
+  const T = PYLA_CB_TXT[lang];
+  const L1 = o.level === 'L1';
+  const chosen = PYLA_CB_DISPLAY.filter(c => (o.sel || []).indexOf(c) !== -1);
+  if (!chosen.length) return null;
+  const withArea = chosen.filter(c => c !== 'adapt');
+  const hasAdapt = chosen.indexOf('adapt') !== -1;
+  const a = o.areaNames[o.apt], i = o.areaNames[o.int];
+  const same = Number(o.apt) === Number(o.int);
+  const blocks = [{ t: 'p', s: T.def }];
+  const lead = (s) => (L1 ? T.link1 + ' ' : '') + s;
+
+  // orientación del puente (solo L1)
+  const bridge = (c) => {
+    const b = PYLA_CB_BRIDGE[c];
+    if (!L1 || !b) return null;
+    const ha = o.hApt === b, hi = o.hInt === b;
+    if (!ha && !hi) return null;
+    return { who: T.orientWho(ha && hi ? 'both' : (ha ? 'apt' : 'int'), T.orient[b]), act: T.bridgeAct[b] };
+  };
+  const relText = (c, solo) => {
+    const pat = pylaCbRel(c, o.apt) + pylaCbRel(c, o.int);
+    if (L1) return T.rel1[pat](a, i, pat === 'PP' || pat === 'CC' ? same : solo);
+    if (pat === 'NN') return solo ? T.rel0.none : T.rel0.noneBullet;
+    const rA = pat[0] !== 'N', rI = pat[1] !== 'N';
+    if (rA && rI) return T.rel0.both(a, i, same);
+    return rA ? T.rel0.apt(a) : T.rel0.int(i);
+  };
+
+  if (chosen.length === 1 && hasAdapt) {
+    blocks.push({ t: 'p', s: lead(T.leadAdapt + ' ' + (L1 ? T.adaptTrans1 : T.adaptTrans0)) });
+  } else if (chosen.length === 1) {
+    const c = withArea[0];
+    let s = T.leadOne(o.names[c], T.taskGer[c]) + ' ' + (lang === 'en' ? 'It ' + relText(c, true) : pylaCbCap(relText(c, true))) + '.';
+    const br = bridge(c);
+    if (br) s += ' ' + T.bridgeOne(br.who, br.act);
+    blocks.push({ t: 'p', s: lead(s) });
+  } else {
+    blocks.push({ t: 'p', s: lead(T.leadMany(T.nums[chosen.length])) });
+    let bridges = 0;
+    const items = chosen.map(c => {
+      if (c === 'adapt') return { b: T.taskNoun.adapt, c: o.names.adapt, s: T.adaptBullet };
+      let s = relText(c, false) + '.';
+      const br = bridge(c);
+      if (br) { bridges++; s += ' ' + T.bridgeBullet(br.who, br.act); }
+      return { b: T.taskNoun[c], c: o.names[c], s };
+    });
+    blocks.push({ t: 'ul', items });
+    if (bridges) blocks.push({ t: 'p', s: T.bridgeNote[bridges > 1 ? 1 : 0] });
+  }
+
+  // lo no elegido
+  const notChosen = PYLA_CB_DISPLAY.filter(c => chosen.indexOf(c) === -1);
+  if (notChosen.length) {
+    blocks.push({ t: 'p', s: L1 ? T.notChosen1(notChosen.map(c => T.segs[c])) : T.notChosen0(T.join(notChosen.map(c => o.names[c]))) });
+  }
+  return blocks;
+}
+
+// ── B2B ── o: { lang, rein:[ids], comp:[ids], none:[ids], adapt:boolean, partial:boolean, names:{id:nombre} }
+function pylaCbOrg(o) {
+  const lang = o.lang === 'en' ? 'en' : 'es';
+  const T = PYLA_CB_TXT[lang];
+  const ord = a => PYLA_CB_ORDER.filter(c => c !== 'adapt' && (a || []).indexOf(c) !== -1);
+  const rein = ord(o.rein), comp = ord(o.comp), none = ord(o.none);
+  if (!rein.length && !comp.length && !none.length && !o.adapt) return null;
+  const nm = (a) => T.join(a.map(c => o.names[c]));
+  const blocks = [{ t: 'p', s: T.def }];
+  const items = [];
+  if (rein.length) items.push({ b: T.org.rein, c: '', s: nm(rein) + '.' });
+  if (comp.length) items.push({ b: T.org.comp, c: '', s: nm(comp) + '.' });
+  if (none.length) items.push({ b: T.org.none, c: '', s: nm(none) + '.' });
+  if (items.length) { blocks.push({ t: 'p', s: T.org.intro }); blocks.push({ t: 'ul', items }); }
+  let tail = items.length ? (o.adapt ? T.org.adapt + ' ' : '') + T.org.patterns : (o.adapt ? T.org.adaptOnly : '');
+  if (o.partial) tail += (tail ? ' ' : '') + T.org.partial;
+  if (tail) blocks.push({ t: 'p', s: tail });
+  return blocks;
+}
+
+const pylaCbEsc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+// Etiqueta de viñeta: si ya termina en ':' (B2B) no se agrega otro.
+const pylaCbSep = (it) => (it.b.slice(-1) === ':' ? ' ' : (it.c ? ' (' + it.c + '): ' : ': '));
+function pylaCbToHtml(blocks, cls) {
+  cls = cls || 'cb-text';
+  return blocks.map(b => b.t === 'p'
+    ? `<p class="${cls}">${pylaCbEsc(b.s)}</p>`
+    : `<ul class="cb-list">` + b.items.map(it => `<li class="${cls}"><strong>${pylaCbEsc(it.b)}</strong>${pylaCbEsc(pylaCbSep(it))}${pylaCbEsc(it.s)}</li>`).join('') + `</ul>`
+  ).join('');
+}
+function pylaCbToText(blocks) {
+  return blocks.map((b, k) => {
+    if (b.t === 'p') return (k ? (blocks[k - 1].t === 'p' && /:$/.test(blocks[k - 1].s) && blocks[k].t === 'p' ? '' : '') : '') + b.s;
+    return b.items.map(it => `- **${it.b}**${pylaCbSep(it)}${it.s}`).join('\n');
+  }).reduce((acc, s, k) => acc + (k === 0 ? '' : (blocks[k].t === 'ul' && blocks[k - 1].t === 'p' ? '\n' : '\n\n')) + s, '');
+}
+
 function generateResults() {
   const l = lang.current;
   const aptArea = areas[l].find(a => a.id === state.colorApt);
@@ -2712,7 +2583,7 @@ function generateResults() {
         ? "Your cognitive aptitude and functional interest point to the same domain — a clear performance signal."
         : "Your aptitude and interest point to different domains — a strategic opportunity for unique positioning.",
       structuralProfileLabel: "Structural Profile",
-      genericDev: "Developed Competencies",
+      genericDev: "Your Affinities with Basic Competencies",
       genericUnd: "Growth Opportunities",
       hierarchyLabel: "Structural Orientation",
       currentRoleLabel: "Current Role",
@@ -2744,7 +2615,7 @@ function generateResults() {
         ? "Tu aptitud cognitiva e interés funcional apuntan al mismo dominio — una señal clara de desempeño."
         : "Tu aptitud e interés apuntan a dominios diferentes — una oportunidad estratégica de posicionamiento único.",
       structuralProfileLabel: "Perfil Estructural",
-      genericDev: "Competencias Desarrolladas",
+      genericDev: "Tus Afinidades con Competencias Básicas",
       genericUnd: "Oportunidades de Crecimiento",
       hierarchyLabel: "Orientación Estructural",
       currentRoleLabel: "Cargo Actual",
@@ -2768,6 +2639,20 @@ function generateResults() {
   };
 
   const tx = t[l];
+
+  // Lectura complementaria de Competencias Básicas (L0): solo si hay selecciones de la Fase 3
+  const cbNames = {}; generics[l].forEach(g => { cbNames[g.id] = g.name; });
+  const cbAreaNames = {}; areas[l].forEach(a => { cbAreaNames[a.id] = a.short; });
+  const cbBlocks = pylaCbReading({ level: 'L0', lang: l, sel: state.generics, apt: state.colorApt, int: state.standInt,
+                                  names: cbNames, areaNames: cbAreaNames });
+  const cbBlock = cbBlocks
+    ? `
+
+    <div class="cb-reading">
+        <p class="rb-label">${PYLA_CB_TXT[l].label}</p>
+        ${pylaCbToHtml(cbBlocks)}
+      </div>`
+    : '';
 
   document.getElementById('resultsContainer').innerHTML = `
     <div class="results-header">
@@ -2809,12 +2694,7 @@ function generateResults() {
           ? devGenerics.map(g => `<span class="generic-tag developed">${g.name}</span>`).join('')
           : `<span class="generic-tag" style="color:var(--text-light)">${l === 'en' ? 'None selected' : 'Ninguna seleccionada'}</span>`}
       </div>
-      ${undGenerics.length > 0 ? `
-        <p class="rb-label" style="margin-top:20px;">${tx.genericUnd}</p>
-        <div class="generic-tags">
-          ${undGenerics.map(g => `<span class="generic-tag">${g.name}</span>`).join('')}
-        </div>` : ''}
-    </div>
+    </div>${cbBlock}
 
     <div class="result-block" style="margin-bottom:20px;padding:32px;">
       <p class="rb-label">05 · ${tx.structuralProfileLabel}</p>
@@ -3127,6 +3007,7 @@ function sendTestData() {
   };
 
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbygrwKH8GJc4wGO687d3emVn0AacAKKCxjgAJQyw0MhYfS0cne4Rq55bqHr5ZdFjoKOGA/exec';
+  if (PYLA_TEST_MODE) { console.info('[PYLA TEST MODE] resultados NO enviados', payload); return; }
   fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) }).catch(() => {});
 }
 
@@ -3335,6 +3216,13 @@ window.addEventListener('DOMContentLoaded', function() {
     });
   }
 });
+
+if (PYLA_TEST_MODE) {
+  const b = document.createElement('div');
+  b.textContent = 'TEST MODE · no data is sent';
+  b.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:10000;background:#1C1C1C;color:#F7F3EE;font:11px/1 DM Sans,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border-radius:2px;opacity:.85;pointer-events:none;';
+  document.body.appendChild(b);
+}
 </script>
 </body>
 </html>
