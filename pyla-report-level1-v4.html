@@ -419,6 +419,14 @@ svg.radar{display:block;width:100%;max-width:360px;}
   #m4 .bs-vis{padding:12px 0;margin-bottom:10px;}
   #m4 .risk-box{margin-top:10px;}
 }
+.cb-reading-l{background:#fff;border:1px solid var(--sand);border-left:2px solid var(--rose);border-radius:4px;padding:24px 28px;margin-top:14px;}
+.cb-reading-l .cb-lbl{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-light);margin:0 0 10px;}
+.cb-reading-l .cb-txt{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:300;color:var(--charcoal);line-height:1.75;margin:0;}
+.cb-reading-l p.cb-txt+p.cb-txt,.cb-reading-l .cb-list+p.cb-txt,.cb-reading-l p.cb-txt+.cb-list{margin-top:14px;}
+.cb-reading-l .cb-list{list-style:none;padding:0;margin:10px 0 0;}
+.cb-reading-l li.cb-txt{position:relative;padding-left:18px;margin-top:8px;}
+.cb-reading-l li.cb-txt::before{content:'';position:absolute;left:2px;top:.78em;width:5px;height:5px;border-radius:50%;background:var(--rose);}
+.cb-reading-l li.cb-txt strong{font-weight:500;}
 </style>
 </head>
 <body>
@@ -476,7 +484,7 @@ svg.radar{display:block;width:100%;max-width:360px;}
   <div class="mod-light" id="m2">
     <div class="mod-hdr"><span class="mod-n mod-n-light">02</span><div class="mod-line-light"></div><h2 class="mod-t-light" id="m2t" >Tu <em>mapa</em> cognitivo</h2></div>
     <div class="map-wrap" id="cogMap"></div>
-    <div class="card-l align-row" id="alignCard"></div>
+    <div class="card-l align-row" id="alignCard"></div><div id="cbReading"></div>
   </div>
   <!-- 03 ENTORNOS - dark -->
   <div class="mod-dark" id="m3">
@@ -554,29 +562,6 @@ svg.radar{display:block;width:100%;max-width:360px;}
     <div class="mod-hdr"><span class="mod-n mod-n-light">09</span><div class="mod-line-light"></div><h2 class="mod-t-light" id="m9t" >Caminos <em>afines</em> a tu perfil</h2></div>
     <p class="careers-intro" id="careersIntroTxt">Tu perfil cognitivo es estructuralmente compatible con estos dominios. No como una lista de opciones - como un mapa de contextos donde tu combinación específica de inteligencias produce su mayor impacto.</p>
     <div class="careers" id="careersGrid"></div>
-  </div>
-  <!-- B2B MODULE -->
-  <div class="mod-light" id="mB2B" style="background:var(--cream);border-top:2px solid var(--sand2);">
-    <div class="mod-hdr"><span class="mod-n mod-n-light">+</span><div class="mod-line-light"></div><h2 class="mod-t-light" id="b2bt" >Para líderes que <em>evalúan equipos</em></h2></div>
-    <p id="b2bIntroTxt" style="font-size:14px;color:var(--text-muted);line-height:1.8;max-width:680px;margin-bottom:32px;">Si eres director, gerente o líder evaluando este perfil como parte de una decisión de equipo, aquí está lo que este reporte te dice sobre cómo integrar, desarrollar y posicionar a esta persona.</p>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px;">
-      <div class="card-l">
-        <span class="lbl-l" id="b2bLblIntegrate">COMO INTEGRAR ESTE PERFIL</span>
-        <p class="body-sm-l" id="b2bIntegrate">-</p>
-      </div>
-      <div class="card-l">
-        <span class="lbl-l" id="b2bLblValue">DONDE GENERA MAS VALOR</span>
-        <p class="body-sm-l" id="b2bValue">-</p>
-      </div>
-      <div class="card-l-rose">
-        <span class="lbl-l" id="b2bLblNeeds">QUE NECESITA PARA RENDIR</span>
-        <p class="body-sm-l" id="b2bNeeds">-</p>
-      </div>
-      <div class="card-l-gold">
-        <span class="lbl-l-g" id="b2bLblRisk">RIESGO SI SE SUBUTILIZA</span>
-        <p class="body-sm-l" id="b2bRisk">-</p>
-      </div>
-    </div>
   </div>
   <!-- CLOSING LINE -->
   <div style="background:var(--bg);padding:40px 72px;border-top:1px solid rgba(255,255,255,0.05);">
@@ -1216,6 +1201,249 @@ var PROF_EN={
 
 <script>
 
+// ══════════════════════════════════════
+// PYLA · Lectura de Competencias Básicas (v4, lenguaje cotidiano)
+// Funciones puras: sin puntuaciones, porcentajes, pesos ni niveles de dominio.
+// Fuente única: se incrusta idéntica en index (L0), L1 y B2B.
+// Salida: lista de bloques [{t:'p', s}, {t:'ul', items:[{b, c, s}]}] → pylaCbToHtml / pylaCbToText.
+// ══════════════════════════════════════
+const PYLA_CB_ORDER = ['reading', 'math', 'civic', 'adapt', 'respect'];
+const PYLA_CB_DISPLAY = ['reading', 'math', 'civic', 'respect', 'adapt'];
+// Matriz aprobada. P = misma línea · C = complementa · cualquier otra área = N (sin relación definida).
+// Áreas: 1 Exactas y Administrativas · 2 Sociales y Humanas · 3 Artes · 4 Salud y Agrarias · 5 Ingeniería · 6 Seguridad y Defensa
+const PYLA_CB_MATRIX = {
+  reading: { P: [2, 3],    C: [1, 6] },
+  math:    { P: [5, 1],    C: [4, 3] },
+  civic:   { P: [2, 6],    C: [4, 1] },
+  respect: { P: [2, 4, 6], C: [1] }
+};
+// Puentes conceptuales aprobados (única referencia jerárquica permitida, solo L1)
+const PYLA_CB_BRIDGE = { math: 'tactical', respect: 'strategic' };
+
+function pylaCbRel(comp, area) {
+  const m = PYLA_CB_MATRIX[comp];
+  if (!m) return null;
+  const a = Number(area);
+  return m.P.indexOf(a) !== -1 ? 'P' : (m.C.indexOf(a) !== -1 ? 'C' : 'N');
+}
+
+const PYLA_CB_TXT = {
+  es: {
+    label: 'Lectura complementaria · Competencias Básicas',
+    def: 'Las competencias básicas son las habilidades que hacen posible aprender cualquier cosa nueva. Están detrás de todo aprendizaje y se fortalecen con la práctica, partiendo de un nivel inicial.',
+    join: (a) => a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1],
+    nums: { 2: 'dos', 3: 'tres', 4: 'cuatro', 5: 'cinco' },
+    taskGer: { reading: 'comunicando ideas', math: 'resolviendo problemas paso a paso', civic: 'siguiendo reglas y participando responsablemente con otros',
+               respect: 'conviviendo con las diferencias', adapt: 'ajustándote a cambios y situaciones nuevas' },
+    taskNoun: { reading: 'Comunicar ideas', math: 'Resolver problemas paso a paso', civic: 'Seguir reglas y participar responsablemente con otros',
+                respect: 'Convivir con las diferencias', adapt: 'Ajustarte a cambios y situaciones nuevas' },
+    leadOne: (c, t) => `Elegiste imágenes que conectan con ${c}, lo que sugiere que probablemente te sientes a gusto ${t}.`,
+    leadAdapt: 'Elegiste una imagen que conecta con Adaptabilidad, lo que sugiere que probablemente te sientes a gusto ajustándote a cambios y situaciones nuevas.',
+    leadMany: (n) => `Elegiste imágenes que conectan con ${n} competencias, lo que sugiere que probablemente te sientes a gusto en tareas como:`,
+    adaptTrans0: 'Es una competencia transversal: aporta a todas las demás. Por sí sola no indica un cambio de rumbo.',
+    adaptTrans1: 'Es una competencia transversal: aporta a todas las demás, sin asociarse a una orientación jerárquica en particular. Por sí sola no indica un cambio de rumbo.',
+    adaptBullet: 'es transversal, aporta a todas las demás.',
+    // L0
+    rel0: {
+      both: (a, i, same) => same ? `se relaciona con tu aptitud e interés en ${a}` : `se relaciona con tu aptitud en ${a} y con tu interés por ${i}`,
+      apt: (a) => `se relaciona con tu aptitud en ${a}`,
+      int: (i) => `se relaciona con tu interés por ${i}`,
+      none: 'no tiene una relación definida con tu aptitud ni con tu interés, lo que abre más posibilidades para explorar',
+      noneBullet: 'abre más posibilidades para explorar'
+    },
+    notChosen0: (list) => `Entre las que no elegiste, quizá convenga revisar cómo te sientes con ${list}.`,
+    // L1
+    link1: 'Esta lectura se suma a tu perfil integrado sin cambiarlo.',
+    rel1: {
+      PP: (a, i, same) => same ? `va en la misma línea de tu aptitud e interés en ${a}` : `va en la misma línea de tu aptitud en ${a} y de tu interés por ${i}`,
+      PC: (a, i) => `va en la misma línea de tu aptitud en ${a} y también complementa tu interés por ${i}`,
+      CP: (a, i) => `complementa tu aptitud en ${a} y va en la misma línea de tu interés por ${i}`,
+      CC: (a, i, same) => same ? `complementa tu aptitud e interés en ${a}` : `complementa tu aptitud en ${a} y tu interés por ${i}`,
+      PN: (a, i, solo) => `va en la misma línea de tu aptitud en ${a}` + (solo ? `; con tu interés por ${i} no hay una relación definida, y eso abre una posibilidad más para explorar` : ''),
+      CN: (a, i, solo) => `complementa tu aptitud en ${a}` + (solo ? `; con tu interés por ${i} no hay una relación definida, y eso abre una posibilidad más para explorar` : ''),
+      NP: (a, i, solo) => `va en la misma línea de tu interés por ${i}` + (solo ? `; con tu aptitud en ${a} no hay una relación definida, y eso abre una posibilidad más para explorar` : ''),
+      NC: (a, i, solo) => `complementa tu interés por ${i}` + (solo ? `; con tu aptitud en ${a} no hay una relación definida, y eso abre una posibilidad más para explorar` : ''),
+      NN: () => 'no tiene una relación definida con tu aptitud ni con tu interés, lo que abre más posibilidades para explorar'
+    },
+    orient: { tactical: 'Táctica', strategic: 'Estratégica' },
+    orientWho: (which, o) => which === 'both' ? `tu orientación ${o}` : which === 'apt' ? `tu orientación natural ${o}` : `tu orientación de interés ${o}`,
+    bridgeAct: { tactical: 'organizar cómo se conectan las partes de un sistema', strategic: 'integrar perspectivas distintas' },
+    bridgeOne: (w, act) => `Con ${w}, esto podría expresarse en ${act}; es una asociación para explorar, no define un rol.`,
+    bridgeBullet: (w, act) => `Con ${w}, podría expresarse en ${act}.`,
+    bridgeNote: ['La asociación con tu orientación es para explorar; no define un rol.', 'Las asociaciones con tu orientación son para explorar; ninguna define un rol.'],
+    segs: { reading: 'expresando ideas por escrito y entendiendo lo que lees', math: 'resolviendo problemas con números y razonando paso a paso',
+            civic: 'cumpliendo reglas y participando con responsabilidad en grupo', respect: 'escuchando ideas distintas a las tuyas',
+            adapt: 'ajustándote a los cambios, que aporta a todas las demás' },
+    notChosen1: (segs) => 'Entre las que no elegiste, quizá convenga revisar qué tan cómodo te sientes ' +
+      (segs.length === 1 ? segs[0] : segs.length === 2 ? segs[0] + ', y ' + segs[1] : segs.slice(0, -1).join('; ') + '; y ' + segs[segs.length - 1]) + '.',
+    // B2B
+    org: {
+      intro: 'Entre lo que eligieron los participantes aparecen estos patrones con sus aptitudes e intereses:',
+      rein: 'Van en la misma línea:', comp: 'Se complementan:', none: 'Sin relación definida, lo que abre más posibilidades para explorar:',
+      adapt: 'Adaptabilidad, cuando aparece, es transversal: aporta a todas las demás y no se asigna a un departamento ni a un nivel.',
+      adaptOnly: 'Entre lo que eligieron los participantes aparece Adaptabilidad, una competencia transversal: aporta a todas las demás y no se asigna a un departamento ni a un nivel.',
+      patterns: 'Son patrones que aparecen entre participantes, a veces desde una o pocas selecciones; no describen a la organización en general.',
+      partial: 'Incluye solo a quienes completaron la Fase 3.'
+    }
+  },
+  en: {
+    label: 'Complementary Reading · Basic Competencies',
+    def: 'Basic competencies are the skills that make it possible to learn anything new. They are behind all learning and grow stronger with practice, starting from an initial level.',
+    join: (a) => a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1],
+    nums: { 2: 'two', 3: 'three', 4: 'four', 5: 'five' },
+    taskGer: { reading: 'communicating ideas', math: 'solving problems step by step', civic: 'following rules and participating responsibly with others',
+               respect: 'getting along with differences', adapt: 'adjusting to change and new situations' },
+    taskNoun: { reading: 'Communicating ideas', math: 'Solving problems step by step', civic: 'Following rules and participating responsibly with others',
+                respect: 'Getting along with differences', adapt: 'Adjusting to change and new situations' },
+    leadOne: (c, t) => `You chose images that connect with ${c}, which suggests you probably feel at ease ${t}.`,
+    leadAdapt: 'You chose an image that connects with Adaptability, which suggests you probably feel at ease adjusting to change and new situations.',
+    leadMany: (n) => `You chose images that connect with ${n} competencies, which suggests you probably feel at ease with tasks like:`,
+    adaptTrans0: 'It is a cross-cutting competency: it contributes to all the others. On its own, it does not indicate a change of direction.',
+    adaptTrans1: 'It is a cross-cutting competency: it contributes to all the others, without being tied to any particular hierarchical orientation. On its own, it does not indicate a change of direction.',
+    adaptBullet: 'it is cross-cutting and contributes to all the others.',
+    rel0: {
+      both: (a, i, same) => same ? `relates to your aptitude and interest in ${a}` : `relates to your aptitude in ${a} and to your interest in ${i}`,
+      apt: (a) => `relates to your aptitude in ${a}`,
+      int: (i) => `relates to your interest in ${i}`,
+      none: 'has no defined relationship with your aptitude or your interest, which opens more possibilities to explore',
+      noneBullet: 'opens more possibilities to explore'
+    },
+    notChosen0: (list) => `Among those you did not choose, it may be worth checking how you feel about ${list}.`,
+    link1: 'This reading adds to your integrated profile without changing it.',
+    rel1: {
+      PP: (a, i, same) => same ? `lines up with your aptitude and interest in ${a}` : `lines up with your aptitude in ${a} and your interest in ${i}`,
+      PC: (a, i) => `lines up with your aptitude in ${a} and also complements your interest in ${i}`,
+      CP: (a, i) => `complements your aptitude in ${a} and lines up with your interest in ${i}`,
+      CC: (a, i, same) => same ? `complements your aptitude and interest in ${a}` : `complements your aptitude in ${a} and your interest in ${i}`,
+      PN: (a, i, solo) => `lines up with your aptitude in ${a}` + (solo ? `; no relationship is defined with your interest in ${i}, which opens one more possibility to explore` : ''),
+      CN: (a, i, solo) => `complements your aptitude in ${a}` + (solo ? `; no relationship is defined with your interest in ${i}, which opens one more possibility to explore` : ''),
+      NP: (a, i, solo) => `lines up with your interest in ${i}` + (solo ? `; no relationship is defined with your aptitude in ${a}, which opens one more possibility to explore` : ''),
+      NC: (a, i, solo) => `complements your interest in ${i}` + (solo ? `; no relationship is defined with your aptitude in ${a}, which opens one more possibility to explore` : ''),
+      NN: () => 'has no defined relationship with your aptitude or your interest, which opens more possibilities to explore'
+    },
+    orient: { tactical: 'Tactical', strategic: 'Strategic' },
+    orientWho: (which, o) => which === 'both' ? `your ${o} orientation` : which === 'apt' ? `your natural ${o} orientation` : `your ${o} interest orientation`,
+    bridgeAct: { tactical: 'organizing how the parts of a system connect', strategic: 'integrating different perspectives' },
+    bridgeOne: (w, act) => `With ${w}, this could show up in ${act}; it is an association to explore and does not define a role.`,
+    bridgeBullet: (w, act) => `With ${w}, it could show up in ${act}.`,
+    bridgeNote: ['The association with your orientation is for exploring; it does not define a role.', 'The associations with your orientation are for exploring; none defines a role.'],
+    segs: { reading: 'expressing ideas in writing and understanding what you read', math: 'solving problems with numbers and reasoning step by step',
+            civic: 'following rules and participating responsibly in a group', respect: 'listening to ideas different from yours',
+            adapt: 'adjusting to change, which contributes to all the others' },
+    notChosen1: (segs) => 'Among those you did not choose, it may be worth checking how comfortable you feel ' +
+      (segs.length === 1 ? segs[0] : segs.length === 2 ? segs[0] + ', and ' + segs[1] : segs.slice(0, -1).join('; ') + '; and ' + segs[segs.length - 1]) + '.',
+    org: {
+      intro: 'Among what participants chose, these patterns appear with their aptitudes and interests:',
+      rein: 'Line up:', comp: 'Complement:', none: 'No defined relationship, which opens more possibilities to explore:',
+      adapt: 'Adaptability, when it appears, is cross-cutting: it contributes to all the others and is not assigned to a department or a level.',
+      adaptOnly: 'Adaptability appears among what participants chose; it is a cross-cutting competency: it contributes to all the others and is not assigned to a department or a level.',
+      patterns: 'These are patterns that appear among participants, sometimes from one or a few selections; they do not describe the organization as a whole.',
+      partial: 'This includes only participants who completed Phase 3.'
+    }
+  }
+};
+
+const pylaCbCap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+// ── L0 / L1 ──
+// o: { level:'L0'|'L1', lang, sel:[ids], apt:1..6, int:1..6, hApt, hInt, names:{id:nombre}, areaNames:{1..6:nombre corto} }
+function pylaCbReading(o) {
+  const lang = o.lang === 'en' ? 'en' : 'es';
+  const T = PYLA_CB_TXT[lang];
+  const L1 = o.level === 'L1';
+  const chosen = PYLA_CB_DISPLAY.filter(c => (o.sel || []).indexOf(c) !== -1);
+  if (!chosen.length) return null;
+  const withArea = chosen.filter(c => c !== 'adapt');
+  const hasAdapt = chosen.indexOf('adapt') !== -1;
+  const a = o.areaNames[o.apt], i = o.areaNames[o.int];
+  const same = Number(o.apt) === Number(o.int);
+  const blocks = [{ t: 'p', s: T.def }];
+  const lead = (s) => (L1 ? T.link1 + ' ' : '') + s;
+
+  // orientación del puente (solo L1)
+  const bridge = (c) => {
+    const b = PYLA_CB_BRIDGE[c];
+    if (!L1 || !b) return null;
+    const ha = o.hApt === b, hi = o.hInt === b;
+    if (!ha && !hi) return null;
+    return { who: T.orientWho(ha && hi ? 'both' : (ha ? 'apt' : 'int'), T.orient[b]), act: T.bridgeAct[b] };
+  };
+  const relText = (c, solo) => {
+    const pat = pylaCbRel(c, o.apt) + pylaCbRel(c, o.int);
+    if (L1) return T.rel1[pat](a, i, pat === 'PP' || pat === 'CC' ? same : solo);
+    if (pat === 'NN') return solo ? T.rel0.none : T.rel0.noneBullet;
+    const rA = pat[0] !== 'N', rI = pat[1] !== 'N';
+    if (rA && rI) return T.rel0.both(a, i, same);
+    return rA ? T.rel0.apt(a) : T.rel0.int(i);
+  };
+
+  if (chosen.length === 1 && hasAdapt) {
+    blocks.push({ t: 'p', s: lead(T.leadAdapt + ' ' + (L1 ? T.adaptTrans1 : T.adaptTrans0)) });
+  } else if (chosen.length === 1) {
+    const c = withArea[0];
+    let s = T.leadOne(o.names[c], T.taskGer[c]) + ' ' + (lang === 'en' ? 'It ' + relText(c, true) : pylaCbCap(relText(c, true))) + '.';
+    const br = bridge(c);
+    if (br) s += ' ' + T.bridgeOne(br.who, br.act);
+    blocks.push({ t: 'p', s: lead(s) });
+  } else {
+    blocks.push({ t: 'p', s: lead(T.leadMany(T.nums[chosen.length])) });
+    let bridges = 0;
+    const items = chosen.map(c => {
+      if (c === 'adapt') return { b: T.taskNoun.adapt, c: o.names.adapt, s: T.adaptBullet };
+      let s = relText(c, false) + '.';
+      const br = bridge(c);
+      if (br) { bridges++; s += ' ' + T.bridgeBullet(br.who, br.act); }
+      return { b: T.taskNoun[c], c: o.names[c], s };
+    });
+    blocks.push({ t: 'ul', items });
+    if (bridges) blocks.push({ t: 'p', s: T.bridgeNote[bridges > 1 ? 1 : 0] });
+  }
+
+  // lo no elegido
+  const notChosen = PYLA_CB_DISPLAY.filter(c => chosen.indexOf(c) === -1);
+  if (notChosen.length) {
+    blocks.push({ t: 'p', s: L1 ? T.notChosen1(notChosen.map(c => T.segs[c])) : T.notChosen0(T.join(notChosen.map(c => o.names[c]))) });
+  }
+  return blocks;
+}
+
+// ── B2B ── o: { lang, rein:[ids], comp:[ids], none:[ids], adapt:boolean, partial:boolean, names:{id:nombre} }
+function pylaCbOrg(o) {
+  const lang = o.lang === 'en' ? 'en' : 'es';
+  const T = PYLA_CB_TXT[lang];
+  const ord = a => PYLA_CB_ORDER.filter(c => c !== 'adapt' && (a || []).indexOf(c) !== -1);
+  const rein = ord(o.rein), comp = ord(o.comp), none = ord(o.none);
+  if (!rein.length && !comp.length && !none.length && !o.adapt) return null;
+  const nm = (a) => T.join(a.map(c => o.names[c]));
+  const blocks = [{ t: 'p', s: T.def }];
+  const items = [];
+  if (rein.length) items.push({ b: T.org.rein, c: '', s: nm(rein) + '.' });
+  if (comp.length) items.push({ b: T.org.comp, c: '', s: nm(comp) + '.' });
+  if (none.length) items.push({ b: T.org.none, c: '', s: nm(none) + '.' });
+  if (items.length) { blocks.push({ t: 'p', s: T.org.intro }); blocks.push({ t: 'ul', items }); }
+  let tail = items.length ? (o.adapt ? T.org.adapt + ' ' : '') + T.org.patterns : (o.adapt ? T.org.adaptOnly : '');
+  if (o.partial) tail += (tail ? ' ' : '') + T.org.partial;
+  if (tail) blocks.push({ t: 'p', s: tail });
+  return blocks;
+}
+
+const pylaCbEsc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+// Etiqueta de viñeta: si ya termina en ':' (B2B) no se agrega otro.
+const pylaCbSep = (it) => (it.b.slice(-1) === ':' ? ' ' : (it.c ? ' (' + it.c + '): ' : ': '));
+function pylaCbToHtml(blocks, cls) {
+  cls = cls || 'cb-text';
+  return blocks.map(b => b.t === 'p'
+    ? `<p class="${cls}">${pylaCbEsc(b.s)}</p>`
+    : `<ul class="cb-list">` + b.items.map(it => `<li class="${cls}"><strong>${pylaCbEsc(it.b)}</strong>${pylaCbEsc(pylaCbSep(it))}${pylaCbEsc(it.s)}</li>`).join('') + `</ul>`
+  ).join('');
+}
+function pylaCbToText(blocks) {
+  return blocks.map((b, k) => {
+    if (b.t === 'p') return (k ? (blocks[k - 1].t === 'p' && /:$/.test(blocks[k - 1].s) && blocks[k].t === 'p' ? '' : '') : '') + b.s;
+    return b.items.map(it => `- **${it.b}**${pylaCbSep(it)}${it.s}`).join('\n');
+  }).reduce((acc, s, k) => acc + (k === 0 ? '' : (blocks[k].t === 'ul' && blocks[k - 1].t === 'p' ? '\n' : '\n\n')) + s, '');
+}
+
 function el(id) { return document.getElementById(id); }
 function html(id, h) { var e = el(id); if(e) e.innerHTML = h; }
 function txt(id, t) { var e = el(id); if(e) e.textContent = t; }
@@ -1472,7 +1700,7 @@ function render(p) {
     '<p class="cta-d">' + pr.ctaD + '</p>' +
     '<div class="careers">' + pr.careers.map(function(c){ return '<span class="career">' + c + '</span>'; }).join('') + '</div>' +
     '<div class="btns">' +
-    '<button class="btn-p" onclick="window.open(\'https://pyla.yrelevate.com\',\'_blank\')">Ver Nivel 2</button>' +
+    '<button class="btn-p" onclick="window.open(\'https://pyla.yrelevate.com/pyla-landing-n2-v5.html\',\'_blank\')">Ver Nivel 2</button>' +
     '<button class="btn-s" onclick="window.print()">Descargar PDF</button>' +
     '</div>'
   );
@@ -1667,7 +1895,8 @@ function getP(){
     role:decodeURIComponent(p.get('r')||'Coordinadora de Proyectos'),
     c:p.get('c')||'1',s:p.get('s')||'5',
     ha:p.get('ha')||'tactical',hi:p.get('hi')||'strategic',
-    l:p.get('l')||'es'
+    l:p.get('l')||'es',
+    g:p.get('g')||''
   };
 }
 
@@ -1720,6 +1949,16 @@ function render(p){
     '<div class="al-dot" style="background:'+alDot+';box-shadow:0 0 8px '+alDot+';"></div>'+
     '<div><div class="al-t-l">'+alTitle+'</div><div class="al-d-l">'+alDesc+(sharedLine?'<br><br>'+sharedLine:'')+'</div></div>'
   );
+
+  // Lectura de Competencias Basicas (solo si la URL trae g = ids de la Fase 3)
+  var cbHtml='';
+  if (p.g) {
+    var cbN=isEN?{reading:'Reading & Writing',math:'Mathematics & Logic',civic:'Civic Competencies',adapt:'Adaptability',respect:'Respect & Tolerance'}
+               :{reading:'Lectoescritura',math:'Matemáticas y Lógica',civic:'Competencias Cívicas',adapt:'Adaptabilidad',respect:'Respeto y Tolerancia'};
+    var cbB=pylaCbReading({level:'L1',lang:isEN?'en':'es',sel:p.g.split(',').map(function(x){return x.trim();}),apt:c,int:s,hApt:ha,hInt:hi,names:cbN,areaNames:isEN?AN_EN:AN});
+    if (cbB) cbHtml='<div class="cb-reading-l"><p class="cb-lbl">'+PYLA_CB_TXT[isEN?'en':'es'].label+'</p>'+pylaCbToHtml(cbB,'cb-txt')+'</div>';
+  }
+  html('cbReading',cbHtml);
 
   // S3
   txt('s3i',pr.envI);
@@ -1854,7 +2093,7 @@ function render(p){
     '<h2 class="cta-t">'+(isEN?'PYLA for your organization':'PYLA para tu organización')+'</h2>'+
     '<p class="cta-d">'+(isEN?'Group applications, team reports and workshops for companies and educational institutions. A 30/60/90-day applicability plan, plus organizational positioning analysis.':'Aplicaciones grupales, reportes de equipo y talleres de aplicación para empresas e instituciones educativas. Plan de aplicabilidad de 30/60/90 días, análisis de posicionamiento organizacional.')+'</p>'+
     '<div class="btns">'+
-    '<button class="btn-p" onclick="window.open(\'https://pyla.yrelevate.com\',\'_blank\')">'+(isEN?'View Level 2':'Ver Nivel 2')+'</button>'+
+    '<button class="btn-p" onclick="window.open(\'https://pyla.yrelevate.com/pyla-landing-n2-v5.html\',\'_blank\')">'+(isEN?'View Level 2':'Ver Nivel 2')+'</button>'+
     '<button class="btn-s" onclick="window.print()">'+(isEN?'Download PDF':'Descargar PDF')+'</button>'+
     '</div>'
   );
@@ -2024,4 +2263,4 @@ var DIVERGENCE = {
 </script>
 </body>
 </html>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
+
