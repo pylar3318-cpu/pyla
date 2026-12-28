@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PYLA Nivel 02 — Reporte de Inteligencia Cognitiva Organizacional</title>
+<title>PYLA B2B — Reporte de Inteligencia Cognitiva Organizacional</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -154,9 +154,13 @@ table.ht th.rh{text-align:left;}
 table.ht td{padding:10px 8px;text-align:center;border-radius:2px;font-size:11px;font-weight:400;transition:all 0.25s;cursor:default;}
 table.ht td:hover{filter:brightness(1.1);}
 table.ht td.dept-cell{font-size:10px;color:var(--dk);text-align:left;background:rgba(17,16,16,0.04);border-radius:2px;padding-left:10px;border:1px solid var(--blt);}
-.hh{background:rgba(106,175,122,0.28);color:#2A5A35;}
-.hm2{background:rgba(196,146,74,0.22);color:#6B3D00;}
-.hl{background:rgba(168,90,90,0.2);color:#5A1A1A;}
+.hh{background:rgba(201,169,154,0.38);color:#3A2A22;}
+.hm2{background:rgba(201,169,154,0.22);color:#4A3A32;}
+.hl{background:rgba(201,169,154,0.09);color:#5A4A42;}
+.af1{background:rgba(201,169,154,0.10);color:#3A2A22;}
+.af2{background:rgba(201,169,154,0.24);color:#3A2A22;}
+.af3{background:rgba(201,169,154,0.40);color:#2E1F18;}
+.af4{background:rgba(201,169,154,0.58);color:#2E1F18;}
 .align-b{display:inline-block;padding:2px 7px;border-radius:2px;font-size:9px;background:rgba(17,16,16,0.06);color:var(--dk3);border:1px solid var(--blt);}
 .dept-mini-wrap{overflow-x:auto;}
 table.ht.dept-mini{border-spacing:2px;}
@@ -237,7 +241,7 @@ table.ht.dept-mini td.dept-cell{font-size:9px;padding-left:6px;white-space:nowra
 .lnk-dk{font-size:8px;letter-spacing:0.12em;text-transform:uppercase;color:var(--rg);margin-top:14px;display:inline-block;text-decoration:none;transition:opacity 0.2s;}.lnk-dk:hover{opacity:0.7;}
 .lnk-lt{font-size:8px;letter-spacing:0.12em;text-transform:uppercase;color:var(--dk3);margin-top:14px;display:inline-block;text-decoration:none;transition:opacity 0.2s;}.lnk-lt:hover{opacity:0.6;}
 
-@media(max-width:860px){
+@media screen and (max-width:860px){
   .sb{display:none;}.main{margin-left:0;}
   .hero,.three-col,.two-col,.final,.insights-grid,.rec-grid,.comp-portfolio,.kpi-grid{grid-template-columns:1fr;}
   .hero-r,.cb,.cb-lt,.hdk,.hlt{border-right:none;border-bottom:1px solid var(--bdk);}
@@ -254,18 +258,18 @@ table.ht.dept-mini td.dept-cell{font-size:9px;padding-left:6px;white-space:nowra
 .exec-sum{background:var(--lt4);border-bottom:1px solid var(--blt);padding:36px 48px;}
 .es-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:16px;overflow:visible;}
 .es-col{padding:20px 22px;border-radius:3px;overflow:visible;word-break:normal;}
-.es-col.green{background:rgba(106,175,122,0.1);border:1px solid rgba(106,175,122,0.2);}
-.es-col.red{background:rgba(168,90,90,0.08);border:1px solid rgba(168,90,90,0.16);}
-.es-col.amber{background:rgba(196,146,74,0.1);border:1px solid rgba(196,146,74,0.2);}
+.es-col.green{background:rgba(201,169,154,0.12);border:1px solid rgba(201,169,154,0.28);}
+.es-col.red{background:rgba(201,169,154,0.07);border:1px solid rgba(201,169,154,0.2);}
+.es-col.amber{background:rgba(201,169,154,0.17);border:1px solid rgba(201,169,154,0.34);}
 .es-col-title{font-size:8px;letter-spacing:0.22em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:6px;}
-.es-col.green .es-col-title{color:var(--green);}
-.es-col.red .es-col-title{color:var(--red);}
-.es-col.amber .es-col-title{color:var(--amber);}
+.es-col.green .es-col-title{color:var(--dk3);}
+.es-col.red .es-col-title{color:var(--dk3);}
+.es-col.amber .es-col-title{color:var(--dk3);}
 .es-item{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px;font-size:10px;color:var(--dk);line-height:1.5;}
 .es-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:5px;}
-.es-col.green .es-dot{background:var(--green);}
-.es-col.red .es-dot{background:var(--red);}
-.es-col.amber .es-dot{background:var(--amber);}
+.es-col.green .es-dot{background:var(--rg);}
+.es-col.red .es-dot{background:var(--rg);}
+.es-col.amber .es-dot{background:var(--rg);}
 
 /* ── ADN COGNITIVO ── */
 .adn-section{background:var(--dk2);border-bottom:1px solid var(--bdk);padding:44px 48px;}
@@ -330,6 +334,26 @@ table.ht.dept-mini td.dept-cell{font-size:9px;padding-left:6px;white-space:nowra
 .cp-opp{color:var(--rg) !important;border-top:1px solid rgba(201,169,154,0.15) !important;}
 
 
+
+/* PRINT */
+.pdf-btn{border-left:1px solid var(--bdk);margin-left:2px;}
+@media print{
+  @page{size:Letter;margin:0.4in 0.35in 0.5in;}
+  html,body{background:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .sb,.lang-toggle,#reportGate{display:none !important;}
+  .main{margin-left:0 !important;}
+  .sec{opacity:1 !important;transform:none !important;transition:none !important;}
+  html{scroll-behavior:auto;}
+  .sec,.exec-sum,.adn-section,.sess-incl,.footer{break-inside:avoid;page-break-inside:avoid;}
+  #s-comp,#s-team,#s-pat,#s-road,#s-rec,#s-port{break-inside:auto;page-break-inside:auto;}
+  .cb.sec,.cb-lt.sec{break-inside:auto;page-break-inside:auto;}
+  .p44{padding:34px 40px;}
+  #s-road,#s-rec{break-before:page;page-break-before:always;}
+  .kpi-card,table,tr{break-inside:avoid;page-break-inside:avoid;}
+  .sh-dk,.sh-lt,.ey-dk,.ey-lt{break-after:avoid;page-break-after:avoid;}
+}
+
 /* LANG TOGGLE */
 .lang-toggle{position:fixed;top:16px;right:20px;z-index:300;display:flex;gap:2px;background:rgba(24,22,20,0.92);border:1px solid var(--bdk);border-radius:2px;padding:3px;backdrop-filter:blur(12px);}
 .lang-btn{padding:5px 12px;font-family:'DM Sans',sans-serif;font-size:9px;font-weight:400;letter-spacing:0.12em;text-transform:uppercase;background:transparent;border:none;color:var(--sand);cursor:pointer;transition:all 0.25s;border-radius:1px;}
@@ -361,20 +385,31 @@ span[data-lang="en"],span[data-lang="es"],a[data-lang]{display:inline;}
 .sess-detail{display:flex;flex-direction:column;gap:2px;}
 .sess-dl{font-size:7px;letter-spacing:0.2em;text-transform:uppercase;color:var(--sand);}
 .sess-dv{font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--cream);}
-@media(max-width:860px){
+@media screen and (max-width:860px){
   .sess-banner{grid-template-columns:1fr;}
   .sess-right{border-left:none;border-top:1px solid var(--bdk);}
   .sess-incl-inner{padding:28px 20px;}
 }
 
 .kc-human{font-size:11px;color:var(--dk);line-height:1.45;margin-bottom:8px;font-style:italic;padding:6px 10px;background:rgba(17,16,16,0.04);border-radius:2px;border-left:2px solid var(--rg3);}
+.cb-org{margin:22px 26px 6px;padding:20px 24px;background:rgba(17,16,16,0.04);border-left:2px solid var(--rg);border-radius:2px;}
+.cb-org-lbl{font-size:8px;letter-spacing:0.2em;text-transform:uppercase;color:var(--rg);margin-bottom:10px;}
+.cb-org-txt{font-size:12px;line-height:1.75;color:var(--dk);margin:0;}
+.cb-org p.cb-org-txt+p.cb-org-txt,.cb-org .cb-list+p.cb-org-txt,.cb-org p.cb-org-txt+.cb-list{margin-top:12px;}
+.cb-org .cb-list{list-style:none;padding:0;margin:8px 0 0;}
+.cb-org li.cb-org-txt{position:relative;padding-left:16px;margin-top:6px;}
+.cb-org li.cb-org-txt::before{content:'';position:absolute;left:2px;top:.7em;width:4px;height:4px;border-radius:50%;background:var(--rg);}
+.cb-org li.cb-org-txt strong{font-weight:600;}
+.cb-org-cta{display:inline-block;margin-top:10px;font-size:11px;letter-spacing:0.04em;color:var(--dk);border-bottom:1px solid var(--rg);text-decoration:none;padding-bottom:1px;}
+.cb-org-cta:hover{color:var(--rg);}
+.cb-org-note{font-size:10px;font-style:italic;color:rgba(17,16,16,0.5);margin:14px 0 0;}
 </style>
 </head>
 <body>
 
 <aside class="sb">
   <div class="sb-brand">P<em>Y</em>LA</div>
-  <div class="sb-lvl">Level 02 · Org</div>
+  <div class="sb-lvl">PYLA B2B</div>
   <nav class="sb-nav">
     <a class="sba on" href="#hero"><span class="sba-d"></span>Cover</a>
     <div class="sb-sep"></div>
@@ -406,6 +441,7 @@ span[data-lang="en"],span[data-lang="es"],a[data-lang]{display:inline;}
 <div class="lang-toggle">
   <button class="lang-btn" onclick="setLang('es')">ES</button>
   <button class="lang-btn active" onclick="setLang('en')">EN</button>
+  <button class="lang-btn pdf-btn" onclick="window.print()" title="Print / Save as PDF">PDF</button>
 </div>
 <main class="main">
 
@@ -413,7 +449,7 @@ span[data-lang="en"],span[data-lang="es"],a[data-lang]{display:inline;}
 <section class="hero" id="hero">
   <div class="hero-l">
     <div>
-      <p class="h-ey" id="h-ey-txt">PYLA Level 02 · Organizational Cognitive Intelligence Report</p>
+      <p class="h-ey" id="h-ey-txt">PYLA B2B · Organizational Cognitive Intelligence Report</p>
       <h1 class="h-title" id="h-h1-txt">Organizational<br><em>Cognitive Intelligence</em><br>Executive Report</h1>
       <p class="h-sub" id="h-sub-txt">Collective clarity. Strategic direction. Sustainable impact.</p>
       <div class="h-meta">
@@ -423,7 +459,7 @@ span[data-lang="en"],span[data-lang="es"],a[data-lang]{display:inline;}
         <div class="hm"><span class="hm-l" id="h-meta-sec">Sector</span><span class="hm-v" id="h-sector">—</span></div>
       </div>
     </div>
-    <div class="method-note"><span id="h-method">Pattern observation, trend identification and data correlation from PYLA Level 0. Grounded in psychopedagogy, metacognition and color psychology — validated in GJHSS 2023, double-blind study, 300+ participants, 86% accuracy.</span></div>
+    <div class="method-note"><span id="h-method">Pattern observation, trend identification and data correlation from PYLA Level 0. Grounded in psychopedagogy, metacognition and color psychology. Academic backing: Study applied to more than 300 students and published in 2023 in the Global Journal of Human-Social Science, a U.S. peer-reviewed journal. <a href="https://socialscienceresearch.org/index.php/GJHSS/article/view/103606" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Read the article</a>.</span></div>
   </div>
   <div class="hero-r">
     <div style="font-size:8px;letter-spacing:0.2em;text-transform:uppercase;color:var(--rg);margin-bottom:6px;" id="ki-title">Key Observations</div>
@@ -455,22 +491,22 @@ span[data-lang="en"],span[data-lang="es"],a[data-lang]{display:inline;}
 <!-- RESUMEN EJECUTIVO -->
 <section class="exec-sum" id="s-exec">
   <div class="ey-lt" id="exec-ey">Executive Summary</div>
-  <h2 class="sh-lt" id="exec-h">Three strengths. Three risks. <em>Three priorities.</em></h2>
+  <h2 class="sh-lt" id="exec-h">Three traits. Three observations. <em>Three action paths.</em></h2>
   <div class="es-grid">
     <div class="es-col green">
-      <div class="es-col-title" id="exec-str-title">◎ Main Strengths</div>
+      <div class="es-col-title" id="exec-str-title">◎ Main Traits</div>
       <div class="es-item"><div class="es-dot"></div><span id="exec-str1">High analytical precision — 38% of staff with systematic processing profile.</span></div>
       <div class="es-item"><div class="es-dot"></div><span id="exec-str2">Strong collaboration disposition — 82% self-declare civic competencies.</span></div>
       <div class="es-item"><div class="es-dot"></div><span id="exec-str3">High alignment index (71%) — most people operate where their profile is most efficient.</span></div>
     </div>
     <div class="es-col red">
-      <div class="es-col-title" id="exec-risk-title">◆ Identified Risks</div>
+      <div class="es-col-title" id="exec-risk-title">◆ Worth Observing</div>
       <div class="es-item"><div class="es-dot"></div><span id="exec-risk1">Low adaptability (54%) — risk in organizational transformation processes.</span></div>
       <div class="es-item"><div class="es-dot"></div><span id="exec-risk2">Untapped leadership potential — 34% with natural strategic orientation in non-leadership roles.</span></div>
       <div class="es-item"><div class="es-dot"></div><span id="exec-risk3">Low creative profile diversity (5%) — blind spot in disruptive innovation.</span></div>
     </div>
     <div class="es-col amber">
-      <div class="es-col-title" id="exec-pri-title">▲ Strategic Priorities</div>
+      <div class="es-col-title" id="exec-pri-title">▲ Action Paths</div>
       <div class="es-item"><div class="es-dot"></div><span id="exec-pri1">Activate leadership pipeline with participants showing natural strategic orientation.</span></div>
       <div class="es-item"><div class="es-dot"></div><span id="exec-pri2">Develop adaptability and mathematical logic — highest organizational impact gaps.</span></div>
       <div class="es-item"><div class="es-dot"></div><span id="exec-pri3">Design teams using cognitive complementarity to increase innovation capacity.</span></div>
@@ -518,28 +554,29 @@ span[data-lang="en"],span[data-lang="es"],a[data-lang]{display:inline;}
 <section class="sec lt p44" id="s-comp">
   <div class="ey-lt" id="comp-ey">Generic Competencies</div>
   <h2 class="sh-lt" id="comp-h">The <em>minimum competencies</em> required for any role.</h2>
-  <p class="note-lt" id="comp-note">Minimum competencies for effective performance in any role. Self-declared by participants. Reveals the collective self-concept of core capabilities and identifies where structured development is most needed. Tap any competency for its definition and organizational implications.</p>
+  <p class="note-lt" id="comp-note">Minimum competencies for effective performance in any role. Self-declared by participants. Shows how much of the group each competency connects with, overall and by department. Tap any competency for its definition and organizational implications.</p>
   <div class="three-col" style="margin-top:0;">
     <div class="cb-lt sec" style="opacity:1;transform:none;">
-      <div class="ct-lt" id="comp-lvl-ey">Competency Levels</div>
+      <div class="ct-lt" id="comp-lvl-ey">Group affinity by competency</div>
       <div id="compBars"></div>
     </div>
     <div class="cb-lt sec" style="opacity:1;transform:none;">
       <div class="ct-lt" id="comp-dept-ey">Distribution by Department</div>
-      <p style="font-size:9px;color:rgba(17,16,16,0.45);font-style:italic;margin-bottom:10px;" id="dept-dist-sub">Competency levels by department \u2014 darker cells indicate stronger levels.</p>
+      <p style="font-size:9px;color:rgba(17,16,16,0.45);font-style:italic;margin-bottom:10px;" id="dept-dist-sub">Affinity by competency in each department — darker cells indicate higher affinity.</p>
       <div class="dept-mini-wrap"><table class="ht dept-mini" id="deptCompTbl"></table></div>
       <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;">
-        <div style="display:flex;align-items:center;gap:4px;font-size:8px;color:var(--dk3);"><div style="width:9px;height:9px;border-radius:2px;background:rgba(106,175,122,0.28);border:1px solid rgba(106,175,122,0.3);flex-shrink:0;"></div><span id="dept-leg-green">Strength</span></div>
-        <div style="display:flex;align-items:center;gap:4px;font-size:8px;color:var(--dk3);"><div style="width:9px;height:9px;border-radius:2px;background:rgba(196,146,74,0.22);border:1px solid rgba(196,146,74,0.3);flex-shrink:0;"></div><span id="dept-leg-amber">Opportunity</span></div>
-        <div style="display:flex;align-items:center;gap:4px;font-size:8px;color:var(--dk3);"><div style="width:9px;height:9px;border-radius:2px;background:rgba(168,90,90,0.2);border:1px solid rgba(168,90,90,0.25);flex-shrink:0;"></div><span id="dept-leg-red">Priority</span></div>
+        <div style="display:flex;align-items:center;gap:4px;font-size:8px;color:var(--dk3);"><div style="width:9px;height:9px;border-radius:2px;background:rgba(201,169,154,0.58);border:1px solid rgba(201,169,154,0.45);flex-shrink:0;"></div><span id="dept-leg-4">Shared foundation</span></div>
+        <div style="display:flex;align-items:center;gap:4px;font-size:8px;color:var(--dk3);"><div style="width:9px;height:9px;border-radius:2px;background:rgba(201,169,154,0.40);border:1px solid rgba(201,169,154,0.45);flex-shrink:0;"></div><span id="dept-leg-3">Broad affinity</span></div>
+        <div style="display:flex;align-items:center;gap:4px;font-size:8px;color:var(--dk3);"><div style="width:9px;height:9px;border-radius:2px;background:rgba(201,169,154,0.24);border:1px solid rgba(201,169,154,0.45);flex-shrink:0;"></div><span id="dept-leg-2">Partial affinity</span></div>
+        <div style="display:flex;align-items:center;gap:4px;font-size:8px;color:var(--dk3);"><div style="width:9px;height:9px;border-radius:2px;background:rgba(201,169,154,0.10);border:1px solid rgba(201,169,154,0.45);flex-shrink:0;"></div><span id="dept-leg-1">Focused affinity</span></div>
       </div>
     </div>
     <div class="cb-lt sec" style="opacity:1;transform:none;">
-      <div class="ct-lt" id="comp-gaps-ey">Gap Identification</div>
-      <p style="font-size:9px;color:rgba(17,16,16,0.45);font-style:italic;margin-bottom:12px;" id="comp-gaps-sub">Competencies below 50% are the highest-priority development opportunities.</p>
+      <div class="ct-lt" id="comp-gaps-ey">Organizational reading</div>
+      <p style="font-size:9px;color:rgba(17,16,16,0.45);font-style:italic;margin-bottom:12px;" id="comp-gaps-sub">Ordered from highest to lowest group affinity: Shared foundation (85% or more), Broad affinity (70–84%), Partial affinity (50–69%) and Focused affinity (under 50%).</p>
       <div id="compGaps"></div>
     </div>
-  </div>
+  </div><div id="cbOrgReading"></div>
 </section>
 
 <!-- S3: KEY INDICATORS — derived from real PYLA data -->
@@ -554,19 +591,19 @@ span[data-lang="en"],span[data-lang="es"],a[data-lang]{display:inline;}
 <section class="sec lt p44" id="s-team">
   <div class="ey-lt" id="team-ey">Team Comparison</div>
   <h2 class="sh-lt" id="team-h"><em>Cognitive distribution</em> by area.</h2>
-  <p class="note-lt" id="team-note">Dominant profile and alignment index by area — a department-level view of where cognitive strengths and development priorities concentrate.</p>
+  <p class="note-lt" id="team-note">Dominant profile and alignment index by area — a department-level view of where profiles concentrate and how affinity for each competency varies.</p>
   <div style="display:flex;gap:16px;margin-bottom:10px;flex-wrap:wrap;">
   <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:var(--dk3);">
-    <div style="width:12px;height:12px;border-radius:2px;background:rgba(106,175,122,0.28);border:1px solid rgba(106,175,122,0.3);flex-shrink:0;"></div>
-    <span id="heat-leg-green">Consolidated strength</span>
+    <div style="width:12px;height:12px;border-radius:2px;background:rgba(201,169,154,0.38);border:1px solid rgba(201,169,154,0.45);flex-shrink:0;"></div>
+    <span id="heat-leg-green">Higher affinity / alignment</span>
   </div>
   <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:var(--dk3);">
-    <div style="width:12px;height:12px;border-radius:2px;background:rgba(196,146,74,0.22);border:1px solid rgba(196,146,74,0.3);flex-shrink:0;"></div>
-    <span id="heat-leg-amber">Development opportunity</span>
+    <div style="width:12px;height:12px;border-radius:2px;background:rgba(201,169,154,0.22);border:1px solid rgba(201,169,154,0.35);flex-shrink:0;"></div>
+    <span id="heat-leg-amber">Mid affinity / alignment</span>
   </div>
   <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:var(--dk3);">
-    <div style="width:12px;height:12px;border-radius:2px;background:rgba(168,90,90,0.2);border:1px solid rgba(168,90,90,0.25);flex-shrink:0;"></div>
-    <span id="heat-leg-red">Priority intervention area</span>
+    <div style="width:12px;height:12px;border-radius:2px;background:rgba(201,169,154,0.09);border:1px solid rgba(201,169,154,0.25);flex-shrink:0;"></div>
+    <span id="heat-leg-red">Focused affinity / alignment</span>
   </div>
 </div>
 <div class="heat-wrap"><table class="ht" id="heatTbl"></table></div>
@@ -605,10 +642,10 @@ span[data-lang="en"],span[data-lang="es"],a[data-lang]{display:inline;}
   <div class="sess-incl-inner">
     <div class="ey-dk" id="sess-ey">Included with This Report</div>
     <h2 class="sh-dk" id="sess-h">Delivery & <em>Socialization Session.</em></h2>
-    <p class="note-dk" style="margin-bottom:18px;" id="sess-note">This session is not a service offering. It is part of the Level 2 report — designed to ensure the findings translate into real organizational action.</p>
+    <p class="note-dk" style="margin-bottom:18px;" id="sess-note">This session is not a service offering. It is part of the PYLA B2B report — designed to ensure the findings translate into real organizational action.</p>
     <div class="sess-banner">
       <div class="sess-left">
-        <div class="sess-tag" id="sess-tag">Included with Level 2 Report</div>
+        <div class="sess-tag" id="sess-tag">Included with PYLA B2B Report</div>
         <h3 class="sess-title" id="sess-title">PYLA <em>Delivery &amp; Socialization</em> Session</h3>
         <p class="sess-desc" id="sess-desc">A facilitated 90-minute session with the leadership team to interpret the findings, resolve questions and define initial priorities. The goal is not to present data — it is to convert cognitive intelligence into organizational decisions.</p>
       </div>
@@ -671,7 +708,7 @@ var SECTORS={
   technology:{label:'Technology',strength:[3,5],risk:[2,6],note:'In technology organizations, analytical and creative profiles are core assets. Relational and hierarchical profiles require deliberate integration.',noteEs:'En organizaciones tecnol\u00f3gicas, los perfiles anal\u00edticos y creativos son activos centrales. Los perfiles relacionales y jer\u00e1rquicos requieren una integraci\u00f3n deliberada.'},
   services:{label:'Services',strength:[1,2],risk:[5,6],note:'In service organizations, relational and results-driven profiles generate the most natural output. High technical profiles need communication bridges.',noteEs:'En organizaciones de servicios, los perfiles relacionales y orientados a resultados generan el mayor rendimiento natural. Los perfiles altamente t\u00e9cnicos necesitan puentes de comunicaci\u00f3n.'},
   operations:{label:'Operations & Manufacturing',strength:[4,5,6],risk:[3],note:'Operational organizations benefit from systematic, disciplined and precision-oriented profiles. Creative profiles are a strategic asset if channeled into process improvement.',noteEs:'Las organizaciones operativas se benefician de perfiles sistem\u00e1ticos, disciplinados y orientados a la precisi\u00f3n. Los perfiles creativos son un activo estrat\u00e9gico si se canalizan hacia la mejora de procesos.'},
-  education:{label:'Education',strength:[2,4],risk:[1,6],note:'Educational organizations thrive with empathetic and methodical profiles. Results-only and hierarchical profiles need relational development.',noteEs:'Las organizaciones educativas prosperan con perfiles emp\u00e1ticos y met\u00f3dicos. Los perfiles orientados solo a resultados y los jer\u00e1rquicos necesitan desarrollo relacional.'},
+  education:{label:'Education',strength:[2,4],risk:[1,6],note:'Educational organizations thrive with empathetic and methodical profiles. Results-only and hierarchical profiles benefit from relational practice spaces.',noteEs:'Las organizaciones educativas prosperan con perfiles emp\u00e1ticos y met\u00f3dicos. Los perfiles orientados solo a resultados y los jer\u00e1rquicos se benefician de espacios de pr\u00e1ctica relacional.'},
   sales:{label:'Sales & Commercial',strength:[1,2],risk:[5,6],note:'Sales organizations need extroverted, results-driven and relational profiles. Analytical profiles are high-value in strategy and forecasting roles.',noteEs:'Las organizaciones comerciales necesitan perfiles extrovertidos, orientados a resultados y relacionales. Los perfiles anal\u00edticos son de alto valor en roles de estrategia y proyecci\u00f3n.'},
   health:{label:'Health & Wellbeing',strength:[2,4],risk:[1,6],note:'Health organizations require empathetic, precise and systematic profiles. Speed-first and authority-based profiles need calibration to the care environment.',noteEs:'Las organizaciones de salud requieren perfiles emp\u00e1ticos, precisos y sistem\u00e1ticos. Los perfiles orientados a la velocidad y basados en autoridad necesitan calibrarse al entorno de cuidado.'}
 };
@@ -780,8 +817,8 @@ function buildHeroKI(lang){
     :'Participantes donde aptitud e inter\u00e9s se alinean en el mismo dominio \u2014 ajuste natural entre c\u00f3mo procesan y hacia d\u00f3nde est\u00e1n motivados.';
 
   var health=isEN
-    ?(ORG.alignmentPct>=70?'Strong \u2014 High aptitude-interest alignment index.':'Moderate \u2014 Development opportunities clearly identified.')
-    :(ORG.alignmentPct>=70?'S\u00f3lida \u2014 \u00cdndice de alineaci\u00f3n aptitud-inter\u00e9s alto.':'Moderada \u2014 Oportunidades de desarrollo claramente identificadas.');
+    ?(ORG.alignmentPct>=70?'Strong \u2014 High aptitude-interest alignment index.':'Moderate \u2014 Areas of higher and lower alignment clearly identified.')
+    :(ORG.alignmentPct>=70?'S\u00f3lida \u2014 \u00cdndice de alineaci\u00f3n aptitud-inter\u00e9s alto.':'Moderada \u2014 Zonas de mayor y menor alineaci\u00f3n claramente identificadas.');
   document.getElementById('ki-health-v').textContent=health;
 
   setTimeout(function(){
@@ -794,13 +831,13 @@ function buildProfileBars(lang){
   var el=document.getElementById('profBars');if(!el)return;
   var l=lang||currentLang||'en';
   var sc=SECTORS[ORG.sector]||SECTORS.technology;
-  var strengthTag=l==='en'?'Strength':'Fortaleza';
-  var monitorTag=l==='en'?'Monitor':'Monitorear';
+  var strengthTag=l==='en'?'Sector fit':'Afín al sector';
+  var monitorTag=l==='en'?'Complementary':'Complementario';
   var subText=l==='en'?' of '+ORG.total+' participants':' de '+ORG.total+' participantes';
   el.innerHTML=ORG.profileDist.map(function(p){
     var isStr=sc.strength.indexOf(p.id)>-1;
     var isRsk=sc.risk.indexOf(p.id)>-1;
-    var tag=isStr?'<span style="font-size:7px;color:var(--green);margin-left:4px;letter-spacing:0.1em;text-transform:uppercase;">'+strengthTag+'</span>':isRsk?'<span style="font-size:7px;color:var(--red);margin-left:4px;letter-spacing:0.1em;text-transform:uppercase;">'+monitorTag+'</span>':'';
+    var tag=isStr?'<span style="font-size:7px;color:var(--rg);margin-left:4px;letter-spacing:0.1em;text-transform:uppercase;">'+strengthTag+'</span>':isRsk?'<span style="font-size:7px;color:var(--dk3);margin-left:4px;letter-spacing:0.1em;text-transform:uppercase;">'+monitorTag+'</span>':'';
     var col=PROFILE_COLORS[p.id-1]||'rgba(201,169,154,0.7)';
     var pname=l==='en'?PROFILE_SHORT[p.id]:PROFILE_SHORT_ES[p.id];
     return '<div class="prof-bar-row"><div class="pbr-top"><span class="pbr-name">'+pname+tag+'</span><span class="pbr-pct">'+p.pct+'%</span></div><div class="pbr-track"><div class="pbr-fill" data-w="'+p.pct+'" style="width:0%;background:'+col+'"></div></div><div class="pbr-sub">'+p.pct+subText+'</div></div>';
@@ -860,6 +897,312 @@ function drawDonut(lang){
   }).join('');
 }
 
+// ══════════════════════════════════════
+// PYLA · Lectura de Competencias Básicas (v4, lenguaje cotidiano)
+// Funciones puras: sin puntuaciones, porcentajes, pesos ni niveles de dominio.
+// Fuente única: se incrusta idéntica en index (L0), L1 y B2B.
+// Salida: lista de bloques [{t:'p', s}, {t:'ul', items:[{b, c, s}]}] → pylaCbToHtml / pylaCbToText.
+// ══════════════════════════════════════
+const PYLA_CB_ORDER = ['reading', 'math', 'civic', 'adapt', 'respect'];
+const PYLA_CB_DISPLAY = ['reading', 'math', 'civic', 'respect', 'adapt'];
+// Matriz aprobada. P = misma línea · C = complementa · cualquier otra área = N (sin relación definida).
+// Áreas: 1 Exactas y Administrativas · 2 Sociales y Humanas · 3 Artes · 4 Salud y Agrarias · 5 Ingeniería · 6 Seguridad y Defensa
+const PYLA_CB_MATRIX = {
+  reading: { P: [2, 3],    C: [1, 6] },
+  math:    { P: [5, 1],    C: [4, 3] },
+  civic:   { P: [2, 6],    C: [4, 1] },
+  respect: { P: [2, 4, 6], C: [1] }
+};
+// Puentes conceptuales aprobados (única referencia jerárquica permitida, solo L1)
+const PYLA_CB_BRIDGE = { math: 'tactical', respect: 'strategic' };
+
+function pylaCbRel(comp, area) {
+  const m = PYLA_CB_MATRIX[comp];
+  if (!m) return null;
+  const a = Number(area);
+  return m.P.indexOf(a) !== -1 ? 'P' : (m.C.indexOf(a) !== -1 ? 'C' : 'N');
+}
+
+const PYLA_CB_TXT = {
+  es: {
+    label: 'Lectura complementaria · Competencias Básicas',
+    def: 'Las competencias básicas son las habilidades que hacen posible aprender cualquier cosa nueva. Están detrás de todo aprendizaje y se fortalecen con la práctica, partiendo de un nivel inicial.',
+    join: (a) => a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1],
+    nums: { 2: 'dos', 3: 'tres', 4: 'cuatro', 5: 'cinco' },
+    taskGer: { reading: 'comunicando ideas', math: 'resolviendo problemas paso a paso', civic: 'siguiendo reglas y participando responsablemente con otros',
+               respect: 'conviviendo con las diferencias', adapt: 'ajustándote a cambios y situaciones nuevas' },
+    taskNoun: { reading: 'Comunicar ideas', math: 'Resolver problemas paso a paso', civic: 'Seguir reglas y participar responsablemente con otros',
+                respect: 'Convivir con las diferencias', adapt: 'Ajustarte a cambios y situaciones nuevas' },
+    leadOne: (c, t) => `Elegiste imágenes que conectan con ${c}, lo que sugiere que probablemente te sientes a gusto ${t}.`,
+    leadAdapt: 'Elegiste una imagen que conecta con Adaptabilidad, lo que sugiere que probablemente te sientes a gusto ajustándote a cambios y situaciones nuevas.',
+    leadMany: (n) => `Elegiste imágenes que conectan con ${n} competencias, lo que sugiere que probablemente te sientes a gusto en tareas como:`,
+    adaptTrans0: 'Es una competencia transversal: aporta a todas las demás. Por sí sola no indica un cambio de rumbo.',
+    adaptTrans1: 'Es una competencia transversal: aporta a todas las demás, sin asociarse a una orientación jerárquica en particular. Por sí sola no indica un cambio de rumbo.',
+    adaptBullet: 'es transversal, aporta a todas las demás.',
+    // L0
+    rel0: {
+      both: (a, i, same) => same ? `se relaciona con tu aptitud e interés en ${a}` : `se relaciona con tu aptitud en ${a} y con tu interés por ${i}`,
+      apt: (a) => `se relaciona con tu aptitud en ${a}`,
+      int: (i) => `se relaciona con tu interés por ${i}`,
+      none: 'no tiene una relación definida con tu aptitud ni con tu interés, lo que abre más posibilidades para explorar',
+      noneBullet: 'abre más posibilidades para explorar'
+    },
+    notChosen0: (list) => `Entre las que no elegiste, quizá convenga revisar cómo te sientes con ${list}.`,
+    // L1
+    link1: 'Esta lectura se suma a tu perfil integrado sin cambiarlo.',
+    rel1: {
+      PP: (a, i, same) => same ? `va en la misma línea de tu aptitud e interés en ${a}` : `va en la misma línea de tu aptitud en ${a} y de tu interés por ${i}`,
+      PC: (a, i) => `va en la misma línea de tu aptitud en ${a} y también complementa tu interés por ${i}`,
+      CP: (a, i) => `complementa tu aptitud en ${a} y va en la misma línea de tu interés por ${i}`,
+      CC: (a, i, same) => same ? `complementa tu aptitud e interés en ${a}` : `complementa tu aptitud en ${a} y tu interés por ${i}`,
+      PN: (a, i, solo) => `va en la misma línea de tu aptitud en ${a}` + (solo ? `; con tu interés por ${i} no hay una relación definida, y eso abre una posibilidad más para explorar` : ''),
+      CN: (a, i, solo) => `complementa tu aptitud en ${a}` + (solo ? `; con tu interés por ${i} no hay una relación definida, y eso abre una posibilidad más para explorar` : ''),
+      NP: (a, i, solo) => `va en la misma línea de tu interés por ${i}` + (solo ? `; con tu aptitud en ${a} no hay una relación definida, y eso abre una posibilidad más para explorar` : ''),
+      NC: (a, i, solo) => `complementa tu interés por ${i}` + (solo ? `; con tu aptitud en ${a} no hay una relación definida, y eso abre una posibilidad más para explorar` : ''),
+      NN: () => 'no tiene una relación definida con tu aptitud ni con tu interés, lo que abre más posibilidades para explorar'
+    },
+    orient: { tactical: 'Táctica', strategic: 'Estratégica' },
+    orientWho: (which, o) => which === 'both' ? `tu orientación ${o}` : which === 'apt' ? `tu orientación natural ${o}` : `tu orientación de interés ${o}`,
+    bridgeAct: { tactical: 'organizar cómo se conectan las partes de un sistema', strategic: 'integrar perspectivas distintas' },
+    bridgeOne: (w, act) => `Con ${w}, esto podría expresarse en ${act}; es una asociación para explorar, no define un rol.`,
+    bridgeBullet: (w, act) => `Con ${w}, podría expresarse en ${act}.`,
+    bridgeNote: ['La asociación con tu orientación es para explorar; no define un rol.', 'Las asociaciones con tu orientación son para explorar; ninguna define un rol.'],
+    segs: { reading: 'expresando ideas por escrito y entendiendo lo que lees', math: 'resolviendo problemas con números y razonando paso a paso',
+            civic: 'cumpliendo reglas y participando con responsabilidad en grupo', respect: 'escuchando ideas distintas a las tuyas',
+            adapt: 'ajustándote a los cambios, que aporta a todas las demás' },
+    notChosen1: (segs) => 'Entre las que no elegiste, quizá convenga revisar qué tan cómodo te sientes ' +
+      (segs.length === 1 ? segs[0] : segs.length === 2 ? segs[0] + ', y ' + segs[1] : segs.slice(0, -1).join('; ') + '; y ' + segs[segs.length - 1]) + '.',
+    // B2B
+    org: {
+      intro: 'Entre lo que eligieron los participantes aparecen estos patrones con sus aptitudes e intereses:',
+      rein: 'Van en la misma línea:', comp: 'Se complementan:', none: 'Sin relación definida, lo que abre más posibilidades para explorar:',
+      adapt: 'Adaptabilidad, cuando aparece, es transversal: aporta a todas las demás y no se asigna a un departamento ni a un nivel.',
+      adaptOnly: 'Entre lo que eligieron los participantes aparece Adaptabilidad, una competencia transversal: aporta a todas las demás y no se asigna a un departamento ni a un nivel.',
+      patterns: 'Son patrones que aparecen entre participantes, a veces desde una o pocas selecciones; no describen a la organización en general.',
+      partial: 'Incluye solo a quienes completaron la Fase 3.'
+    }
+  },
+  en: {
+    label: 'Complementary Reading · Basic Competencies',
+    def: 'Basic competencies are the skills that make it possible to learn anything new. They are behind all learning and grow stronger with practice, starting from an initial level.',
+    join: (a) => a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1],
+    nums: { 2: 'two', 3: 'three', 4: 'four', 5: 'five' },
+    taskGer: { reading: 'communicating ideas', math: 'solving problems step by step', civic: 'following rules and participating responsibly with others',
+               respect: 'getting along with differences', adapt: 'adjusting to change and new situations' },
+    taskNoun: { reading: 'Communicating ideas', math: 'Solving problems step by step', civic: 'Following rules and participating responsibly with others',
+                respect: 'Getting along with differences', adapt: 'Adjusting to change and new situations' },
+    leadOne: (c, t) => `You chose images that connect with ${c}, which suggests you probably feel at ease ${t}.`,
+    leadAdapt: 'You chose an image that connects with Adaptability, which suggests you probably feel at ease adjusting to change and new situations.',
+    leadMany: (n) => `You chose images that connect with ${n} competencies, which suggests you probably feel at ease with tasks like:`,
+    adaptTrans0: 'It is a cross-cutting competency: it contributes to all the others. On its own, it does not indicate a change of direction.',
+    adaptTrans1: 'It is a cross-cutting competency: it contributes to all the others, without being tied to any particular hierarchical orientation. On its own, it does not indicate a change of direction.',
+    adaptBullet: 'it is cross-cutting and contributes to all the others.',
+    rel0: {
+      both: (a, i, same) => same ? `relates to your aptitude and interest in ${a}` : `relates to your aptitude in ${a} and to your interest in ${i}`,
+      apt: (a) => `relates to your aptitude in ${a}`,
+      int: (i) => `relates to your interest in ${i}`,
+      none: 'has no defined relationship with your aptitude or your interest, which opens more possibilities to explore',
+      noneBullet: 'opens more possibilities to explore'
+    },
+    notChosen0: (list) => `Among those you did not choose, it may be worth checking how you feel about ${list}.`,
+    link1: 'This reading adds to your integrated profile without changing it.',
+    rel1: {
+      PP: (a, i, same) => same ? `lines up with your aptitude and interest in ${a}` : `lines up with your aptitude in ${a} and your interest in ${i}`,
+      PC: (a, i) => `lines up with your aptitude in ${a} and also complements your interest in ${i}`,
+      CP: (a, i) => `complements your aptitude in ${a} and lines up with your interest in ${i}`,
+      CC: (a, i, same) => same ? `complements your aptitude and interest in ${a}` : `complements your aptitude in ${a} and your interest in ${i}`,
+      PN: (a, i, solo) => `lines up with your aptitude in ${a}` + (solo ? `; no relationship is defined with your interest in ${i}, which opens one more possibility to explore` : ''),
+      CN: (a, i, solo) => `complements your aptitude in ${a}` + (solo ? `; no relationship is defined with your interest in ${i}, which opens one more possibility to explore` : ''),
+      NP: (a, i, solo) => `lines up with your interest in ${i}` + (solo ? `; no relationship is defined with your aptitude in ${a}, which opens one more possibility to explore` : ''),
+      NC: (a, i, solo) => `complements your interest in ${i}` + (solo ? `; no relationship is defined with your aptitude in ${a}, which opens one more possibility to explore` : ''),
+      NN: () => 'has no defined relationship with your aptitude or your interest, which opens more possibilities to explore'
+    },
+    orient: { tactical: 'Tactical', strategic: 'Strategic' },
+    orientWho: (which, o) => which === 'both' ? `your ${o} orientation` : which === 'apt' ? `your natural ${o} orientation` : `your ${o} interest orientation`,
+    bridgeAct: { tactical: 'organizing how the parts of a system connect', strategic: 'integrating different perspectives' },
+    bridgeOne: (w, act) => `With ${w}, this could show up in ${act}; it is an association to explore and does not define a role.`,
+    bridgeBullet: (w, act) => `With ${w}, it could show up in ${act}.`,
+    bridgeNote: ['The association with your orientation is for exploring; it does not define a role.', 'The associations with your orientation are for exploring; none defines a role.'],
+    segs: { reading: 'expressing ideas in writing and understanding what you read', math: 'solving problems with numbers and reasoning step by step',
+            civic: 'following rules and participating responsibly in a group', respect: 'listening to ideas different from yours',
+            adapt: 'adjusting to change, which contributes to all the others' },
+    notChosen1: (segs) => 'Among those you did not choose, it may be worth checking how comfortable you feel ' +
+      (segs.length === 1 ? segs[0] : segs.length === 2 ? segs[0] + ', and ' + segs[1] : segs.slice(0, -1).join('; ') + '; and ' + segs[segs.length - 1]) + '.',
+    org: {
+      intro: 'Among what participants chose, these patterns appear with their aptitudes and interests:',
+      rein: 'Line up:', comp: 'Complement:', none: 'No defined relationship, which opens more possibilities to explore:',
+      adapt: 'Adaptability, when it appears, is cross-cutting: it contributes to all the others and is not assigned to a department or a level.',
+      adaptOnly: 'Adaptability appears among what participants chose; it is a cross-cutting competency: it contributes to all the others and is not assigned to a department or a level.',
+      patterns: 'These are patterns that appear among participants, sometimes from one or a few selections; they do not describe the organization as a whole.',
+      partial: 'This includes only participants who completed Phase 3.'
+    }
+  }
+};
+
+const pylaCbCap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+// ── L0 / L1 ──
+// o: { level:'L0'|'L1', lang, sel:[ids], apt:1..6, int:1..6, hApt, hInt, names:{id:nombre}, areaNames:{1..6:nombre corto} }
+function pylaCbReading(o) {
+  const lang = o.lang === 'en' ? 'en' : 'es';
+  const T = PYLA_CB_TXT[lang];
+  const L1 = o.level === 'L1';
+  const chosen = PYLA_CB_DISPLAY.filter(c => (o.sel || []).indexOf(c) !== -1);
+  if (!chosen.length) return null;
+  const withArea = chosen.filter(c => c !== 'adapt');
+  const hasAdapt = chosen.indexOf('adapt') !== -1;
+  const a = o.areaNames[o.apt], i = o.areaNames[o.int];
+  const same = Number(o.apt) === Number(o.int);
+  const blocks = [{ t: 'p', s: T.def }];
+  const lead = (s) => (L1 ? T.link1 + ' ' : '') + s;
+
+  // orientación del puente (solo L1)
+  const bridge = (c) => {
+    const b = PYLA_CB_BRIDGE[c];
+    if (!L1 || !b) return null;
+    const ha = o.hApt === b, hi = o.hInt === b;
+    if (!ha && !hi) return null;
+    return { who: T.orientWho(ha && hi ? 'both' : (ha ? 'apt' : 'int'), T.orient[b]), act: T.bridgeAct[b] };
+  };
+  const relText = (c, solo) => {
+    const pat = pylaCbRel(c, o.apt) + pylaCbRel(c, o.int);
+    if (L1) return T.rel1[pat](a, i, pat === 'PP' || pat === 'CC' ? same : solo);
+    if (pat === 'NN') return solo ? T.rel0.none : T.rel0.noneBullet;
+    const rA = pat[0] !== 'N', rI = pat[1] !== 'N';
+    if (rA && rI) return T.rel0.both(a, i, same);
+    return rA ? T.rel0.apt(a) : T.rel0.int(i);
+  };
+
+  if (chosen.length === 1 && hasAdapt) {
+    blocks.push({ t: 'p', s: lead(T.leadAdapt + ' ' + (L1 ? T.adaptTrans1 : T.adaptTrans0)) });
+  } else if (chosen.length === 1) {
+    const c = withArea[0];
+    let s = T.leadOne(o.names[c], T.taskGer[c]) + ' ' + (lang === 'en' ? 'It ' + relText(c, true) : pylaCbCap(relText(c, true))) + '.';
+    const br = bridge(c);
+    if (br) s += ' ' + T.bridgeOne(br.who, br.act);
+    blocks.push({ t: 'p', s: lead(s) });
+  } else {
+    blocks.push({ t: 'p', s: lead(T.leadMany(T.nums[chosen.length])) });
+    let bridges = 0;
+    const items = chosen.map(c => {
+      if (c === 'adapt') return { b: T.taskNoun.adapt, c: o.names.adapt, s: T.adaptBullet };
+      let s = relText(c, false) + '.';
+      const br = bridge(c);
+      if (br) { bridges++; s += ' ' + T.bridgeBullet(br.who, br.act); }
+      return { b: T.taskNoun[c], c: o.names[c], s };
+    });
+    blocks.push({ t: 'ul', items });
+    if (bridges) blocks.push({ t: 'p', s: T.bridgeNote[bridges > 1 ? 1 : 0] });
+  }
+
+  // lo no elegido
+  const notChosen = PYLA_CB_DISPLAY.filter(c => chosen.indexOf(c) === -1);
+  if (notChosen.length) {
+    blocks.push({ t: 'p', s: L1 ? T.notChosen1(notChosen.map(c => T.segs[c])) : T.notChosen0(T.join(notChosen.map(c => o.names[c]))) });
+  }
+  return blocks;
+}
+
+// ── B2B ── o: { lang, rein:[ids], comp:[ids], none:[ids], adapt:boolean, partial:boolean, names:{id:nombre} }
+function pylaCbOrg(o) {
+  const lang = o.lang === 'en' ? 'en' : 'es';
+  const T = PYLA_CB_TXT[lang];
+  const ord = a => PYLA_CB_ORDER.filter(c => c !== 'adapt' && (a || []).indexOf(c) !== -1);
+  const rein = ord(o.rein), comp = ord(o.comp), none = ord(o.none);
+  if (!rein.length && !comp.length && !none.length && !o.adapt) return null;
+  const nm = (a) => T.join(a.map(c => o.names[c]));
+  const blocks = [{ t: 'p', s: T.def }];
+  const items = [];
+  if (rein.length) items.push({ b: T.org.rein, c: '', s: nm(rein) + '.' });
+  if (comp.length) items.push({ b: T.org.comp, c: '', s: nm(comp) + '.' });
+  if (none.length) items.push({ b: T.org.none, c: '', s: nm(none) + '.' });
+  if (items.length) { blocks.push({ t: 'p', s: T.org.intro }); blocks.push({ t: 'ul', items }); }
+  let tail = items.length ? (o.adapt ? T.org.adapt + ' ' : '') + T.org.patterns : (o.adapt ? T.org.adaptOnly : '');
+  if (o.partial) tail += (tail ? ' ' : '') + T.org.partial;
+  if (tail) blocks.push({ t: 'p', s: tail });
+  return blocks;
+}
+
+const pylaCbEsc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+// Etiqueta de viñeta: si ya termina en ':' (B2B) no se agrega otro.
+const pylaCbSep = (it) => (it.b.slice(-1) === ':' ? ' ' : (it.c ? ' (' + it.c + '): ' : ': '));
+function pylaCbToHtml(blocks, cls) {
+  cls = cls || 'cb-text';
+  return blocks.map(b => b.t === 'p'
+    ? `<p class="${cls}">${pylaCbEsc(b.s)}</p>`
+    : `<ul class="cb-list">` + b.items.map(it => `<li class="${cls}"><strong>${pylaCbEsc(it.b)}</strong>${pylaCbEsc(pylaCbSep(it))}${pylaCbEsc(it.s)}</li>`).join('') + `</ul>`
+  ).join('');
+}
+function pylaCbToText(blocks) {
+  return blocks.map((b, k) => {
+    if (b.t === 'p') return (k ? (blocks[k - 1].t === 'p' && /:$/.test(blocks[k - 1].s) && blocks[k].t === 'p' ? '' : '') : '') + b.s;
+    return b.items.map(it => `- **${it.b}**${pylaCbSep(it)}${it.s}`).join('\n');
+  }).reduce((acc, s, k) => acc + (k === 0 ? '' : (blocks[k].t === 'ul' && blocks[k - 1].t === 'p' ? '\n' : '\n\n')) + s, '');
+}
+
+var CB_ORG_NAMES={es:{reading:'Lectoescritura',math:'Matemáticas y Lógica',civic:'Competencias Cívicas',adapt:'Adaptabilidad',respect:'Respeto y Tolerancia'},
+                  en:{reading:'Reading & Writing',math:'Mathematics & Logic',civic:'Civic Competencies',adapt:'Adaptability',respect:'Respect & Tolerance'}};
+function buildCbOrg(lang){
+  var el=document.getElementById('cbOrgReading'); if(!el) return;
+  var l=(lang||currentLang||'en')==='es'?'es':'en';
+  if(typeof ORG==='undefined'||!ORG.competencies||!ORG.competencies.length){ el.innerHTML=''; return; }
+  var N=CB_ORG_NAMES[l];
+  var MAP={literacy:'reading',math:'math',civic:'civic',adapt:'adapt',respect:'respect'};
+  var IDX=['reading','math','civic','adapt','respect'];
+  var bands={4:[],3:[],2:[],1:[]};
+  ORG.competencies.forEach(function(c){ var k=MAP[c.id]; if(k) bands[affBand(c.pct)].push(k); });
+  function nm(a){ var t=a.map(function(k){return N[k];}); if(t.length<2) return t.join('');
+    return t.slice(0,-1).join(', ')+(l==='es'?' y ':' and ')+t[t.length-1]; }
+  var T=l==='es'?{
+    p1:'Las competencias básicas son las que toda persona necesita, al menos en un nivel inicial, para cualquier proceso de aprendizaje. Se fortalecen con la práctica.',
+    group:'En este grupo, ', b4s:' es la base más compartida', b4p:' son las bases más compartidas',
+    b3s:' tiene afinidad amplia', b3p:' tienen afinidad amplia', b2:'afinidad parcial', b1:'afinidad puntual',
+    b2f:' tiene afinidad parcial', b2fp:' tienen afinidad parcial', b1f:' tiene afinidad puntual', b1fp:' tienen afinidad puntual',
+    dept:function(d,c){return 'En '+d+', '+c+' aparece con afinidad puntual. ';},
+    adapt:'Adaptabilidad es transversal: acompaña a todas las demás y no se asigna a un departamento ni a un nivel.',
+    p3:'Como son las que facilitan cualquier proceso de aprendizaje, fortalecer las cinco en todo el equipo siempre suma, sin importar dónde haya más o menos afinidad. En la sesión de socialización se puede definir cómo practicarlas en el grupo, y PYLA también ofrece un taller de competencias básicas, un espacio de práctica guiada para equipos.',
+    cta:'Conversar sobre el taller →', subj:'Taller de competencias básicas – más información',
+    note:'Lectura basada en lo declarado por el grupo; describe tendencias, no capacidades individuales.'
+  }:{
+    p1:'Basic competencies are the ones every person needs, at least at an initial level, for any learning process. They grow stronger with practice.',
+    group:'In this group, ', b4s:' is the most widely shared foundation', b4p:' are the most widely shared foundations',
+    b3s:' shows broad affinity', b3p:' show broad affinity', b2:'partial affinity', b1:'focused affinity',
+    b2f:' shows partial affinity', b2fp:' show partial affinity', b1f:' shows focused affinity', b1fp:' show focused affinity',
+    dept:function(d,c){return 'In '+d+', '+c+' shows focused affinity. ';},
+    adapt:'Adaptability is cross-cutting: it supports all the others and is not tied to a department or a level.',
+    p3:'Because they make any learning process easier, strengthening all five across the whole team always adds value, wherever affinity is higher or lower. In the debrief session we can define how to practice them as a group, and PYLA also offers a basic competencies workshop, a guided practice space for teams.',
+    cta:'Talk about the workshop →', subj:'Basic competencies workshop – more information',
+    note:'Reading based on what the group reported; it describes trends, not individual abilities.'
+  };
+  var clauses=[], first=true;
+  function add(band,key){
+    var a=bands[band]; if(!a.length) return; var pl=a.length>1, txt;
+    if(band===4) txt=nm(a)+(pl?T.b4p:T.b4s);
+    else if(band===3) txt=nm(a)+(pl?T.b3p:T.b3s);
+    else if(first) txt=nm(a)+(band===2?(pl?T.b2fp:T.b2f):(pl?T.b1fp:T.b1f));
+    else txt=nm(a)+', '+(band===2?T.b2:T.b1);
+    clauses.push(txt); first=false;
+  }
+  add(4);add(3);add(2);add(1);
+  var group=clauses.length?T.group+clauses.join('; ')+'. ':'';
+  var depts='';
+  ORG.competencies.forEach(function(c){
+    var k=MAP[c.id], i=IDX.indexOf(k); if(i<0||!ORG.departments) return;
+    var low=ORG.departments.filter(function(d){return d.comp&&d.comp[i]<50;}).map(function(d){return d.n;});
+    if(low.length) depts+=T.dept(low.length>1?low.slice(0,-1).join(', ')+(l==='es'?' y ':' and ')+low[low.length-1]:low[0],N[k]);
+  });
+  var adaptTxt=ORG.competencies.some(function(c){return c.id==='adapt';})?T.adapt:'';
+  var p2=(group+depts+adaptTxt).replace(/\s+$/,'');
+  var href='mailto:pilar@yrelevate.com?subject='+encodeURIComponent(T.subj);
+  el.innerHTML='<div class="cb-org"><div class="cb-org-lbl">'+PYLA_CB_TXT[l].label+'</div>'
+    +'<p class="cb-org-txt">'+T.p1+'</p>'
+    +(p2?'<p class="cb-org-txt">'+p2+'</p>':'')
+    +'<p class="cb-org-txt">'+T.p3+'</p>'
+    +'<a class="cb-org-cta" href="'+href+'">'+T.cta+'</a>'
+    +'<p class="cb-org-note">'+T.note+'</p></div>';
+}
+
+
 function buildCompBars(lang){
   var el=document.getElementById('compBars');if(!el)return;
   var l=lang||currentLang||'en';
@@ -867,7 +1210,7 @@ function buildCompBars(lang){
   el.innerHTML=ORG.competencies.map(function(c,i){
     var nm=l==='en'?(COMP_NAMES_EN[c.id]||c.name):c.name;
     var df=l==='en'?(defs_en[c.id]||c.def):c.def;
-    var ht=l==='en'?(COMP_HINTS_EN[c.id]||c.hint):c.hint;
+    var ht=AFF_HINT[l==='en'?'en':'es'][affBand(c.pct)];
     return '<div class="comp-row" onclick="toggleComp(this)"><div class="cr-top"><span class="cr-name">'+nm+'</span><span class="cr-pct">'+c.pct+'%</span></div><div class="cr-track"><div class="cr-fill" data-w="'+c.pct+'" style="width:0%"></div></div><div class="cr-def">'+df+'</div><div class="cr-hint">\u2192 '+ht+'</div></div>';
   }).join('');
 }
@@ -875,22 +1218,33 @@ function toggleComp(el){document.querySelectorAll('.comp-row').forEach(function(
 
 var COMP_NAMES_EN={literacy:'Reading & Writing',math:'Mathematics & Logic',civic:'Civic Competencies',adapt:'Adaptability',respect:'Respect & Tolerance'};
 var COMP_HINTS_EN={literacy:'Solid level \u2014 maintain and reinforce through ongoing writing and documentation practices.',math:'Development opportunity: analytical capacity and evidence-based decision making.',civic:'Solid level \u2014 maintain and reinforce by leveraging this base in cross-functional collaboration initiatives.',adapt:'Development opportunity: change management and cognitive flexibility programs.',respect:'Consolidated strength. Supports the cognitive diversity initiatives present in the organization.'};
+function affBand(p){return p>=85?4:p>=70?3:p>=50?2:1;}
+var AFF_LBL={
+  es:{4:'Base común',3:'Afinidad amplia',2:'Afinidad parcial',1:'Afinidad puntual'},
+  en:{4:'Shared foundation',3:'Broad affinity',2:'Partial affinity',1:'Focused affinity'}};
+var AFF_HINT={
+  es:{4:'La mayoría del grupo se identifica con ella. Funciona como lenguaje común entre equipos.',
+      3:'Extendida en el grupo. Al compartirse entre equipos, otros se acercan a ella con más facilidad.',
+      2:'Presente en parte del grupo. Quienes se identifican con ella pueden compartirla en proyectos conjuntos.',
+      1:'Pocos se identifican con ella. Un espacio para acercarla al grupo a través de la práctica.'},
+  en:{4:'Most of the group identifies with it. It works as a common language across teams.',
+      3:'Widespread in the group. When shared across teams, others find it easier to approach.',
+      2:'Present in part of the group. Those who identify with it can share it in joint projects.',
+      1:'Few identify with it. A space to bring it closer to the group through practice.'}};
 function compTier(pct,l){
-  if(pct<50)return{cls:'var(--red)',tag:l==='en'?'Strategic Priority':'Prioridad Estrat\u00e9gica'};
-  if(pct<70)return{cls:'var(--amber)',tag:l==='en'?'Development Opportunity':'Oportunidad de Desarrollo'};
-  if(pct<85)return{cls:'var(--rg)',tag:l==='en'?'Maintain & Reinforce':'Mantener y Reforzar'};
-  return{cls:'var(--green)',tag:l==='en'?'Consolidated Strength':'Fortaleza Consolidada'};
+  var b=affBand(pct),lg=(l==='en')?'en':'es';
+  return{band:b,cls:'rgba(201,169,154,'+[0.3,0.5,0.75,1][b-1]+')',tag:AFF_LBL[lg][b]};
 }
 function buildCompGaps(lang){
   var el=document.getElementById('compGaps');if(!el)return;
   var l=lang||currentLang||'en';
-  var sorted=ORG.competencies.slice().sort(function(a,b){return a.pct-b.pct;});
+  var sorted=ORG.competencies.slice().sort(function(a,b){return b.pct-a.pct;});
   el.innerHTML=sorted.map(function(c){
     var tier=compTier(c.pct,l);
     var nm=l==='en'?(COMP_NAMES_EN[c.id]||c.name):c.name;
-    var ht=l==='en'?(COMP_HINTS_EN[c.id]||c.hint):c.hint;
-    var lbl=l==='en'?'declared':'declarado';
-    return '<div style="margin-bottom:12px;padding:10px 12px;background:rgba(17,16,16,0.04);border-radius:2px;border:1px solid var(--blt);border-left:2px solid '+tier.cls+';"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;"><span style="font-size:11px;color:var(--dk);font-weight:400;">'+nm+'</span><span style="font-size:8px;padding:2px 6px;border-radius:2px;background:rgba(17,16,16,0.06);color:'+tier.cls+';">'+tier.tag+'</span></div><div style="font-size:10px;color:rgba(17,16,16,0.45);">'+c.pct+'% '+lbl+' \u00b7 '+ht+'</div></div>';
+    var ht=AFF_HINT[l==='en'?'en':'es'][tier.band];
+    var lbl=l==='en'?'of the group':'del grupo';
+    return '<div style="margin-bottom:12px;padding:10px 12px;background:rgba(17,16,16,0.04);border-radius:2px;border:1px solid var(--blt);border-left:2px solid '+tier.cls+';"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;"><span style="font-size:11px;color:var(--dk);font-weight:400;">'+nm+'</span><span style="font-size:8px;padding:2px 6px;border-radius:2px;background:rgba(17,16,16,0.06);color:rgba(17,16,16,0.6);">'+tier.tag+'</span></div><div style="font-size:10px;color:rgba(17,16,16,0.45);">'+c.pct+'% '+lbl+' \u00b7 '+ht+'</div></div>';
   }).join('');
 }
 
@@ -901,14 +1255,14 @@ function buildKPIGrid(lang){
     {ey:'Natural strategic orientation',val:ORG.leadershipPct+'%',bar:ORG.leadershipPct,bc:'rg',label:'Leadership Potential',human:'People with a natural orientation toward strategic and leadership functions.',note:'Participants with natural cognitive orientation toward strategic roles. Identifies where leadership development potential exists.'},
     {ey:'Operational orientation and structural discipline',val:ORG.executionPct+'%',bar:ORG.executionPct,bc:'rg',label:'Execution Tendency',human:'Collective capacity to convert ideas and plans into concrete actions.',note:'Participants with profiles oriented toward precise delivery, discipline and structure. Correlated with operational performance.'},
     {ey:'Systematic analysis and logical reasoning',val:ORG.criticalThinkingPct+'%',bar:ORG.criticalThinkingPct,bc:'am',label:'Critical Thinking Indicator',human:'Capacity for structured, evidence-based analysis and problem solving.',note:'Participants combining analytical-systematic profile with self-declared quantitative competency. Indicator of structured problem-solving capacity.'},
-    {ey:'Self-declared competency',val:ORG.competencies.find(function(c){return c.id==='adapt';}).pct+'%',bar:ORG.competencies.find(function(c){return c.id==='adapt';}).pct,bc:'am',label:'Organizational Adaptability',human:'Readiness to embrace change, new contexts and organizational transitions.',note:'Participants who identify adaptability as a developed competency. Indicates cultural readiness for change initiatives.'},
+    {ey:'Self-declared competency',val:ORG.competencies.find(function(c){return c.id==='adapt';}).pct+'%',bar:ORG.competencies.find(function(c){return c.id==='adapt';}).pct,bc:'am',label:'Organizational Adaptability',human:'Readiness to embrace change, new contexts and organizational transitions.',note:'Participants who identify with adaptability as one of their competencies. Indicates cultural readiness for change initiatives.'},
     {ey:'Collective coexistence competency',val:ORG.competencies.find(function(c){return c.id==='civic';}).pct+'%',bar:ORG.competencies.find(function(c){return c.id==='civic';}).pct,bc:'gr',label:'Collaboration Readiness',human:'Foundation for cross-functional teamwork and collective initiative.',note:'Participants self-declaring civic and coexistence competencies. Foundation of cross-functional collaboration initiatives.'},
     {ey:'Aptitude and functional interest alignment',val:ORG.alignmentPct+'%',bar:ORG.alignmentPct,bc:'gr',label:'Role-Profile Alignment',human:'People working in areas aligned with their natural way of processing information.',note:'Participants where cognitive aptitude and functional interest coincide in the same domain - indicating natural role fit.'}
   ]:[
     {ey:'Orientaci\u00f3n estrat\u00e9gica natural',val:ORG.leadershipPct+'%',bar:ORG.leadershipPct,bc:'rg',label:'Potencial de Liderazgo',human:'Personas con una orientaci\u00f3n natural hacia funciones estrat\u00e9gicas y de liderazgo.',note:'Participantes con orientaci\u00f3n cognitiva natural hacia roles estrat\u00e9gicos. Identifica d\u00f3nde existe potencial de desarrollo de liderazgo en la organizaci\u00f3n.'},
     {ey:'Orientaci\u00f3n operativa y disciplina estructural',val:ORG.executionPct+'%',bar:ORG.executionPct,bc:'rg',label:'Tendencia a la Ejecuci\u00f3n',human:'Capacidad colectiva para convertir ideas y planes en acciones concretas.',note:'Participantes con perfiles orientados a la entrega precisa, la disciplina y la estructura. Correlacionado con desempe\u00f1o operativo en entornos de alta exigencia.'},
     {ey:'An\u00e1lisis sistem\u00e1tico y razonamiento l\u00f3gico',val:ORG.criticalThinkingPct+'%',bar:ORG.criticalThinkingPct,bc:'am',label:'Indicador de Pensamiento Cr\u00edtico',human:'Capacidad de an\u00e1lisis estructurado y resoluci\u00f3n de problemas basada en evidencia.',note:'Participantes que combinan perfil anal\u00edtico-sistem\u00e1tico con capacidad l\u00f3gico-cuantitativa autodeclarada. Indicador de capacidad de resoluci\u00f3n estructurada de problemas.'},
-    {ey:'Competencia autodeclarada',val:ORG.competencies.find(function(c){return c.id==='adapt';}).pct+'%',bar:ORG.competencies.find(function(c){return c.id==='adapt';}).pct,bc:'am',label:'Adaptabilidad Organizacional',human:'Disposici\u00f3n para asumir el cambio, nuevos contextos y transiciones organizacionales.',note:'Participantes que identifican la adaptabilidad como competencia desarrollada. Indica la preparaci\u00f3n cultural de la organizaci\u00f3n ante iniciativas de cambio.'},
+    {ey:'Competencia autodeclarada',val:ORG.competencies.find(function(c){return c.id==='adapt';}).pct+'%',bar:ORG.competencies.find(function(c){return c.id==='adapt';}).pct,bc:'am',label:'Adaptabilidad Organizacional',human:'Disposici\u00f3n para asumir el cambio, nuevos contextos y transiciones organizacionales.',note:'Participantes que se identifican con la adaptabilidad como una de sus competencias. Indica la preparaci\u00f3n cultural de la organizaci\u00f3n ante iniciativas de cambio.'},
     {ey:'Competencia de convivencia colectiva',val:ORG.competencies.find(function(c){return c.id==='civic';}).pct+'%',bar:ORG.competencies.find(function(c){return c.id==='civic';}).pct,bc:'gr',label:'Preparaci\u00f3n para la Colaboraci\u00f3n',human:'Base para el trabajo en equipo interfuncional y la iniciativa colectiva.',note:'Participantes que autodeclaran competencias c\u00edvicas y de convivencia \u2014 trabajo en equipo, normas colectivas, coexistencia. Base de las iniciativas de colaboraci\u00f3n interfuncional.'},
     {ey:'Alineaci\u00f3n entre aptitud e inter\u00e9s funcional',val:ORG.alignmentPct+'%',bar:ORG.alignmentPct,bc:'gr',label:'Alineaci\u00f3n Rol-Perfil',human:'Personas que trabajan en \u00e1reas alineadas con su forma natural de procesar informaci\u00f3n.',note:'Participantes donde la aptitud cognitiva y el inter\u00e9s funcional coinciden en el mismo dominio \u2014 indicando ajuste natural entre c\u00f3mo procesan y hacia d\u00f3nde est\u00e1n motivados.'}
   ];
@@ -935,7 +1289,7 @@ function buildDeptCompTable(lang){
   var headers=l==='en'?['Department','Literacy','Math','Civic','Adapt.','Respect']:['Departamento','Lectura','Matem.','C\u00edvicas','Adaptab.','Respeto'];
   var th='<tr>'+headers.map(function(h,i){return '<th'+(i===0?' class="rh"':'')+'>'+h+'</th>';}).join('')+'</tr>';
   var rows=ORG.departments.map(function(d){
-    var cells=d.comp.map(function(v){var cls=v>=75?'hh':v>=58?'hm2':'hl';return '<td class="'+cls+'">'+v+'%</td>';}).join('');
+    var cells=d.comp.map(function(v){var cls='af'+affBand(v);return '<td class="'+cls+'">'+v+'%</td>';}).join('');
     return '<tr><td class="dept-cell">'+d.n+'</td>'+cells+'</tr>';
   }).join('');
   tbl.innerHTML=th+rows;
@@ -948,19 +1302,53 @@ function buildInsights(lang){
   var dom=ORG.profileDist[0];
   var pname=l==='en'?({1:'Exact Sciences & Business',2:'Social Sciences',3:'Arts & Design',4:'Health Sciences',5:'Engineering & Technology',6:'Defense & Security'}[dom.id]||dom.id):(({"1":'Ciencias Exactas y Administrativas',"2":'Ciencias Sociales y Humanas',"3":'Artes y Dise\u00f1o',"4":'Ciencias de la Salud y Agrarias',"5":'Ingenier\u00eda y Computaci\u00f3n',"6":'Defensa y Seguridad'})[String(dom.id)]||dom.id);
   var insights=l==='en'?[
-    {i:'\u25c8',title:'Dominant Profile in Context',body:'With '+dom.pct+'% '+pname+' profiles, this organization has strong processing capacity in this domain. '+sc.note,action:'Leverage this profile in roles and processes that require its natural strengths.'},
+    {i:'\u25c8',title:'Dominant Profile in Context',body:'With '+dom.pct+'% '+pname+' profiles, this organization has strong processing capacity in this domain. '+sc.note,action:'Leverage this profile in roles and processes that call for its natural traits.'},
     {i:'\u25c6',title:'Alignment Opportunity',body:'An alignment index of '+ORG.alignmentPct+'% means '+(100-ORG.alignmentPct)+'% of participants have a gap between where they process best and where they are motivated. This is a structural design opportunity, not a people problem.',action:'Map roles and people in the misalignment group. Redesign or reassign where feasible.'},
-    {i:'\u25b2',title:'Leadership Potential Not Activated',body:ORG.leadershipPct+'% of participants have natural cognitive orientation toward strategic roles. If most of them sit in operational or tactical positions, there is latent leadership capacity available.',action:'Identify participants with natural strategic orientation in non-leadership roles. Design a deliberate development path. Focus on Profiles 5 and 6, where this gap is most pronounced.'},
-    {i:'\u25cb',title:'Adaptability Gap',body:'Only '+ORG.competencies.find(function(c){return c.id==='adapt';}).pct+'% self-declare adaptability. In a sector experiencing continuous transformation, this is the highest-priority gap identified in this report.',action:'Prioritize cognitive flexibility and change management programs.'}
+    {i:'\u25b2',title:'Leadership Potential to Activate',body:ORG.leadershipPct+'% of participants have natural cognitive orientation toward strategic roles. If most of them sit in operational or tactical positions, there is latent leadership capacity available.',action:'Identify participants with natural strategic orientation in non-leadership roles. Design a deliberate development path. Focus on Profiles 5 and 6, where this orientation is most marked.'},
+    {i:'\u25cb',title:'Adaptability: Group Affinity',body:ORG.competencies.find(function(c){return c.id==='adapt';}).pct+'% of the group identify with adaptability ('+AFF_LBL.en[affBand(ORG.competencies.find(function(c){return c.id==='adapt';}).pct)].toLowerCase()+'). In a sector experiencing continuous transformation, sharing it across teams makes change processes easier.',action:'Include cognitive flexibility and change-management practice in the work with the team.'}
   ]:[
-    {i:'\u25c8',title:'Patr\u00f3n Dominante en Contexto',body:'Con un '+dom.pct+'% de perfiles de '+pname+', esta organizaci\u00f3n tiene una fuerte capacidad de procesamiento en este dominio. '+sc.noteEs,action:'Aprovechar este patr\u00f3n en roles y procesos que requieren sus fortalezas naturales.'},
+    {i:'\u25c8',title:'Patr\u00f3n Dominante en Contexto',body:'Con un '+dom.pct+'% de perfiles de '+pname+', esta organizaci\u00f3n tiene una fuerte capacidad de procesamiento en este dominio. '+sc.noteEs,action:'Aprovechar este patr\u00f3n en roles y procesos que requieren sus rasgos naturales.'},
     {i:'\u25c6',title:'Oportunidad de Alineaci\u00f3n',body:'Un \u00edndice de alineaci\u00f3n del '+ORG.alignmentPct+'% significa que el '+(100-ORG.alignmentPct)+'% de los participantes tiene una brecha entre d\u00f3nde procesan mejor y d\u00f3nde est\u00e1n motivados. No es un problema de personas \u2014 es una oportunidad de dise\u00f1o estructural.',action:'Mapear los roles y personas espec\u00edficas en el grupo de desalineaci\u00f3n. Redise\u00f1ar o reasignar donde sea viable.'},
-    {i:'\u25b2',title:'Potencial de Liderazgo No Activado',body:ORG.leadershipPct+'% de los participantes muestra orientaci\u00f3n estrat\u00e9gica natural. Si la mayor\u00eda ocupa roles operativos o t\u00e1cticos, hay capacidad de liderazgo latente disponible.',action:'Identificar participantes con orientaci\u00f3n estrat\u00e9gica natural en roles no directivos. Dise\u00f1ar un camino de desarrollo deliberado. Enfoque en perfiles 5 y 6, donde esta brecha es m\u00e1s pronunciada.'},
-    {i:'\u25cb',title:'Brecha de Adaptabilidad',body:'Solo el '+ORG.competencies.find(function(c){return c.id==='adapt';}).pct+'% autodeclara adaptabilidad. En un sector que experimenta transformaci\u00f3n continua, esta es la brecha de mayor prioridad identificada en este reporte.',action:'Priorizar programas de flexibilidad cognitiva y gesti\u00f3n del cambio.'}
+    {i:'\u25b2',title:'Potencial de Liderazgo por Activar',body:ORG.leadershipPct+'% de los participantes muestra orientaci\u00f3n estrat\u00e9gica natural. Si la mayor\u00eda ocupa roles operativos o t\u00e1cticos, hay capacidad de liderazgo latente disponible.',action:'Identificar participantes con orientaci\u00f3n estrat\u00e9gica natural en roles no directivos. Dise\u00f1ar un camino de desarrollo deliberado. Enfoque en perfiles 5 y 6, donde esta orientaci\u00f3n es m\u00e1s marcada.'},
+    {i:'\u25cb',title:'Adaptabilidad: Afinidad del Grupo',body:ORG.competencies.find(function(c){return c.id==='adapt';}).pct+'% del grupo se identifica con la adaptabilidad ('+AFF_LBL.es[affBand(ORG.competencies.find(function(c){return c.id==='adapt';}).pct)].toLowerCase()+'). En un sector que experimenta transformaci\u00f3n continua, compartirla entre equipos facilita los procesos de cambio.',action:'Incluir pr\u00e1ctica de flexibilidad cognitiva y gesti\u00f3n del cambio en el trabajo con el equipo.'}
   ];
   el.innerHTML=insights.map(function(ins){
     return '<div class="ins-card"><div class="ins-top"><span class="ins-ico">'+ins.i+'</span><span class="ins-title">'+ins.title+'</span></div><div class="ins-body">'+ins.body+'</div><div class="ins-action">\u2192 '+ins.action+'</div></div>';
   }).join('');
+}
+
+function buildExec(lang){
+  var l=lang||currentLang||'es';
+  var en=l==='en';
+  var dom=ORG.profileDist[0];
+  var pn=en?(PROFILE_NAMES[dom.id]||dom.id):({"1":'Ciencias Exactas y Administrativas',"2":'Ciencias Sociales y Humanas',"3":'Artes y Diseño',"4":'Ciencias de la Salud y Agrarias',"5":'Ingeniería y Computación',"6":'Defensa y Seguridad'})[String(dom.id)]||dom.id;
+  var cs=ORG.competencies.slice().sort(function(a,b){return b.pct-a.pct;});
+  var top=cs[0], low1=cs[cs.length-1], low2=cs[cs.length-2];
+  function nm(c){return en?(COMP_NAMES_EN[c.id]||c.name):c.name;}
+  var lbl=AFF_LBL[en?'en':'es'][affBand(low1.pct)].toLowerCase();
+  var t=en?{
+    s1:pn+' is the dominant profile: '+dom.pct+'% of the group.',
+    s2:nm(top)+' brings together the highest affinity in the group ('+top.pct+'%).',
+    s3:'Alignment index of '+ORG.alignmentPct+'%: in that share of the group, aptitude and interest coincide in the same domain.',
+    r1:nm(low1)+': '+lbl+' ('+low1.pct+'%). '+(affBand(low1.pct)>=3?'Sharing it across teams keeps it as a common language for the group.':'A space to bring it closer to the group through practice.'),
+    r2:ORG.leadershipPct+'% of the group shows natural strategic orientation; it is worth identifying how many of them hold non-leadership roles today.',
+    r3:dom.pct+'% of the group shares the same dominant profile; combining it with other profiles broadens the view within teams.',
+    p1:'Activate the leadership pipeline with participants showing natural strategic orientation.',
+    p2:'Practice '+nm(low2)+' and '+nm(low1)+' in the group — the ones with the most focused affinity; strengthening all five always adds value.',
+    p3:'Design teams using cognitive complementarity to increase innovation capacity.'
+  }:{
+    s1:pn+' es el perfil dominante: '+dom.pct+'% del grupo.',
+    s2:nm(top)+' reúne la mayor afinidad del grupo ('+top.pct+'%).',
+    s3:'Índice de alineación del '+ORG.alignmentPct+'%: en esa proporción del grupo, aptitud e interés coinciden en el mismo dominio.',
+    r1:nm(low1)+': '+lbl+' ('+low1.pct+'%). '+(affBand(low1.pct)>=3?'Compartirla entre equipos la mantiene como lenguaje común del grupo.':'Un espacio para acercarla al grupo a través de la práctica.'),
+    r2:ORG.leadershipPct+'% del grupo muestra orientación estratégica natural; conviene identificar cuántas de esas personas ocupan hoy roles no directivos.',
+    r3:dom.pct+'% del grupo comparte el mismo perfil dominante; combinarlo con otros perfiles amplía la mirada dentro de los equipos.',
+    p1:'Activar el pipeline de liderazgo con participantes de orientación estratégica natural.',
+    p2:'Practicar en el grupo '+nm(low2)+' y '+nm(low1)+', las de afinidad más puntual; fortalecer las cinco siempre suma.',
+    p3:'Diseñar equipos usando complementariedad cognitiva para aumentar la capacidad de innovación.'
+  };
+  var m={'exec-str1':t.s1,'exec-str2':t.s2,'exec-str3':t.s3,'exec-risk1':t.r1,'exec-risk2':t.r2,'exec-risk3':t.r3,'exec-pri1':t.p1,'exec-pri2':t.p2,'exec-pri3':t.p3};
+  Object.keys(m).forEach(function(k){var e=document.getElementById(k);if(e)e.textContent=m[k];});
 }
 
 function buildRoadmap(lang){
@@ -977,18 +1365,20 @@ function buildRoadmap(lang){
   var priorityDepts = (ORG.departments||[]).filter(function(d){ return d.align < ORG.alignmentPct; });
   var priorityCountEn = priorityDepts.length===1 ? '1 department' : priorityDepts.length+' departments';
   var priorityCountEs = priorityDepts.length===1 ? '1 departamento' : priorityDepts.length+' departamentos';
+  var ktEn1 = priorityDepts.length ? 'Leadership has a shared reading of the data, and '+priorityCountEn+' with lower alignment are identified to start the work.' : 'Leadership has a shared reading of the data and a clear starting point.';
+  var ktEs1 = priorityDepts.length ? 'El equipo directivo cuenta con una lectura com\u00fan de los datos, y '+priorityCountEs+' con menor alineaci\u00f3n ya est\u00e1n identificados para iniciar el trabajo.' : 'El equipo directivo cuenta con una lectura com\u00fan de los datos y un punto de partida claro.';
 
   var roadmap_en=[
     {d:'Day 30',n:'30',obj:'Findings Alignment',items:[
       'The framework suggests starting by sharing these findings with the leadership team \u2014 it is the foundation for any decision that follows.',
-      'The data points to the departments with the highest alignment gap as the most efficient starting point; they are already identified in the Teams section of this report.',
-      'The competency gaps identified in this report are already prioritized \u2014 it is worth translating them into an internal development map before moving to the next phase.'
-    ],kl:'Observable outcome',kt:'Leadership has a shared reading of the data, and '+priorityCountEn+' already identified as priority are ready for action.'},
+      'The data points to the departments with the lowest alignment index as the most efficient starting point; they are already identified in the Teams section of this report.',
+      'The group\u2019s affinity for each competency is already laid out in this report \u2014 it is worth translating it into an internal practice map before moving to the next phase.'
+    ],kl:'Observable outcome',kt:ktEn1},
     {d:'Day 60',n:'60',obj:'Capability Activation',items:[
-      'The framework suggests starting competency development in the highest-gap areas \u2014 '+lowest1NameEn+' and '+lowest2NameEn+' concentrate the greatest opportunity according to this report.',
+      'The framework suggests starting competency practice with those of most focused affinity \u2014 '+lowest1NameEn+' and '+lowest2NameEn+' \u2014 while still strengthening all five across the team.',
       'The data indicates that cognitive complementarity between profiles can strengthen cross-functional teams; it is worth considering when forming or adjusting work teams.',
       'It is worth setting up a simple feedback mechanism \u2014 a brief, periodic check-in \u2014 to verify that this phase\u2019s initiatives are producing the expected effect.'
-    ],kl:'Observable outcome',kt:'Two or more development initiatives underway, with an initial practical validation of cross-team complementarity.'},
+    ],kl:'Observable outcome',kt:'Two or more practice initiatives underway, with an initial practical validation of cross-team complementarity.'},
     {d:'Day 90',n:'90',obj:'Structural Direction',items:[
       'The framework suggests reviewing whether the alignment index improved relative to the initial measurement \u2014 it is the clearest signal that the plan is working.',
       'The data indicates that '+ORG.leadershipPct+'% of the organization shows natural strategic orientation without being in a leadership role. The framework suggests reviewing this group\u2019s Level 0 reports to identify specifically who this applies to, before deciding how to activate them.',
@@ -999,14 +1389,14 @@ function buildRoadmap(lang){
   var roadmap_es=[
     {d:'Día 30',n:'30',obj:'Alineación del Hallazgo',items:[
       'El framework sugiere comenzar por compartir estos hallazgos con el equipo directivo \u2014 es la base para cualquier decisión que siga.',
-      'Los datos señalan a los departamentos con mayor brecha de alineación como el punto de partida más eficiente; ya están identificados en la sección de Equipos de este reporte.',
-      'Las brechas de competencia identificadas en este reporte ya están priorizadas \u2014 conviene traducirlas en un mapa interno de desarrollo antes de avanzar a la siguiente fase.'
-    ],kl:'Resultado observable',kt:'El equipo directivo cuenta con una lectura común de los datos, y '+priorityCountEs+' ya identificados como prioritarios están listos para actuar.'},
+      'Los datos señalan a los departamentos con menor índice de alineación como el punto de partida más eficiente; ya están identificados en la sección de Equipos de este reporte.',
+      'La afinidad del grupo por cada competencia ya está planteada en este reporte \u2014 conviene traducirla en un mapa interno de práctica antes de avanzar a la siguiente fase.'
+    ],kl:'Resultado observable',kt:ktEs1},
     {d:'Día 60',n:'60',obj:'Activación de Capacidades',items:[
-      'El framework sugiere iniciar el desarrollo de competencias en las áreas de mayor brecha \u2014 '+lowest1NameEs+' y '+lowest2NameEs+' concentran la mayor oportunidad según este reporte.',
+      'El framework sugiere iniciar la práctica de competencias con las de afinidad más puntual \u2014 '+lowest1NameEs+' y '+lowest2NameEs+' \u2014 sin dejar de fortalecer las cinco en todo el equipo.',
       'Los datos indican que la complementariedad cognitiva entre perfiles puede fortalecer a los equipos interfuncionales; vale la pena considerarla al formar o ajustar equipos de trabajo.',
       'Conviene establecer un mecanismo simple de retroalimentación \u2014 una revisión breve y periódica \u2014 para verificar que las iniciativas de esta fase estén generando el efecto esperado.'
-    ],kl:'Resultado observable',kt:'Dos o más iniciativas de desarrollo en marcha, con una primera validación práctica de la complementariedad entre equipos.'},
+    ],kl:'Resultado observable',kt:'Dos o más iniciativas de práctica en marcha, con una primera validación práctica de la complementariedad entre equipos.'},
     {d:'Día 90',n:'90',obj:'Dirección Estructural',items:[
       'El framework sugiere revisar si el índice de alineación mejoró frente a la medición inicial \u2014 es la señal más directa de que el plan está funcionando.',
       'Los datos indican que un '+ORG.leadershipPct+'% de la organización muestra orientación estratégica natural sin estar en un rol de liderazgo. El framework sugiere revisar los reportes Nivel 0 de este grupo para identificar a quiénes aplica específicamente, antes de decidir cómo activarlos.',
@@ -1038,7 +1428,7 @@ function buildRec(lang){
   var recs_en=[
     {i:'\u25c8',n:'Talent Placement Strategy',b:'Align roles with cognitive profiles to reduce energy cost and increase natural output. At '+ORG.alignmentPct+'% alignment, this is where the clearest opportunity lies.'},
     {i:'\u25b2',n:'Leadership Pipeline',b:ORG.leadershipPct+'% of participants show natural strategic orientation. Identify how many currently hold non-leadership roles, and activate this potential deliberately.'},
-    {i:'\u25c9',n:'Competency Development',b:lowest1Name+' ('+lowest1.pct+'%) and '+lowest2Name+' ('+lowest2.pct+'%) are the highest-priority development targets across the organization.'},
+    {i:'\u25c9',n:'Basic Competency Practice',b:lowest1Name+' ('+lowest1.pct+'%) and '+lowest2Name+' ('+lowest2.pct+'%) are the competencies with the most focused affinity in the group today. Practicing them together brings them closer to more people \u2014 and strengthening all five always adds value.'},
     {i:'\u25c7',n:'Cognitive Diversity Design',b:'Strategic use of profile complementarity in team composition increases both innovation capacity and execution reliability.'},
     {i:'\u25c6',n:'Communication Architecture',b:'With a dominant '+domName+' profile ('+dom.pct+'%), this organization needs explicit communication bridges to translate technical output into accessible organizational language.'},
     {i:'\u25cb',n:'Alignment-Based Redesign',b:'At '+ORG.alignmentPct+'% alignment, there is a '+(100-ORG.alignmentPct)+'% opportunity to redesign roles so people operate in the domain where their cognition is most efficient.'}
@@ -1047,7 +1437,7 @@ function buildRec(lang){
   var recs_es=[
     {i:'\u25c8',n:'Estrategia de Ubicación de Talento',b:'Alinear los roles con los perfiles cognitivos para reducir el costo energético y aumentar el rendimiento natural. Con un '+ORG.alignmentPct+'% de alineación, aquí está la oportunidad más clara.'},
     {i:'\u25b2',n:'Pipeline de Liderazgo',b:'El '+ORG.leadershipPct+'% de los participantes muestra orientación estratégica natural. Identificar cuántos ocupan hoy roles no directivos, y activar este potencial de forma deliberada.'},
-    {i:'\u25c9',n:'Desarrollo de Competencias',b:lowest1Name+' ('+lowest1.pct+'%) y '+lowest2Name+' ('+lowest2.pct+'%) son los objetivos de desarrollo de mayor prioridad en toda la organización.'},
+    {i:'\u25c9',n:'Pr\u00e1ctica de Competencias B\u00e1sicas',b:lowest1Name+' ('+lowest1.pct+'%) y '+lowest2Name+' ('+lowest2.pct+'%) son las competencias con afinidad m\u00e1s puntual en el grupo hoy. Practicarlas en conjunto las acerca a m\u00e1s personas, y fortalecer las cinco siempre suma.'},
     {i:'\u25c7',n:'Diseño de Diversidad Cognitiva',b:'El uso estratégico de la complementariedad de perfiles en la composición de equipos aumenta tanto la capacidad de innovación como la confiabilidad en la ejecución.'},
     {i:'\u25c6',n:'Arquitectura de Comunicación',b:'Con un perfil dominante de '+domName+' ('+dom.pct+'%), esta organización necesita puentes de comunicación explícitos para traducir el resultado técnico en un lenguaje organizacional accesible.'},
     {i:'\u25cb',n:'Rediseño Basado en Alineación',b:'Con un '+ORG.alignmentPct+'% de alineación, existe un '+(100-ORG.alignmentPct)+'% de oportunidad para rediseñar roles de modo que las personas operen en el dominio donde su cognición es más eficiente.'}
@@ -1076,15 +1466,15 @@ function buildPortfolio(lang){
   }
 
   var port_en=[
-    {i:'\u25c8',n:'Competency Development Program',d:'Structured programs targeting the specific competency gaps identified in this report. Designed for the cognitive profiles present in the organization.',opp:'Prioritize: '+lowest1Name+' + '+lowest2Name+'.'},
+    {i:'\u25c8',n:'Basic Competencies Workshop',d:'Guided practice spaces for teams, built from the group\u2019s affinity for each competency shown in this report. Designed for the cognitive profiles present in the organization.',opp:'Suggested starting point: '+lowest1Name+' + '+lowest2Name+'.'},
     {i:'\u25b2',n:'Leadership Activation Program',d:'Designed to develop participants with natural strategic orientation currently in tactical or operational roles.',opp:'Opportunity identified: '+leadershipCount+' participants with latent leadership orientation.'},
-    {i:'\u25c6',n:'Cognitive Diversity Workshop',d:'Team design sessions that leverage profile complementarity to build more resilient and innovative organizational units.',opp: lowestAlignDept ? 'Recommended starting point: '+lowestAlignDept.n+' ('+lowestAlignDept.align+'% alignment).' : 'Recommended for departments with a low alignment index.'}
+    {i:'\u25c6',n:'Cognitive Diversity Workshop',d:'Team design sessions that leverage profile complementarity to build more resilient and innovative organizational units.',opp: lowestAlignDept ? 'Recommended starting point: '+lowestAlignDept.n+' ('+lowestAlignDept.align+'% alignment).' : 'Recommended for departments with a lower alignment index.'}
   ];
 
   var port_es=[
-    {i:'\u25c8',n:'Programa de Desarrollo de Competencias',d:'Programas estructurados enfocados en las brechas de competencias específicas identificadas en este reporte. Diseñados para los perfiles cognitivos presentes en la organización.',opp:'Prioridad: '+lowest1Name+' + '+lowest2Name+'.'},
+    {i:'\u25c8',n:'Taller de Competencias B\u00e1sicas',d:'Espacios de pr\u00e1ctica guiada para equipos, construidos a partir de la afinidad del grupo por cada competencia que muestra este reporte. Dise\u00f1ados para los perfiles cognitivos presentes en la organizaci\u00f3n.',opp:'Punto de partida sugerido: '+lowest1Name+' + '+lowest2Name+'.'},
     {i:'\u25b2',n:'Programa de Activación de Liderazgo',d:'Diseñado para desarrollar a los participantes con orientación estratégica natural que actualmente ocupan roles tácticos u operativos.',opp:'Oportunidad identificada: '+leadershipCount+' participantes con orientación de liderazgo latente.'},
-    {i:'\u25c6',n:'Taller de Diversidad Cognitiva',d:'Sesiones de diseño de equipos que aprovechan la complementariedad de perfiles para construir unidades organizacionales más resilientes e innovadoras.',opp: lowestAlignDept ? 'Punto de partida recomendado: '+lowestAlignDept.n+' ('+lowestAlignDept.align+'% de alineación).' : 'Recomendado para departamentos con un índice de alineación bajo.'}
+    {i:'\u25c6',n:'Taller de Diversidad Cognitiva',d:'Sesiones de diseño de equipos que aprovechan la complementariedad de perfiles para construir unidades organizacionales más resilientes e innovadoras.',opp: lowestAlignDept ? 'Punto de partida recomendado: '+lowestAlignDept.n+' ('+lowestAlignDept.align+'% de alineación).' : 'Recomendado para departamentos con un índice de alineación menor.'}
   ];
 
   var data=l==='en'?port_en:port_es;
@@ -1100,13 +1490,13 @@ function buildFinalRows(lang){
     {l:'Organization',v:ORG.name},
     {l:'Total Participants',v:ORG.total+' evaluated'},
     {l:'Alignment Index',v:ORG.alignmentPct+'% natural aptitude-profile fit'},
-    {l:'Highest Priority',v:'Adaptability development + leadership activation'},
+    {l:'Suggested Focus',v:'Practice of '+(COMP_NAMES_EN[ORG.competencies.slice().sort(function(a,b){return a.pct-b.pct;})[0].id]||'basic competencies')+' + leadership activation'},
     {l:'Immediate Next Step',v:'PYLA Delivery & Socialization Session \u2014 included with this report'}
   ]:[
     {l:'Organizaci\u00f3n',v:ORG.name},
     {l:'Total de Participantes',v:ORG.total+' evaluados'},
     {l:'\u00cdndice de Alineaci\u00f3n',v:ORG.alignmentPct+'% de ajuste natural entre aptitud y perfil'},
-    {l:'Prioridad M\u00e1s Alta',v:'Desarrollo de adaptabilidad + activaci\u00f3n de liderazgo'},
+    {l:'Foco Sugerido',v:'Pr\u00e1ctica de '+ORG.competencies.slice().sort(function(a,b){return a.pct-b.pct;})[0].name+' + activaci\u00f3n de liderazgo'},
     {l:'Pr\u00f3ximo Paso Inmediato',v:'Sesi\u00f3n de Entrega y Socializaci\u00f3n PYLA \u2014 incluida con este reporte'}
   ];
   el.innerHTML=rows.map(function(r){
@@ -1161,12 +1551,12 @@ function buildADN(lang){
     {cls:'c1',ico:'\u25c8',lbl:'Dominant Cognitive Aptitude',val:'',name:pname,desc:dom.pct+'% of participants share this cognitive aptitude profile.',bar:dom.pct,isText:true},
     {cls:'c2',ico:'\u25ce',lbl:'Cognitive Diversity',val:div+'%',name:div>=70?'High':'Moderate',desc:div>=70?'Multiple profiles present \u2014 high potential adaptability.':'Moderate concentration \u2014 some predictable blind spots.',bar:div,isText:false},
     {cls:'c3',ico:'\u25b2',lbl:'Alignment Index',val:ORG.alignmentPct+'%',name:ORG.alignmentPct>=70?'High':'Moderate',desc:'Participants where aptitude and interest coincide in the same domain.',bar:ORG.alignmentPct,isText:false},
-    {cls:'c4',ico:'\u25c6',lbl:'Organizational Health',val:'',name:ORG.alignmentPct>=70?'Strong':'Moderate',desc:ORG.alignmentPct>=70?'High alignment index \u2014 most people operate where their cognitive profile is most efficient.':'Development opportunities clearly identified in the data.',bar:ORG.alignmentPct,isText:true}
+    {cls:'c4',ico:'\u25c6',lbl:'Organizational Health',val:'',name:ORG.alignmentPct>=70?'Strong':'Moderate',desc:ORG.alignmentPct>=70?'High alignment index \u2014 most people operate where their cognitive profile is most efficient.':'Areas of higher and lower alignment clearly identified in the data.',bar:ORG.alignmentPct,isText:true}
   ]:[
     {cls:'c1',ico:'\u25c8',lbl:'Aptitud Cognitiva Dominante',val:'',name:pname,desc:dom.pct+'% de los participantes comparte este perfil de aptitud cognitiva.',bar:dom.pct,isText:true},
     {cls:'c2',ico:'\u25ce',lbl:'Diversidad Cognitiva',val:div+'%',name:div>=70?'Alta':'Moderada',desc:div>=70?'M\u00faltiples perfiles presentes \u2014 alto potencial de adaptabilidad.':'Concentraci\u00f3n moderada \u2014 algunos puntos ciegos previsibles.',bar:div,isText:false},
     {cls:'c3',ico:'\u25b2',lbl:'\u00cdndice de Alineaci\u00f3n',val:ORG.alignmentPct+'%',name:ORG.alignmentPct>=70?'Alto':'Moderado',desc:'Participantes cuya aptitud e inter\u00e9s coinciden en el mismo dominio.',bar:ORG.alignmentPct,isText:false},
-    {cls:'c4',ico:'\u25c6',lbl:'Salud Organizacional',val:'',name:ORG.alignmentPct>=70?'S\u00f3lida':'Moderada',desc:ORG.alignmentPct>=70?'\u00cdndice de alineaci\u00f3n alto \u2014 la mayor\u00eda opera donde su perfil cognitivo es m\u00e1s eficiente.':'Oportunidades de desarrollo claramente identificadas en los datos.',bar:ORG.alignmentPct,isText:true}
+    {cls:'c4',ico:'\u25c6',lbl:'Salud Organizacional',val:'',name:ORG.alignmentPct>=70?'S\u00f3lida':'Moderada',desc:ORG.alignmentPct>=70?'\u00cdndice de alineaci\u00f3n alto \u2014 la mayor\u00eda opera donde su perfil cognitivo es m\u00e1s eficiente.':'Zonas de mayor y menor alineaci\u00f3n claramente identificadas en los datos.',bar:ORG.alignmentPct,isText:true}
   ];
   el.innerHTML=items.map(function(it){
     var valHtml=it.isText?'':('<div class="adn-val">'+it.val+'</div>');
@@ -1190,7 +1580,7 @@ var TRANS = {
   sb_road: 'Hoja de Ruta',
   sb_rec: 'Recomendaciones',
   sb_port: 'Portafolio',
-  hero_ey: 'PYLA Nivel 02 \u00b7 Reporte de Inteligencia Cognitiva Organizacional',
+  hero_ey: 'PYLA B2B \u00b7 Reporte de Inteligencia Cognitiva Organizacional',
   hero_h1: 'Inteligencia',
   hero_h2: 'Cognitiva Organizacional',
   hero_h3: 'Reporte Ejecutivo',
@@ -1199,22 +1589,22 @@ var TRANS = {
   meta_part: 'Total Participantes',
   meta_date: 'Fecha de Evaluaci\u00f3n',
   meta_sec: 'Sector',
-  method: 'Observaci\u00f3n de tendencias, identificaci\u00f3n de inclinaciones y correlaci\u00f3n de datos derivados de PYLA Nivel 0. Fundamentado en psicopedagog\u00eda, metacognici\u00f3n y psicolog\u00eda del color \u2014 validado en GJHSS 2023, estudio doble ciego, 300+ participantes, 86% de precisi\u00f3n. Dise\u00f1ado como insumo para la toma de decisiones organizacionales, no solo como reporte de resultados.',
+  method: 'Observaci\u00f3n de tendencias, identificaci\u00f3n de inclinaciones y correlaci\u00f3n de datos derivados de PYLA Nivel 0. Fundamentado en psicopedagog\u00eda, metacognici\u00f3n y psicolog\u00eda del color. Respaldo acad\u00e9mico: Estudio aplicado a m\u00e1s de 300 estudiantes y publicado en 2023 en Global Journal of Human-Social Science, revista estadounidense con revisi\u00f3n por pares. <a href="https://socialscienceresearch.org/index.php/GJHSS/article/view/103606" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Consultar art\u00edculo</a>. Dise\u00f1ado como insumo para la toma de decisiones organizacionales, no solo como reporte de resultados.',
   ko_dom: 'Perfil Cognitivo Dominante',
   ko_div: 'Diversidad Cognitiva',
   ko_align: '\u00cdndice de Alineaci\u00f3n',
   ko_health: 'Salud Organizacional',
   exec_ey: 'Resumen Ejecutivo',
-  exec_h: 'Tres fortalezas. Tres riesgos. <em>Tres prioridades.</em>',
-  exec_str_title: '\u25ce Fortalezas Principales',
+  exec_h: 'Tres rasgos. Tres observaciones. <em>Tres rutas de acci\u00f3n.</em>',
+  exec_str_title: '\u25ce Rasgos Principales',
   exec_str1: 'Alta precisi\u00f3n anal\u00edtica \u2014 38% del personal con perfil de procesamiento sistem\u00e1tico.',
   exec_str2: 'Fuerte disposici\u00f3n a la colaboraci\u00f3n \u2014 82% autodeclara competencias c\u00edvicas.',
   exec_str3: 'Alto \u00edndice de alineaci\u00f3n (71%) \u2014 la mayor\u00eda opera donde su perfil es m\u00e1s eficiente.',
-  exec_risk_title: '\u25c6 Riesgos Identificados',
+  exec_risk_title: '\u25c6 Para Observar',
   exec_risk1: 'Baja adaptabilidad (54%) \u2014 riesgo ante procesos de transformaci\u00f3n organizacional.',
   exec_risk2: 'Potencial de liderazgo no activado \u2014 34% con orientaci\u00f3n estrat\u00e9gica natural en roles no directivos.',
   exec_risk3: 'Baja diversidad en perfiles creativos (5%) \u2014 punto ciego en innovaci\u00f3n disruptiva.',
-  exec_pri_title: '\u25b2 Prioridades Estrat\u00e9gicas',
+  exec_pri_title: '\u25b2 Rutas de Acci\u00f3n',
   exec_pri1: 'Activar pipeline de liderazgo con participantes de orientaci\u00f3n estrat\u00e9gica natural.',
   exec_pri2: 'Desarrollar adaptabilidad y l\u00f3gica matem\u00e1tica \u2014 brechas de mayor impacto organizacional.',
   exec_pri3: 'Dise\u00f1ar equipos usando complementariedad cognitiva para aumentar capacidad de innovaci\u00f3n.',
@@ -1233,13 +1623,13 @@ var TRANS = {
   monitor_tag: 'Monitorear',
   comp_ey: 'Competencias Gen\u00e9ricas',
   comp_h: 'Las <em>competencias m\u00ednimas</em> requeridas para cualquier cargo.',
-  comp_note: 'Competencias m\u00ednimas para el desempe\u00f1o efectivo en cualquier cargo. Autodeclaradas por los participantes. Indica el autoconcepto colectivo de capacidades clave e identifica d\u00f3nde el desarrollo es m\u00e1s necesario. Toque cualquier competencia para ver su definici\u00f3n e implicaciones organizacionales.',
-  comp_lvl: 'Niveles de Competencia',
+  comp_note: 'Competencias m\u00ednimas para el desempe\u00f1o efectivo en cualquier cargo. Autodeclaradas por los participantes. Muestra con cu\u00e1nta parte del grupo conecta cada competencia, en el conjunto y por departamento. Toque cualquier competencia para ver su definici\u00f3n e implicaciones organizacionales.',
+  comp_lvl: 'Afinidad del Grupo por Competencia',
   comp_dept: 'Distribuci\u00f3n por Departamento',
-  comp_gaps: 'Brechas Identificadas',
-  comp_gaps_sub: 'Las competencias por debajo del 50% son las oportunidades de desarrollo de mayor prioridad.',
-  dept_dist_sub: 'Niveles de competencia por departamento \u2014 las celdas m\u00e1s oscuras indican niveles m\u00e1s s\u00f3lidos.',
-  dept_leg_green: 'Fortaleza', dept_leg_amber: 'Oportunidad', dept_leg_red: 'Prioridad',
+  comp_gaps: 'Lectura Organizacional',
+  comp_gaps_sub: 'Ordenadas de mayor a menor afinidad del grupo: Base com\u00fan (85% o m\u00e1s), Afinidad amplia (70\u201384%), Afinidad parcial (50\u201369%) y Afinidad puntual (menos de 50%).',
+  dept_dist_sub: 'Afinidad por competencia en cada departamento \u2014 las celdas m\u00e1s oscuras indican mayor afinidad.',
+  dept_leg_4: 'Base com\u00fan', dept_leg_3: 'Afinidad amplia', dept_leg_2: 'Afinidad parcial', dept_leg_1: 'Afinidad puntual',
   gap_priority: 'Prioritario',
   gap_develop: 'Desarrollar',
   ind_ey: 'Indicadores Organizacionales Clave',
@@ -1247,7 +1637,7 @@ var TRANS = {
   ind_note: 'Lo que muestran los datos: se\u00f1ales correlacionales y tendencias direccionales \u2014 la base de evidencia sobre la que se construye el resto del reporte.',
   team_ey: 'Comparaci\u00f3n por Equipos',
   team_h: '<em>Distribuci\u00f3n cognitiva</em> por \u00e1rea.',
-  team_note: 'Perfil dominante e \u00edndice de alineaci\u00f3n por \u00e1rea \u2014 una vista por departamento de d\u00f3nde se concentran las fortalezas cognitivas y las prioridades de desarrollo. Los datos mostrados aqu\u00ed son ilustrativos.',
+  team_note: 'Perfil dominante e \u00edndice de alineaci\u00f3n por \u00e1rea \u2014 una vista por departamento de d\u00f3nde se concentran los perfiles y c\u00f3mo var\u00eda la afinidad por competencia. Los datos mostrados aqu\u00ed son ilustrativos.',
   lnk_insights: 'Ver hallazgos estrat\u00e9gicos \u2192',
   col_dept: 'Departamento',
   col_dom: 'Perfil Dominante',
@@ -1257,14 +1647,14 @@ var TRANS = {
   ins_note: 'Lo que significa para esta organizaci\u00f3n: la misma distribuci\u00f3n cognitiva tiene implicaciones distintas seg\u00fan el sector y el contexto \u2014 esta es la lectura interpretativa de los indicadores.',
   sess_ey: 'Incluida con Este Reporte',
   sess_h: 'Sesi\u00f3n de Entrega y <em>Socializaci\u00f3n.</em>',
-  sess_note: 'Esta sesi\u00f3n no es un servicio adicional. Es parte del Reporte Nivel 2 \u2014 dise\u00f1ada para asegurar que los hallazgos se traduzcan en acci\u00f3n organizacional real.',
-  sess_tag: 'Incluida con Reporte Nivel 2',
+  sess_note: 'Esta sesi\u00f3n no es un servicio adicional. Es parte del Reporte PYLA B2B \u2014 dise\u00f1ada para asegurar que los hallazgos se traduzcan en acci\u00f3n organizacional real.',
+  sess_tag: 'Incluida con Reporte PYLA B2B',
   sess_title: 'PYLA <em>Entrega y Socializaci\u00f3n</em>',
   sess_desc: 'Sesi\u00f3n facilitada de 90 minutos con el equipo directivo para interpretar los hallazgos, resolver preguntas y definir prioridades iniciales. El objetivo no es presentar datos \u2014 es convertir la inteligencia cognitiva en decisiones organizacionales.',
   sess_dur_l: 'Duraci\u00f3n', sess_dur_v: '90 minutos',
   sess_fmt_l: 'Formato', sess_fmt_v: 'Video o presencial',
   sess_fac_l: 'Facilitado por', sess_lang_l: 'Idioma',
-  heat_green: 'Fortaleza consolidada', heat_amber: 'Oportunidad de desarrollo', heat_red: '\u00c1rea de atenci\u00f3n prioritaria',
+  heat_green: 'Mayor afinidad / alineaci\u00f3n', heat_amber: 'Afinidad / alineaci\u00f3n media', heat_red: 'Afinidad / alineaci\u00f3n puntual',
   road_ey: 'Hoja de Ruta Estrat\u00e9gica',
   road_h: 'Tres fases. <em>Acciones concretas.</em> Resultados medibles.',
   road_note: 'C\u00f3mo actuar, en secuencia: el puente entre los hallazgos y su implementaci\u00f3n, traducidos en una ruta de ejecuci\u00f3n a 30/60/90 d\u00edas.',
@@ -1293,7 +1683,7 @@ var TRANS = {
   sb_road: 'Roadmap',
   sb_rec: 'Recommendations',
   sb_port: 'Portfolio',
-  hero_ey: 'PYLA Level 02 \u00b7 Organizational Cognitive Intelligence Report',
+  hero_ey: 'PYLA B2B \u00b7 Organizational Cognitive Intelligence Report',
   hero_h1: 'Organizational',
   hero_h2: 'Cognitive Intelligence',
   hero_h3: 'Executive Report',
@@ -1302,22 +1692,22 @@ var TRANS = {
   meta_part: 'Total Participants',
   meta_date: 'Evaluation Date',
   meta_sec: 'Sector',
-  method: 'Pattern observation, trend identification and data correlation from PYLA Level 0. Grounded in psychopedagogy, metacognition and color psychology \u2014 validated in GJHSS 2023, double-blind study, 300+ participants, 86% accuracy. Designed as input for organizational decision-making, not only as a results report.',
+  method: 'Pattern observation, trend identification and data correlation from PYLA Level 0. Grounded in psychopedagogy, metacognition and color psychology. Academic backing: Study applied to more than 300 students and published in 2023 in the Global Journal of Human-Social Science, a U.S. peer-reviewed journal. <a href="https://socialscienceresearch.org/index.php/GJHSS/article/view/103606" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Read the article</a>. Designed as input for organizational decision-making, not only as a results report.',
   ko_dom: 'Dominant Cognitive Profile',
   ko_div: 'Cognitive Diversity',
   ko_align: 'Alignment Index',
   ko_health: 'Organizational Health',
   exec_ey: 'Executive Summary',
-  exec_h: 'Three strengths. Three risks. <em>Three priorities.</em>',
-  exec_str_title: '\u25ce Main Strengths',
+  exec_h: 'Three traits. Three observations. <em>Three action paths.</em>',
+  exec_str_title: '\u25ce Main Traits',
   exec_str1: 'High analytical precision \u2014 38% of staff with systematic processing profile.',
   exec_str2: 'Strong collaboration disposition \u2014 82% self-declare civic competencies.',
   exec_str3: 'High alignment index (71%) \u2014 most people operate where their profile is most efficient.',
-  exec_risk_title: '\u25c6 Identified Risks',
+  exec_risk_title: '\u25c6 Worth Observing',
   exec_risk1: 'Low adaptability (54%) \u2014 risk in organizational transformation processes.',
   exec_risk2: 'Untapped leadership potential \u2014 34% with natural strategic orientation in non-leadership roles.',
   exec_risk3: 'Low creative profile diversity (5%) \u2014 blind spot in disruptive innovation.',
-  exec_pri_title: '\u25b2 Strategic Priorities',
+  exec_pri_title: '\u25b2 Action Paths',
   exec_pri1: 'Activate leadership pipeline with participants showing natural strategic orientation.',
   exec_pri2: 'Develop adaptability and mathematical logic \u2014 highest organizational impact gaps.',
   exec_pri3: 'Design teams using cognitive complementarity to increase innovation capacity.',
@@ -1336,13 +1726,13 @@ var TRANS = {
   monitor_tag: 'Monitor',
   comp_ey: 'Generic Competencies',
   comp_h: 'The <em>minimum competencies</em> required for any role.',
-  comp_note: 'Minimum competencies for effective performance in any role. Self-declared by participants. Reveals the collective self-concept of core capabilities and identifies where structured development is most needed. Tap any competency for its definition and organizational implications.',
-  comp_lvl: 'Competency Levels',
+  comp_note: 'Minimum competencies for effective performance in any role. Self-declared by participants. Shows how much of the group each competency connects with, overall and by department. Tap any competency for its definition and organizational implications.',
+  comp_lvl: 'Group Affinity by Competency',
   comp_dept: 'Distribution by Department',
-  comp_gaps: 'Gap Identification',
-  comp_gaps_sub: 'Competencies below 50% are the highest-priority development opportunities.',
-  dept_dist_sub: 'Competency levels by department \u2014 darker cells indicate stronger levels.',
-  dept_leg_green: 'Strength', dept_leg_amber: 'Opportunity', dept_leg_red: 'Priority',
+  comp_gaps: 'Organizational Reading',
+  comp_gaps_sub: 'Ordered from highest to lowest group affinity: Shared foundation (85% or more), Broad affinity (70\u201384%), Partial affinity (50\u201369%) and Focused affinity (under 50%).',
+  dept_dist_sub: 'Affinity by competency in each department \u2014 darker cells indicate higher affinity.',
+  dept_leg_4: 'Shared foundation', dept_leg_3: 'Broad affinity', dept_leg_2: 'Partial affinity', dept_leg_1: 'Focused affinity',
   gap_priority: 'Priority',
   gap_develop: 'Develop',
   ind_ey: 'Key Organizational Indicators',
@@ -1350,7 +1740,7 @@ var TRANS = {
   ind_note: 'What the data shows: correlational signals and directional trends \u2014 the evidence base the rest of this report builds on.',
   team_ey: 'Team Comparison',
   team_h: '<em>Cognitive distribution</em> by area.',
-  team_note: 'Dominant profile and alignment index by area \u2014 a department-level view of where cognitive strengths and development priorities concentrate. Data shown here is illustrative.',
+  team_note: 'Dominant profile and alignment index by area \u2014 a department-level view of where profiles concentrate and how affinity for each competency varies. Data shown here is illustrative.',
   lnk_insights: 'View strategic insights \u2192',
   col_dept: 'Department',
   col_dom: 'Dominant Profile',
@@ -1360,14 +1750,14 @@ var TRANS = {
   ins_note: 'What it means for this organization: the same cognitive distribution carries different implications depending on sector and context \u2014 this is the interpretive reading of the indicators.',
   sess_ey: 'Included with This Report',
   sess_h: 'Delivery &amp; <em>Socialization Session.</em>',
-  sess_note: 'This session is not a service offering. It is part of the Level 2 report \u2014 designed to ensure the findings translate into real organizational action.',
-  sess_tag: 'Included with Level 2 Report',
+  sess_note: 'This session is not a service offering. It is part of the PYLA B2B report \u2014 designed to ensure the findings translate into real organizational action.',
+  sess_tag: 'Included with PYLA B2B Report',
   sess_title: 'PYLA <em>Delivery &amp; Socialization</em> Session',
   sess_desc: 'A facilitated 90-minute session with the leadership team to interpret findings, resolve questions and define initial priorities. The goal is not to present data \u2014 it is to convert cognitive intelligence into organizational decisions.',
   sess_dur_l: 'Duration', sess_dur_v: '90 minutes',
   sess_fmt_l: 'Format', sess_fmt_v: 'Video or in-person',
   sess_fac_l: 'Facilitated by', sess_lang_l: 'Language',
-  heat_green: 'Consolidated strength', heat_amber: 'Development opportunity', heat_red: 'Priority intervention area',
+  heat_green: 'Higher affinity / alignment', heat_amber: 'Mid affinity / alignment', heat_red: 'Focused affinity / alignment',
   road_ey: 'Strategic Roadmap',
   road_h: 'Three phases. <em>Concrete actions.</em> Measurable outcomes.',
   road_note: 'How to act, in sequence: the bridge between the findings and their implementation, translated into a 30/60/90-day execution path.',
@@ -1415,7 +1805,7 @@ function setLang(l) {
   s('h-sub-txt',T.hero_sub);
   s('h-meta-org',T.meta_org); s('h-meta-part',T.meta_part);
   s('h-meta-date',T.meta_date); s('h-meta-sec',T.meta_sec);
-  s('h-method',T.method);
+  sh('h-method',T.method);
   s('ko-lbl-dom',T.ko_dom); s('ko-lbl-div',T.ko_div);
   s('ko-lbl-align',T.ko_align); s('ko-lbl-health',T.ko_health);
   s('exec-ey',T.exec_ey); sh('exec-h',T.exec_h);
@@ -1432,7 +1822,7 @@ function setLang(l) {
   s('comp-lvl-ey',T.comp_lvl); s('comp-dept-ey',T.comp_dept);
   s('comp-gaps-ey',T.comp_gaps); s('comp-gaps-sub',T.comp_gaps_sub);
   s('dept-dist-sub',T.dept_dist_sub);
-  s('dept-leg-green',T.dept_leg_green); s('dept-leg-amber',T.dept_leg_amber); s('dept-leg-red',T.dept_leg_red);
+  s('dept-leg-4',T.dept_leg_4); s('dept-leg-3',T.dept_leg_3); s('dept-leg-2',T.dept_leg_2); s('dept-leg-1',T.dept_leg_1);
   s('ind-ey',T.ind_ey); sh('ind-h',T.ind_h); s('ind-note',T.ind_note);
   s('team-ey',T.team_ey); sh('team-h',T.team_h); s('team-note',T.team_note);
   s('ins-ey',T.ins_ey); sh('ins-h',T.ins_h); s('ins-note',T.ins_note);
@@ -1457,8 +1847,10 @@ function rebuildDynamic(l, T) {
   buildADN(l);
   buildCompBars(l);
   buildCompGaps(l);
+  buildCbOrg(l);
   buildKPIGrid(l);
   buildInsights(l);
+  buildExec(l);
   buildRoadmap(l);
   buildRec(l);
   buildPortfolio(l);
@@ -1510,8 +1902,8 @@ function showBelowThreshold(total,min){
 function renderReport(){
   initMeta();buildHeroKI('en');buildADN('en');
   buildProfileBars('en');drawRadar('en');drawDonut('en');
-  buildCompBars('en');buildCompGaps('en');
-  buildKPIGrid('en');buildHeatmap();buildDeptCompTable('en');buildInsights('en');
+  buildCompBars('en');buildCompGaps('en');buildCbOrg('en');
+  buildKPIGrid('en');buildHeatmap();buildDeptCompTable('en');buildInsights('en');buildExec('en');
   buildRoadmap('en');buildRec('en');buildPortfolio('en');buildFinalRows('en');
   setTimeout(animBars,800);
   initReveal();initSpy();
@@ -1537,6 +1929,7 @@ async function loadAndRender(){
     ORG.criticalThinkingPct=result.criticalThinkingPct;
     ORG.competencies=result.competencies;
     ORG.departments=result.departments;
+    ORG.basicCompReading=result.basicCompReading||null;
 
     removeGateOverlay();
     renderReport();
